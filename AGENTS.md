@@ -63,6 +63,7 @@ Read the relevant doc in `docs/` before changing game rules, answer validation o
 2. For UI or routing changes, `npm run test:e2e` passes too.
 3. Behavior changes have tests; docs in `docs/` reflect the change.
 4. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
+5. Commits are signed: `main` requires verified signatures. Never disable signing (`--no-gpg-sign`, `commit.gpgsign=false`) to get a commit through.
 
 ## Security
 
