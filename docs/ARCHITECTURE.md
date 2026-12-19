@@ -85,7 +85,7 @@ The `v1` prefix allows migrating the format later without losing data.
 
 **New locale**
 
-1. Add the code to `src/i18n/locales.ts` (`LOCALES`, `PATH_PREFIX`, `SEGMENTS`, `LOCALE_LABEL`).
+1. Add the code to `src/i18n/locales.ts` (`LOCALES`, `PATH_PREFIX`, `SEGMENTS`, `LOCALE_LABEL`, and `LOCALE_FLAG`: the dataset entity whose flag represents the locale in the header menu).
 2. Create `src/i18n/messages/<locale>.ts`; the `Messages` type requires every key.
 3. In the pipeline, add the locale to `LOCALES` in `build-dataset.mjs` and the name columns in `curated/names.mjs` and `curated/capitals.mjs`.
 4. Register the loader in `src/data/dataset.ts` and `src/data/static.ts`.
