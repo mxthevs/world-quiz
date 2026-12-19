@@ -39,15 +39,16 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm test
-      # Dependency updates (flag-icons, cldr-*, countries-list) change the generated output.
-      # Geometry is not rebuilt here: that needs the Natural Earth download (`npm run data`).
+      # Rebuilds the whole dataset from the pinned, checksummed sources and fails on any
+      # difference, e.g. after a dependency update (flag-icons, cldr-*, countries-list).
       - name: Check generated data is up to date
         run: |
-          npm run data:build
+          npm run data:fetch
+          npm run data
           changes=$(git status --porcelain -- src/data/generated public/flags public/silhouettes data-pipeline/generated)
           if [ -n "$changes" ]; then
             echo "$changes"
-            echo "::error::Generated data is out of date. Run 'npm run data:build' and commit the result."
+            echo "::error::Generated data is out of date. Run 'npm run data:fetch && npm run data' and commit the result."
             exit 1
           fi
 
