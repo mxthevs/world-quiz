@@ -91,6 +91,8 @@ npm run data         # silhouettes + dataset
 npm test             # validates integrity
 ```
 
+The Natural Earth download is pinned to a commit and checked against a SHA-256 hash in `data-pipeline/fetch-sources.mjs`; the script fails if the file differs. To move to a newer Natural Earth release, change the commit there, run `npm run data:fetch`, copy the hash from the error into the script and regenerate with `npm run data`.
+
 To update names, currencies or codes from CLDR, update the `cldr-*` packages and run `npm run data:build`. Every manual fix goes into `data-pipeline/curated/`, never directly into the generated files.
 
 The dataset tests (`tests/dataset/`) check:
