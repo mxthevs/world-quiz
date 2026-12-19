@@ -6,6 +6,7 @@ Thanks for your interest in improving World Quiz! This guide covers how to set u
 
 - **English only.** Code, comments, error messages, commit messages, issues, pull requests and documentation are written in English. User-facing text lives in `src/i18n/messages/` and is translated for every supported locale.
 - **Every change goes through a pull request.** `main` is protected: a pull request can only be merged when all CI checks pass.
+- **Commits must be signed.** `main` only accepts commits with a verified signature (see [Signing commits](#signing-commits)).
 - **Never edit generated files by hand.** `src/data/generated/`, `public/flags/` and `public/silhouettes/` are produced by the data pipeline. Fixes go into `data-pipeline/curated/` (see [docs/DATASET.md](docs/DATASET.md)).
 
 ## Setup
@@ -46,6 +47,16 @@ Git hooks run automatically: `pre-commit` lints and formats the staged files, `p
 4. Update the docs in `docs/` when you change how something works.
 5. Run `npm run verify` (and `npm run test:e2e` for UI changes).
 6. Open a pull request and fill in the template.
+
+### Signing commits
+
+Every commit in a pull request must show as **Verified** on GitHub. Sign with a GPG or SSH key:
+
+1. Follow GitHub's guide to [sign commits](https://docs.github.com/authentication/managing-commit-signature-verification/signing-commits) and add the key to your account as a **signing key**.
+2. Enable signing for this repository: `git config commit.gpgsign true` (plus `git config gpg.format ssh` for an SSH key).
+3. The committer email must be a verified email on your GitHub account, and for GPG it must also be one of the key's identities. If you use your `@users.noreply.github.com` address, add it to the GPG key (`gpg --quick-add-uid <key-id> "Name <id+user@users.noreply.github.com>"`) and upload the key again.
+
+Check a commit locally with `git log --show-signature -1`. Commits made in the GitHub web interface are signed by GitHub automatically.
 
 ### Commit messages
 
