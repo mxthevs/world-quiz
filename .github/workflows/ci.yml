@@ -39,6 +39,18 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm test
+      # Rebuilds the whole dataset from the pinned, checksummed sources and fails on any
+      # difference, e.g. after a dependency update (flag-icons, cldr-*, countries-list).
+      - name: Check generated data is up to date
+        run: |
+          npm run data:fetch
+          npm run data
+          changes=$(git status --porcelain -- src/data/generated public/flags public/silhouettes data-pipeline/generated)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::Generated data is out of date. Run 'npm run data:fetch && npm run data' and commit the result."
+            exit 1
+          fi
 
   e2e:
     name: Build and end-to-end tests

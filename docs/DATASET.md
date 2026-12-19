@@ -95,6 +95,8 @@ The Natural Earth download is pinned to a commit and checked against a SHA-256 h
 
 To update names, currencies or codes from CLDR, update the `cldr-*` packages and run `npm run data:build`. Every manual fix goes into `data-pipeline/curated/`, never directly into the generated files.
 
+CI regenerates everything (`npm run data:fetch && npm run data`) and fails if the output differs from what is committed. Dependency updates that feed the dataset (`flag-icons`, `cldr-*`, `countries-list`), including Dependabot pull requests, therefore need a commit with the regenerated output: check out the branch, run `npm ci && npm run data:fetch && npm run data` and push the result.
+
 The dataset tests (`tests/dataset/`) check:
 
 - counts per category;
