@@ -15,6 +15,9 @@ function walk(dir, base = dir) {
 /** Precached files: app, fonts, data, flags, silhouettes and main pages. */
 function shouldPrecache(f) {
   if (f.startsWith('og/') || f === 'sw.js') return false;
+  // GitHub Pages does not serve dotfiles (e.g. .nojekyll); a single 404 makes the whole
+  // install fail, so the site would never work offline.
+  if (f.split('/').some((part) => part.startsWith('.'))) return false;
   if (f.endsWith('.html')) {
     const depth = f.split('/').length;
     // index.html, <lang>/index.html, <lang>/<section>/index.html (no detail pages)
