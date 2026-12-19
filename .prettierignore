@@ -10,9 +10,9 @@ data-pipeline/generated/
 data-pipeline/sources/
 public/
 
-package-lock.json
+pnpm-lock.yaml
 
-# Third-party agent skills, managed by `npx skills` (see skills-lock.json)
+# Third-party agent skills, managed by `pnpm dlx skills` (see skills-lock.json)
 .claude/skills/vercel-react-best-practices/
 .claude/skills/web-design-guidelines/
 .claude/skills/accessibility/

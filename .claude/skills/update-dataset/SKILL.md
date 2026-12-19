@@ -14,8 +14,8 @@ description: Change country data (names, aliases, capitals, classification, note
    - CLDR data (codes, currencies, languages) → bump the `cldr-*` packages
 3. Edit the curated file, following the format comment at its top. Add an alias only if it still differs after normalization (diacritics, case, punctuation and hyphens are already ignored).
 4. Regenerate:
-   - `npm run data:build` for names, capitals, classification and CLDR changes;
-   - `npm run data:fetch` (once) and `npm run data` for silhouette or geometry changes.
-5. Run `npm test`. The dataset tests catch duplicate names across entities, broken borders, missing assets and count changes. If a count changes on purpose, update the expected numbers in `tests/dataset/dataset.test.ts` and in the tables of `docs/DATASET.md`.
+   - `pnpm run data:build` for names, capitals, classification and CLDR changes;
+   - `pnpm run data:fetch` (once) and `pnpm run data` for silhouette or geometry changes.
+5. Run `pnpm test`. The dataset tests catch duplicate names across entities, broken borders, missing assets and count changes. If a count changes on purpose, update the expected numbers in `tests/dataset/dataset.test.ts` and in the tables of `docs/DATASET.md`.
 6. Add a unit test in `tests/unit/answers.test.ts` for any newly accepted or rejected answer.
 7. Review the diff of `src/data/generated/` to confirm only the intended entities changed, then commit the curated change and the generated output together (`fix(data): …`).

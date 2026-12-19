@@ -5,7 +5,7 @@
 //     alpha-3/numeric codes; current currencies; official languages)
 //   - countries-list (calling codes)
 //   - flag-icons (SVG flags)
-//   - data-pipeline/generated/geo.json + silhouettes (npm run data:geo)
+//   - data-pipeline/generated/geo.json + silhouettes (pnpm run data:geo)
 //   - data-pipeline/curated/* (manual curation)
 //
 // Outputs:

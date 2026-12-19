@@ -15,27 +15,27 @@ Built with [Astro](https://astro.build), [React](https://react.dev) and [Tailwin
 
 ## Getting started
 
-Requires the Node.js version in [`.nvmrc`](.nvmrc) (current LTS line).
+Requires the Node.js version in [`.nvmrc`](.nvmrc) (current LTS line) and [pnpm](https://pnpm.io/installation). The pnpm version is pinned in `package.json` (`packageManager`); any pnpm 11 or later switches to it automatically.
 
 ```bash
-npm install
-npm run dev          # http://localhost:4321
+pnpm install
+pnpm run dev         # http://localhost:4321
 ```
 
-| Command              | What it does                                                        |
-| -------------------- | ------------------------------------------------------------------- |
-| `npm run dev`        | Development server                                                  |
-| `npm run build`      | Builds the static site into `dist/`                                 |
-| `npm run preview`    | Serves `dist/` locally                                              |
-| `npm run verify`     | Format check, lint, type check, unit tests and build (what CI runs) |
-| `npm run lint`       | ESLint                                                              |
-| `npm run format`     | Prettier                                                            |
-| `npm run check`      | Type checking (TypeScript + Astro)                                  |
-| `npm test`           | Unit and dataset tests (Vitest)                                     |
-| `npm run test:e2e`   | End-to-end tests (Playwright; build first)                          |
-| `npm run data:fetch` | Downloads the raw geographic sources (Natural Earth)                |
-| `npm run data`       | Regenerates silhouettes and the dataset from the sources            |
-| `npm run icons`      | Regenerates the app icons from `public/favicon.svg`                 |
+| Command               | What it does                                                        |
+| --------------------- | ------------------------------------------------------------------- |
+| `pnpm run dev`        | Development server                                                  |
+| `pnpm run build`      | Builds the static site into `dist/`                                 |
+| `pnpm run preview`    | Serves `dist/` locally                                              |
+| `pnpm run verify`     | Format check, lint, type check, unit tests and build (what CI runs) |
+| `pnpm run lint`       | ESLint                                                              |
+| `pnpm run format`     | Prettier                                                            |
+| `pnpm run check`      | Type checking (TypeScript + Astro)                                  |
+| `pnpm test`           | Unit and dataset tests (Vitest)                                     |
+| `pnpm run test:e2e`   | End-to-end tests (Playwright; build first)                          |
+| `pnpm run data:fetch` | Downloads the raw geographic sources (Natural Earth)                |
+| `pnpm run data`       | Regenerates silhouettes and the dataset from the sources            |
+| `pnpm run icons`      | Regenerates the app icons from `public/favicon.svg`                 |
 
 The generated dataset (`src/data/generated/`, `public/flags/`, `public/silhouettes/`) is committed. You only need to run the data pipeline to change or update the data.
 
@@ -56,7 +56,7 @@ The workflow sets `SITE_URL` and `BASE_PATH` for a project site (`https://<user>
 To build locally with another path:
 
 ```bash
-SITE_URL=https://example.github.io BASE_PATH=/wq/ npm run build
+SITE_URL=https://example.github.io BASE_PATH=/wq/ pnpm run build
 ```
 
 ## Documentation

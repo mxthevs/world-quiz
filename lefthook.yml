@@ -1,4 +1,4 @@
-# Git hooks (https://lefthook.dev). Installed by `npm install` through the `prepare` script.
+# Git hooks (https://lefthook.dev). Installed by `pnpm install` through the `prepare` script.
 # CI runs the same checks, so skipping a hook locally only delays the failure.
 
 pre-commit:
@@ -6,16 +6,16 @@ pre-commit:
   jobs:
     - name: eslint
       glob: '*.{js,mjs,ts,tsx,astro}'
-      run: npx eslint --fix --no-warn-ignored {staged_files}
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
       stage_fixed: true
     - name: prettier
       glob: '*.{js,mjs,ts,tsx,astro,json,md,yml,yaml,css}'
-      run: npx prettier --write --ignore-unknown {staged_files}
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
 
 pre-push:
   jobs:
     - name: typecheck
-      run: npm run check
+      run: pnpm run check
     - name: unit tests
-      run: npm test
+      run: pnpm test
