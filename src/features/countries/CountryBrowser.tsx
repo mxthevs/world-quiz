@@ -44,11 +44,12 @@ export default function CountryBrowser({ locale, items }: Props) {
   useEffect(() => {
     const p = readParams();
     if (!p) return;
-    setQuery(p.q);
+    // Only apply what the URL sets: input typed between hydration and this effect must survive.
+    if (p.q) setQuery(p.q);
     if ((CONTINENTS as readonly string[]).includes(p.c)) setContinent(p.c as ContinentId);
     if (['countries', 'sovereign', 'observer', 'limited_recognition', 'territory'].includes(p.k))
       setCategory(p.k as CategoryFilter);
-    setDesc(p.s === 'desc');
+    if (p.s === 'desc') setDesc(true);
   }, []);
 
   useEffect(() => {
