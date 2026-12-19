@@ -1,0 +1,10 @@
+# pnpm settings (https://pnpm.io/settings). This is a single-package repository, not a workspace.
+
+# Dependency build scripts are blocked unless listed here (strictDepBuilds fails the install on
+# any other). lefthook's postinstall is not needed: `prepare` installs the git hooks instead,
+# see tools/install-git-hooks.mjs.
+allowBuilds:
+  lefthook: false
+
+overrides:
+  css-what: ^8.1.0

@@ -18,7 +18,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /responsive|smoke/ },
   ],
   webServer: {
-    command: 'npx astro preview --port 4322 --ignore-lock',
+    command: 'pnpm exec astro preview --port 4322 --ignore-lock',
     port: 4322,
     reuseExistingServer: !process.env.CI,
   },

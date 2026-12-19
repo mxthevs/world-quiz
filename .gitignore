@@ -1,4 +1,6 @@
 node_modules/
+# The project uses pnpm (pnpm-lock.yaml); a stray npm install must not add a second lockfile.
+package-lock.json
 dist/
 .astro/
 data-pipeline/sources/

@@ -10,4 +10,4 @@ src/data/generated/** linguist-generated=true
 data-pipeline/generated/** linguist-generated=true
 public/flags/** linguist-generated=true
 public/silhouettes/** linguist-generated=true
-package-lock.json linguist-generated=true
+pnpm-lock.yaml linguist-generated=true

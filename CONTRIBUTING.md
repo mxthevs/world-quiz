@@ -13,30 +13,30 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Setup
 
-Requires the Node.js version in [`.nvmrc`](.nvmrc) (the current Node.js LTS line). With [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm):
+Requires the Node.js version in [`.nvmrc`](.nvmrc) (the current Node.js LTS line) and [pnpm](https://pnpm.io/installation). The pnpm version is pinned in `package.json` (`packageManager`): any pnpm 11 or later downloads and runs that version, so a global `npm install -g pnpm` is enough (Node.js no longer ships Corepack). With [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm):
 
 ```bash
 nvm use            # or: fnm use
-npm install        # also installs the git hooks (lefthook)
-npm run dev        # http://localhost:4321
+pnpm install       # also installs the git hooks (lefthook)
+pnpm run dev       # http://localhost:4321
 ```
 
-To run the end-to-end tests, install the Playwright browser once with `npx playwright install chromium`.
+To run the end-to-end tests, install the Playwright browser once with `pnpm exec playwright install chromium`.
 
 ## Checks
 
-| Command            | What it does                                           |
-| ------------------ | ------------------------------------------------------ |
-| `npm run format`   | Formats every file with Prettier                       |
-| `npm run lint`     | ESLint (TypeScript, Astro, React hooks, accessibility) |
-| `npm run lint:fix` | ESLint with autofix                                    |
-| `npm run check`    | Type checking (TypeScript + Astro)                     |
-| `npm test`         | Unit and dataset tests (Vitest)                        |
-| `npm run build`    | Static build into `dist/`                              |
-| `npm run test:e2e` | End-to-end tests (Playwright; build first)             |
-| `npm run verify`   | Everything CI runs except the end-to-end tests         |
+| Command             | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `pnpm run format`   | Formats every file with Prettier                       |
+| `pnpm run lint`     | ESLint (TypeScript, Astro, React hooks, accessibility) |
+| `pnpm run lint:fix` | ESLint with autofix                                    |
+| `pnpm run check`    | Type checking (TypeScript + Astro)                     |
+| `pnpm test`         | Unit and dataset tests (Vitest)                        |
+| `pnpm run build`    | Static build into `dist/`                              |
+| `pnpm run test:e2e` | End-to-end tests (Playwright; build first)             |
+| `pnpm run verify`   | Everything CI runs except the end-to-end tests         |
 
-Git hooks run automatically: `pre-commit` lints and formats the staged files, `pre-push` runs the type checker and unit tests. CI runs everything again, plus `npm audit` and the end-to-end tests.
+Git hooks run automatically: `pre-commit` lints and formats the staged files, `pre-push` runs the type checker and unit tests. CI runs everything again, plus `pnpm audit` and the end-to-end tests.
 
 ## Making a change
 
@@ -47,7 +47,7 @@ Git hooks run automatically: `pre-commit` lints and formats the staged files, `p
    - dataset rules → `tests/dataset/`
    - user flows, accessibility, responsiveness → `tests/e2e/`
 4. Update the docs in `docs/` when you change how something works.
-5. Run `npm run verify` (and `npm run test:e2e` for UI changes).
+5. Run `pnpm run verify` (and `pnpm run test:e2e` for UI changes).
 6. Open a pull request and fill in the template.
 
 ### Signing commits
@@ -76,7 +76,7 @@ Prettier and ESLint are the source of truth; the hooks fix most issues for you. 
 
 ### Data corrections
 
-Wrong capital, missing alias, outdated name? Open a **Data correction** issue with a source, or send a pull request that changes `data-pipeline/curated/` and the regenerated output (`npm run data:build`). See [docs/DATASET.md](docs/DATASET.md) and [docs/VALIDATION.md](docs/VALIDATION.md) for the rules on which names and capitals are accepted.
+Wrong capital, missing alias, outdated name? Open a **Data correction** issue with a source, or send a pull request that changes `data-pipeline/curated/` and the regenerated output (`pnpm run data:build`). See [docs/DATASET.md](docs/DATASET.md) and [docs/VALIDATION.md](docs/VALIDATION.md) for the rules on which names and capitals are accepted.
 
 ## Reporting security issues
 

@@ -4,7 +4,7 @@
 //
 // Usage: node data-pipeline/build-geo.mjs
 // Requires data-pipeline/sources/ne_10m_admin_0_map_units.geojson
-// (download it with `npm run data:fetch`).
+// (download it with `pnpm run data:fetch`).
 
 import fs from 'node:fs';
 import path from 'node:path';

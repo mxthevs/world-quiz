@@ -26,29 +26,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Installs the pnpm version pinned in package.json (packageManager), Node.js from .nvmrc,
+      # then runs `pnpm install --frozen-lockfile`.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+          cache: true
+          require-lockfile: true
       - name: Audit dependencies
         run: |
-          npm audit --audit-level=high
-          npm audit signatures
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm run check
-      - run: npm test
+          pnpm audit --audit-level high
+          pnpm audit signatures
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run check
+      - run: pnpm test
       # Rebuilds the whole dataset from the pinned, checksummed sources and fails on any
       # difference, e.g. after a dependency update (flag-icons, cldr-*, countries-list).
       - name: Check generated data is up to date
         run: |
-          npm run data:fetch
-          npm run data
+          pnpm run data:fetch
+          pnpm run data
           changes=$(git status --porcelain -- src/data/generated public/flags public/silhouettes data-pipeline/generated)
           if [ -n "$changes" ]; then
             echo "$changes"
-            echo "::error::Generated data is out of date. Run 'npm run data:fetch && npm run data' and commit the result."
+            echo "::error::Generated data is out of date. Run 'pnpm run data:fetch && pnpm run data' and commit the result."
             exit 1
           fi
 
@@ -60,16 +61,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Installs the pnpm version pinned in package.json (packageManager), Node.js from .nvmrc,
+      # then runs `pnpm install --frozen-lockfile`.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
+          cache: true
+          require-lockfile: true
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run build
         env:
           BASE_PATH: /
-      - run: npm run test:e2e
+      - run: pnpm run test:e2e
         env:
           CI: true
 
@@ -103,12 +105,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Installs the pnpm version pinned in package.json (packageManager), Node.js from .nvmrc,
+      # then runs `pnpm install --frozen-lockfile`.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache: true
+          require-lockfile: true
+      - run: pnpm run build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

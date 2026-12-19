@@ -1,4 +1,4 @@
-// `npm install` runs this through the `prepare` script. Installs the lefthook
+// `pnpm install` runs this through the `prepare` script. Installs the lefthook
 // git hooks for local development; skipped in CI and outside a git checkout so
 // installing dependencies never fails because of hooks.
 import { spawnSync } from 'node:child_process';
