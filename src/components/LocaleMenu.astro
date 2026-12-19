@@ -1,0 +1,135 @@
+---
+// Locale switcher: a disclosure button that opens a list of links, one per
+// locale, each pointing to the equivalent page in that locale.
+import { t, type Locale, LOCALES, LOCALE_FLAG, LOCALE_LABEL, PATH_PREFIX } from '@/i18n';
+import { routes } from '@/i18n/routes';
+import { flagUrl } from '@/data/dataset';
+
+interface Props {
+  locale: Locale;
+  alternates: Partial<Record<Locale, string>>;
+}
+const { locale, alternates } = Astro.props;
+const m = t(locale);
+const flagClass = 'w-5 h-[15px] shrink-0 rounded-[3px] object-cover ring-1 ring-line';
+---
+
+<div class="relative" data-locale-menu>
+  <button
+    type="button"
+    aria-expanded="false"
+    aria-controls="locale-menu-list"
+    class="group flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-muted hover:bg-panel hover:text-ink aria-expanded:bg-panel aria-expanded:text-ink"
+  >
+    <img src={flagUrl(LOCALE_FLAG[locale])} alt="" width="20" height="15" class={flagClass} />
+    <span>{PATH_PREFIX[locale].toUpperCase()}</span>
+    <span class="sr-only">
+      — {m.nav.language}: {LOCALE_LABEL[locale]}
+    </span>
+    <svg
+      class="size-3.5 motion-safe:transition-transform group-aria-expanded:rotate-180"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+  <ul
+    id="locale-menu-list"
+    aria-label={m.nav.language}
+    hidden
+    class="absolute right-0 top-full z-40 mt-2 min-w-44 p-1 rounded-xl border border-line bg-paper shadow-lg shadow-ink/5 motion-safe:transition motion-safe:starting:opacity-0 motion-safe:starting:-translate-y-1"
+  >
+    {LOCALES.map((l) => (
+      <li>
+        <a
+          href={alternates[l] ?? routes.home(l)}
+          hreflang={l}
+          lang={l}
+          aria-current={l === locale ? 'true' : undefined}
+          class:list={[
+            'flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-panel',
+            l === locale ? 'font-bold text-ink' : 'text-muted hover:text-ink',
+          ]}
+        >
+          <img src={flagUrl(LOCALE_FLAG[l])} alt="" width="20" height="15" class={flagClass} />
+          <span class="mr-auto">{LOCALE_LABEL[l]}</span>
+          {l === locale && (
+            <svg
+              class="size-4 text-ocean"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-locale-menu]')) {
+    const button = root.querySelector('button')!;
+    const list = root.querySelector('ul')!;
+    const items = () => [...list.querySelectorAll('a')];
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      list.hidden = !open;
+    };
+    const isOpen = () => !list.hidden;
+    const focusItem = (index: number) => {
+      const all = items();
+      all[(index + all.length) % all.length]?.focus();
+    };
+    const currentIndex = () => {
+      return Math.max(
+        0,
+        items().findIndex((a) => a.hasAttribute('aria-current')),
+      );
+    };
+
+    button.addEventListener('click', () => setOpen(!isOpen()));
+    button.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      setOpen(true);
+      focusItem(e.key === 'ArrowDown' ? currentIndex() : -1);
+    });
+    list.addEventListener('keydown', (e) => {
+      const index = items().indexOf(document.activeElement as HTMLAnchorElement);
+      const moves: Record<string, number> = {
+        ArrowDown: index + 1,
+        ArrowUp: index - 1,
+        Home: 0,
+        End: -1,
+      };
+      if (!(e.key in moves)) return;
+      e.preventDefault();
+      focusItem(moves[e.key]!);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      button.focus();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (isOpen() && !root.contains(e.target as Node)) setOpen(false);
+    });
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
-import { t, type Locale, LOCALES, LOCALE_LABEL, PATH_PREFIX } from '@/i18n';
+import { t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
+import LocaleMenu from './LocaleMenu.astro';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -41,17 +42,7 @@ const links = [
       ))}
     </nav>
     <div class="flex items-center gap-1 text-sm">
-      {LOCALES.filter((l) => l !== locale).map((l) => (
-        <a
-          href={alternates[l] ?? routes.home(l)}
-          hreflang={l}
-          lang={l}
-          class="px-2 py-1.5 rounded-lg text-muted hover:bg-panel hover:text-ink"
-          title={LOCALE_LABEL[l]}
-        >
-          {PATH_PREFIX[l].toUpperCase()}
-        </a>
-      ))}
+      <LocaleMenu locale={locale} alternates={alternates} />
       <button
         type="button"
         id="theme-toggle"
