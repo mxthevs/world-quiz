@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mxthevs/world-quiz/actions/workflows/ci.yml/badge.svg)](https://github.com/mxthevs/world-quiz/actions/workflows/ci.yml)
 
-**Play it at [mxthevs.github.io/world-quiz](https://mxthevs.github.io/world-quiz/).**
+**Play it at [mxthevs.dev/world-quiz](https://mxthevs.dev/world-quiz/).**
 
 Fast geography quizzes to learn to recognize every country in the world: by **flag**, by **silhouette** and by **capital**. No account and no backend: records and history stay in the browser. Works offline after the first visit.
 
@@ -51,7 +51,7 @@ The [CI workflow](.github/workflows/ci.yml) runs formatting, lint, type checks, 
 2. In **Settings → Secrets and variables → Actions → Variables**, add `PAGES_ENABLED` with the value `true`.
 3. Push to `main`.
 
-The workflow sets `SITE_URL` and `BASE_PATH` for a project site (`https://<user>.github.io/<repo>/`). For a user site (`<user>.github.io`), change `BASE_PATH` to `/` in the workflow.
+The workflow sets `SITE_URL` and `BASE_PATH` for a project site (`https://<user>.github.io/<repo>/`). If the account serves Pages from a custom domain, set the repository variable `SITE_URL` to it (for example `https://example.dev`). For a user site (`<user>.github.io`), change `BASE_PATH` to `/` in the workflow.
 
 To build locally with another path:
 

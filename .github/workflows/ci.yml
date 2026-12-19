@@ -81,9 +81,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      # Project site: https://<user>.github.io/<repo>/
+      # Project site: https://<user>.github.io/<repo>/, or the owner's custom domain when the
+      # repository variable SITE_URL is set (e.g. https://example.dev).
       # For a user site (<user>.github.io) set BASE_PATH=/
-      SITE_URL: https://${{ github.repository_owner }}.github.io
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
       BASE_PATH: /${{ github.event.repository.name }}/
       PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
     steps:
