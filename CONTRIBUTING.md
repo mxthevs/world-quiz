@@ -2,6 +2,8 @@
 
 Thanks for your interest in improving World Quiz! This guide covers how to set up the project, the rules every change follows, and how to get it merged.
 
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable behavior to [conduct@mxthevs.dev](mailto:conduct@mxthevs.dev).
+
 ## Ground rules
 
 - **English only.** Code, comments, error messages, commit messages, issues, pull requests and documentation are written in English. User-facing text lives in `src/i18n/messages/` and is translated for every supported locale.
