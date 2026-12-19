@@ -21,9 +21,29 @@ test('search, filter and country details', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Países Baixos' })).toBeVisible();
   await expect(page.getByText('Haia (Sede do governo)')).toBeVisible();
   // Switching locale keeps the country.
-  await page.getByRole('link', { name: 'EN' }).click();
+  await page.getByRole('button', { name: /Idioma: Português/ }).click();
+  await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/\/en\/countries\/netherlands\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Netherlands' })).toBeVisible();
+});
+
+test('locale menu works with the keyboard', async ({ page }) => {
+  await page.goto('/en/');
+  const button = page.getByRole('button', { name: /Language: English/ });
+  const list = page.getByRole('list', { name: 'Language' });
+  await expect(list).toBeHidden();
+  await button.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('link', { name: 'English' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('link', { name: 'Português' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await page.locator('main').click();
+  await expect(list).toBeHidden();
 });
 
 test('filter by category and continent', async ({ page }) => {

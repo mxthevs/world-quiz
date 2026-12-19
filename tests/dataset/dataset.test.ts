@@ -9,6 +9,7 @@ import type { LocaleData } from '@/data/types';
 import { normalizeAnswer } from '@/domain/normalize';
 import { entityNames, capitalNames, PrefixIndex } from '@/domain/answers';
 import { eligibleEntities } from '@/domain/config';
+import { LOCALE_FLAG } from '@/i18n/locales';
 
 const LOCALES: Record<string, LocaleData> = { en: en, 'pt-BR': pt };
 const ids = new Set(ENTITIES.map((e) => e.id));
@@ -64,6 +65,9 @@ describe('assets', () => {
       expect(fs.existsSync(path.join(root, 'public/flags', `${e.id}.svg`)), e.id).toBe(true);
       expect(fs.existsSync(path.join(root, 'public/silhouettes', `${e.id}.svg`)), e.id).toBe(true);
     }
+  });
+  it('every locale switcher flag is a dataset entity', () => {
+    for (const [locale, id] of Object.entries(LOCALE_FLAG)) expect(ids.has(id), locale).toBe(true);
   });
 });
 

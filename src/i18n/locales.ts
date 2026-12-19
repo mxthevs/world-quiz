@@ -1,5 +1,5 @@
 // Supported locales. To add a locale:
-//   1. add it to LOCALES and PATH_PREFIX/SEGMENTS below;
+//   1. add it to LOCALES and PATH_PREFIX/SEGMENTS/LOCALE_LABEL/LOCALE_FLAG below;
 //   2. create src/i18n/messages/<locale>.ts;
 //   3. generate src/data/generated/i18n/<locale>.json in the data pipeline.
 
@@ -19,6 +19,9 @@ export const SEGMENTS: Record<Locale, { countries: string; history: string }> = 
 
 /** Locale name in its own language (switcher). */
 export const LOCALE_LABEL: Record<Locale, string> = { 'pt-BR': 'Português', en: 'English' };
+
+/** Dataset entity whose flag represents each locale in the switcher. */
+export const LOCALE_FLAG: Record<Locale, string> = { 'pt-BR': 'brazil', en: 'united-kingdom' };
 
 export function localeFromPrefix(prefix: string | undefined): Locale | null {
   return LOCALES.find((l) => PATH_PREFIX[l] === prefix) ?? null;

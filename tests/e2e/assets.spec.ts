@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { LOCALE_FLAG } from '../../src/i18n/locales';
 import { startGame } from './helpers';
+
+// The header's locale menu shows these flags on every page; they are not quiz
+// assets, and the page reload in startGame requests them twice.
+const HEADER_FLAGS = new Set(Object.values(LOCALE_FLAG).map((id) => `/flags/${id}.svg`));
 
 /**
  * Checks, in the same frame in which the question changes, whether the asset
@@ -25,7 +30,9 @@ for (const mode of ['Flag', 'Silhouette']) {
   test(`${mode}: the asset appears in the same frame as the question change`, async ({ page }) => {
     const requests: string[] = [];
     page.on('request', (r) => {
-      if (/\/(flags|silhouettes)\//.test(r.url())) requests.push(r.url());
+      const url = r.url();
+      if (HEADER_FLAGS.has(new URL(url).pathname.replace(/^.*(?=\/flags\/)/, ''))) return;
+      if (/\/(flags|silhouettes)\//.test(url)) requests.push(url);
     });
     await startGame(page, 'en', mode);
     // The first question is already ready.
