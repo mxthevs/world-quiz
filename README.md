@@ -1,8 +1,8 @@
 # World Quiz
 
-[![CI](https://github.com/mxthevs/world-quiz/actions/workflows/ci.yml/badge.svg)](https://github.com/mxthevs/world-quiz/actions/workflows/ci.yml)
+[![CI](https://github.com/mxthevs/wq/actions/workflows/ci.yml/badge.svg)](https://github.com/mxthevs/wq/actions/workflows/ci.yml)
 
-**Play it at [mxthevs.dev/world-quiz](https://mxthevs.dev/world-quiz/).**
+**Play it at [mxthevs.dev/wq](https://mxthevs.dev/wq/).**
 
 Fast geography quizzes to learn to recognize every country in the world: by **flag**, by **silhouette** and by **capital**. No account and no backend: records and history stay in the browser. Works offline after the first visit.
 
