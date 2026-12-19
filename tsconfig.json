@@ -7,9 +7,8 @@
     "jsxImportSource": "react",
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   }
 }
