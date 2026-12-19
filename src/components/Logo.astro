@@ -1,0 +1,20 @@
+---
+// Mark: a graticule globe (meridians and parallels).
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.2"
+  aria-hidden="true"
+>
+  <circle cx="16" cy="16" r="13"></circle>
+  <ellipse cx="16" cy="16" rx="5.5" ry="13"></ellipse>
+  <path d="M3 16h26M5.2 9h21.6M5.2 23h21.6"></path>
+</svg>

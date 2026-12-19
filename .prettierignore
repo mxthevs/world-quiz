@@ -1,0 +1,19 @@
+# Build output and caches
+dist/
+.astro/
+playwright-report/
+test-results/
+
+# Generated data (rebuilt by the data pipeline, see docs/DATASET.md)
+src/data/generated/
+data-pipeline/generated/
+data-pipeline/sources/
+public/
+
+package-lock.json
+
+# Third-party agent skills, managed by `npx skills` (see skills-lock.json)
+.claude/skills/vercel-react-best-practices/
+.claude/skills/web-design-guidelines/
+.claude/skills/accessibility/
+skills-lock.json

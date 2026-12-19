@@ -1,0 +1,109 @@
+---
+import { t, type Locale, LOCALES, LOCALE_LABEL, PATH_PREFIX } from '@/i18n';
+import { routes } from '@/i18n/routes';
+import Logo from './Logo.astro';
+
+interface Props {
+  locale: Locale;
+  alternates: Partial<Record<Locale, string>>;
+  active?: 'play' | 'countries' | 'history';
+}
+const { locale, alternates, active } = Astro.props;
+const m = t(locale);
+const links = [
+  { key: 'play', href: routes.home(locale), label: m.nav.play },
+  { key: 'countries', href: routes.countries(locale), label: m.nav.countries },
+  { key: 'history', href: routes.history(locale), label: m.nav.history },
+] as const;
+---
+
+<header class="w-full">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+    <a
+      href={routes.home(locale)}
+      class="flex items-center gap-2 font-display font-extrabold text-lg tracking-tight mr-auto rounded-md"
+    >
+      <Logo class="size-7 text-ocean" />
+      <span class="max-sm:sr-only">{m.app.name}</span>
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-0.5 sm:gap-1 text-sm">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          aria-current={active === l.key ? 'page' : undefined}
+          class:list={[
+            'px-2 sm:px-2.5 py-1.5 rounded-lg hover:bg-panel',
+            active === l.key ? 'font-bold text-ink' : 'text-muted',
+          ]}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-1 text-sm">
+      {LOCALES.filter((l) => l !== locale).map((l) => (
+        <a
+          href={alternates[l] ?? routes.home(l)}
+          hreflang={l}
+          lang={l}
+          class="px-2 py-1.5 rounded-lg text-muted hover:bg-panel hover:text-ink"
+          title={LOCALE_LABEL[l]}
+        >
+          {PATH_PREFIX[l].toUpperCase()}
+        </a>
+      ))}
+      <button
+        type="button"
+        id="theme-toggle"
+        class="p-2 rounded-lg text-muted hover:bg-panel hover:text-ink"
+        data-label-dark={m.nav.themeToDark}
+        data-label-light={m.nav.themeToLight}
+        aria-label={m.nav.themeToDark}
+      >
+        <svg
+          class="size-5 dark:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg
+          class="size-5 hidden dark:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const KEY = 'wq:v1:settings';
+  const btn = document.getElementById('theme-toggle') as HTMLButtonElement | null;
+  const sync = () => {
+    if (!btn) return;
+    const dark = document.documentElement.classList.contains('dark');
+    btn.setAttribute('aria-label', (dark ? btn.dataset.labelLight : btn.dataset.labelDark) ?? '');
+  };
+  sync();
+  btn?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      s.theme = dark ? 'dark' : 'light';
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch {
+      /* storage unavailable: the theme applies to this page only */
+    }
+    sync();
+  });
+</script>

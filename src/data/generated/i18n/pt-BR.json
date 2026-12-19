@@ -1,0 +1,4680 @@
+{
+ "entities": {
+  "andorra": {
+   "name": "Andorra",
+   "officialName": "Principado de Andorra",
+   "aliases": [],
+   "slug": "andorra",
+   "capitals": {
+    "andorra--andorra-la-vella": {
+     "name": "Andorra-a-Velha",
+     "aliases": [
+      "Andorra la Vella"
+     ]
+    }
+   },
+   "note": null
+  },
+  "united-arab-emirates": {
+   "name": "Emirados Árabes Unidos",
+   "officialName": "Emirados Árabes Unidos",
+   "aliases": [
+    "EAU",
+    "Emirados"
+   ],
+   "slug": "emirados-arabes-unidos",
+   "capitals": {
+    "united-arab-emirates--abu-dhabi": {
+     "name": "Abu Dhabi",
+     "aliases": [
+      "Abu Dabi",
+      "Abu Zabi"
+     ]
+    }
+   },
+   "note": null
+  },
+  "afghanistan": {
+   "name": "Afeganistão",
+   "officialName": "República Islâmica do Afeganistão",
+   "aliases": [],
+   "slug": "afeganistao",
+   "capitals": {
+    "afghanistan--kabul": {
+     "name": "Cabul",
+     "aliases": [
+      "Kabul"
+     ]
+    }
+   },
+   "note": null
+  },
+  "antigua-and-barbuda": {
+   "name": "Antígua e Barbuda",
+   "officialName": "Antígua e Barbuda",
+   "aliases": [],
+   "slug": "antigua-e-barbuda",
+   "capitals": {
+    "antigua-and-barbuda--saint-johns": {
+     "name": "Saint John's",
+     "aliases": [
+      "St. John's"
+     ]
+    }
+   },
+   "note": null
+  },
+  "anguilla": {
+   "name": "Anguila",
+   "officialName": "Anguila",
+   "aliases": [
+    "Anguilla"
+   ],
+   "slug": "anguila",
+   "capitals": {
+    "anguilla--the-valley": {
+     "name": "The Valley",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "albania": {
+   "name": "Albânia",
+   "officialName": "República da Albânia",
+   "aliases": [
+    "Shqipëria",
+    "Shqipëri"
+   ],
+   "slug": "albania",
+   "capitals": {
+    "albania--tirana": {
+     "name": "Tirana",
+     "aliases": [
+      "Tiranë"
+     ]
+    }
+   },
+   "note": null
+  },
+  "armenia": {
+   "name": "Armênia",
+   "officialName": "República da Armênia",
+   "aliases": [
+    "Arménia",
+    "Armenia"
+   ],
+   "slug": "armenia",
+   "capitals": {
+    "armenia--yerevan": {
+     "name": "Erevan",
+     "aliases": [
+      "Ierevan",
+      "Yerevan"
+     ]
+    }
+   },
+   "note": null
+  },
+  "angola": {
+   "name": "Angola",
+   "officialName": "República de Angola",
+   "aliases": [],
+   "slug": "angola",
+   "capitals": {
+    "angola--luanda": {
+     "name": "Luanda",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "antarctica": {
+   "name": "Antártida",
+   "officialName": "Antártida",
+   "aliases": [
+    "Antártica",
+    "Antárctida"
+   ],
+   "slug": "antartida",
+   "capitals": {},
+   "note": "Regida pelo Sistema do Tratado da Antártida; as reivindicações territoriais estão suspensas pelo tratado."
+  },
+  "argentina": {
+   "name": "Argentina",
+   "officialName": "República Argentina",
+   "aliases": [],
+   "slug": "argentina",
+   "capitals": {
+    "argentina--buenos-aires": {
+     "name": "Buenos Aires",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "american-samoa": {
+   "name": "Samoa Americana",
+   "officialName": "Território da Samoa Americana",
+   "aliases": [],
+   "slug": "samoa-americana",
+   "capitals": {
+    "american-samoa--pago-pago": {
+     "name": "Pago Pago",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "austria": {
+   "name": "Áustria",
+   "officialName": "República da Áustria",
+   "aliases": [
+    "Österreich"
+   ],
+   "slug": "austria",
+   "capitals": {
+    "austria--vienna": {
+     "name": "Viena",
+     "aliases": [
+      "Wien"
+     ]
+    }
+   },
+   "note": null
+  },
+  "australia": {
+   "name": "Austrália",
+   "officialName": "Comunidade da Austrália",
+   "aliases": [],
+   "slug": "australia",
+   "capitals": {
+    "australia--canberra": {
+     "name": "Camberra",
+     "aliases": [
+      "Canberra"
+     ]
+    }
+   },
+   "note": null
+  },
+  "aruba": {
+   "name": "Aruba",
+   "officialName": "Aruba",
+   "aliases": [],
+   "slug": "aruba",
+   "capitals": {
+    "aruba--oranjestad": {
+     "name": "Oranjestad",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "aland-islands": {
+   "name": "Ilhas Åland",
+   "officialName": "Ilhas Åland",
+   "aliases": [
+    "Ilhas Aland",
+    "Åland",
+    "Aland",
+    "Ahvenanmaa"
+   ],
+   "slug": "ilhas-aland",
+   "capitals": {
+    "aland-islands--mariehamn": {
+     "name": "Mariehamn",
+     "aliases": [
+      "Maarianhamina"
+     ]
+    }
+   },
+   "note": null
+  },
+  "azerbaijan": {
+   "name": "Azerbaijão",
+   "officialName": "República do Azerbaijão",
+   "aliases": [
+    "Azərbaycan"
+   ],
+   "slug": "azerbaijao",
+   "capitals": {
+    "azerbaijan--baku": {
+     "name": "Baku",
+     "aliases": [
+      "Bakı"
+     ]
+    }
+   },
+   "note": null
+  },
+  "bosnia-and-herzegovina": {
+   "name": "Bósnia e Herzegovina",
+   "officialName": "Bósnia e Herzegovina",
+   "aliases": [
+    "Bósnia-Herzegovina",
+    "Bósnia e Herzegóvina",
+    "Bósnia-Herzegóvina",
+    "Bosna i Hercegovina"
+   ],
+   "slug": "bosnia-e-herzegovina",
+   "capitals": {
+    "bosnia-and-herzegovina--sarajevo": {
+     "name": "Sarajevo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "barbados": {
+   "name": "Barbados",
+   "officialName": "Barbados",
+   "aliases": [],
+   "slug": "barbados",
+   "capitals": {
+    "barbados--bridgetown": {
+     "name": "Bridgetown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "bangladesh": {
+   "name": "Bangladesh",
+   "officialName": "República Popular do Bangladesh",
+   "aliases": [
+    "Bangladexe"
+   ],
+   "slug": "bangladesh",
+   "capitals": {
+    "bangladesh--dhaka": {
+     "name": "Daca",
+     "aliases": [
+      "Dhaka",
+      "Dacca"
+     ]
+    }
+   },
+   "note": null
+  },
+  "belgium": {
+   "name": "Bélgica",
+   "officialName": "Reino da Bélgica",
+   "aliases": [
+    "België",
+    "Belgique",
+    "Belgien"
+   ],
+   "slug": "belgica",
+   "capitals": {
+    "belgium--brussels": {
+     "name": "Bruxelas",
+     "aliases": [
+      "Bruxelles",
+      "Brussel"
+     ]
+    }
+   },
+   "note": null
+  },
+  "burkina-faso": {
+   "name": "Burkina Faso",
+   "officialName": "Burkina Faso",
+   "aliases": [
+    "Burquina Faso",
+    "Burquina"
+   ],
+   "slug": "burkina-faso",
+   "capitals": {
+    "burkina-faso--ouagadougou": {
+     "name": "Uagadugu",
+     "aliases": [
+      "Ouagadougou"
+     ]
+    }
+   },
+   "note": null
+  },
+  "bulgaria": {
+   "name": "Bulgária",
+   "officialName": "República da Bulgária",
+   "aliases": [],
+   "slug": "bulgaria",
+   "capitals": {
+    "bulgaria--sofia": {
+     "name": "Sófia",
+     "aliases": [
+      "Sofia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "bahrain": {
+   "name": "Bahrein",
+   "officialName": "Reino do Bahrein",
+   "aliases": [
+    "Barein",
+    "Barém",
+    "Bareine",
+    "Bahrain"
+   ],
+   "slug": "bahrein",
+   "capitals": {
+    "bahrain--manama": {
+     "name": "Manama",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "burundi": {
+   "name": "Burundi",
+   "officialName": "República do Burundi",
+   "aliases": [],
+   "slug": "burundi",
+   "capitals": {
+    "burundi--gitega": {
+     "name": "Gitega",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "benin": {
+   "name": "Benin",
+   "officialName": "República do Benin",
+   "aliases": [
+    "Benim"
+   ],
+   "slug": "benin",
+   "capitals": {
+    "benin--porto-novo": {
+     "name": "Porto Novo",
+     "aliases": []
+    },
+    "benin--cotonou": {
+     "name": "Cotonu",
+     "aliases": [
+      "Cotonou"
+     ]
+    }
+   },
+   "note": null
+  },
+  "saint-barthelemy": {
+   "name": "São Bartolomeu",
+   "officialName": "Coletividade de São Bartolomeu",
+   "aliases": [
+    "Saint-Barthélemy"
+   ],
+   "slug": "sao-bartolomeu",
+   "capitals": {
+    "saint-barthelemy--gustavia": {
+     "name": "Gustavia",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "bermuda": {
+   "name": "Bermudas",
+   "officialName": "Bermudas",
+   "aliases": [
+    "Bermuda"
+   ],
+   "slug": "bermudas",
+   "capitals": {
+    "bermuda--hamilton": {
+     "name": "Hamilton",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "brunei": {
+   "name": "Brunei",
+   "officialName": "Brunei Darussalam",
+   "aliases": [],
+   "slug": "brunei",
+   "capitals": {
+    "brunei--bandar-seri-begawan": {
+     "name": "Bandar Seri Begawan",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "bolivia": {
+   "name": "Bolívia",
+   "officialName": "Estado Plurinacional da Bolívia",
+   "aliases": [],
+   "slug": "bolivia",
+   "capitals": {
+    "bolivia--sucre": {
+     "name": "Sucre",
+     "aliases": []
+    },
+    "bolivia--la-paz": {
+     "name": "La Paz",
+     "aliases": []
+    }
+   },
+   "note": "Sucre é a capital constitucional; La Paz é a sede do governo."
+  },
+  "caribbean-netherlands": {
+   "name": "Países Baixos Caribenhos",
+   "officialName": "Bonaire, Santo Eustáquio e Saba",
+   "aliases": [
+    "Caribe Neerlandês",
+    "Bonaire",
+    "Ilhas BES",
+    "Bonaire, Santo Eustáquio e Saba"
+   ],
+   "slug": "paises-baixos-caribenhos",
+   "capitals": {
+    "caribbean-netherlands--kralendijk": {
+     "name": "Kralendijk",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "brazil": {
+   "name": "Brasil",
+   "officialName": "República Federativa do Brasil",
+   "aliases": [],
+   "slug": "brasil",
+   "capitals": {
+    "brazil--brasilia": {
+     "name": "Brasília",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "bahamas": {
+   "name": "Bahamas",
+   "officialName": "Comunidade das Bahamas",
+   "aliases": [],
+   "slug": "bahamas",
+   "capitals": {
+    "bahamas--nassau": {
+     "name": "Nassau",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "bhutan": {
+   "name": "Butão",
+   "officialName": "Reino do Butão",
+   "aliases": [
+    "Butã"
+   ],
+   "slug": "butao",
+   "capitals": {
+    "bhutan--thimphu": {
+     "name": "Timbu",
+     "aliases": [
+      "Thimphu",
+      "Timpu"
+     ]
+    }
+   },
+   "note": null
+  },
+  "bouvet-island": {
+   "name": "Ilha Bouvet",
+   "officialName": "Ilha Bouvet",
+   "aliases": [
+    "Bouvet",
+    "Bouvetøya"
+   ],
+   "slug": "ilha-bouvet",
+   "capitals": {},
+   "note": null
+  },
+  "botswana": {
+   "name": "Botsuana",
+   "officialName": "República do Botsuana",
+   "aliases": [
+    "Botswana"
+   ],
+   "slug": "botsuana",
+   "capitals": {
+    "botswana--gaborone": {
+     "name": "Gaborone",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "belarus": {
+   "name": "Bielorrússia",
+   "officialName": "República da Bielorrússia",
+   "aliases": [
+    "Belarus",
+    "Bielorússia"
+   ],
+   "slug": "bielorrussia",
+   "capitals": {
+    "belarus--minsk": {
+     "name": "Minsk",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "belize": {
+   "name": "Belize",
+   "officialName": "Belize",
+   "aliases": [],
+   "slug": "belize",
+   "capitals": {
+    "belize--belmopan": {
+     "name": "Belmopã",
+     "aliases": [
+      "Belmopan"
+     ]
+    }
+   },
+   "note": null
+  },
+  "canada": {
+   "name": "Canadá",
+   "officialName": "Canadá",
+   "aliases": [],
+   "slug": "canada",
+   "capitals": {
+    "canada--ottawa": {
+     "name": "Ottawa",
+     "aliases": [
+      "Otava"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cocos-keeling-islands": {
+   "name": "Ilhas Cocos (Keeling)",
+   "officialName": "Território das Ilhas Cocos (Keeling)",
+   "aliases": [
+    "Ilhas Cocos",
+    "Ilhas Keeling"
+   ],
+   "slug": "ilhas-cocos-keeling",
+   "capitals": {
+    "cocos-keeling-islands--west-island": {
+     "name": "West Island",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "dr-congo": {
+   "name": "República Democrática do Congo",
+   "officialName": "República Democrática do Congo",
+   "aliases": [
+    "Congo - Kinshasa",
+    "RD Congo",
+    "RDC",
+    "Congo-Kinshasa",
+    "RD do Congo"
+   ],
+   "slug": "republica-democratica-do-congo",
+   "capitals": {
+    "dr-congo--kinshasa": {
+     "name": "Kinshasa",
+     "aliases": [
+      "Quinxassa"
+     ]
+    }
+   },
+   "note": null
+  },
+  "central-african-republic": {
+   "name": "República Centro-Africana",
+   "officialName": "República Centro-Africana",
+   "aliases": [
+    "RCA"
+   ],
+   "slug": "republica-centro-africana",
+   "capitals": {
+    "central-african-republic--bangui": {
+     "name": "Bangui",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "congo": {
+   "name": "República do Congo",
+   "officialName": "República do Congo",
+   "aliases": [
+    "Congo",
+    "Congo-Brazzaville"
+   ],
+   "slug": "republica-do-congo",
+   "capitals": {
+    "congo--brazzaville": {
+     "name": "Brazzaville",
+     "aliases": [
+      "Brazavile"
+     ]
+    }
+   },
+   "note": null
+  },
+  "switzerland": {
+   "name": "Suíça",
+   "officialName": "Confederação Suíça",
+   "aliases": [
+    "Schweiz",
+    "Suisse",
+    "Svizzera",
+    "Svizra"
+   ],
+   "slug": "suica",
+   "capitals": {
+    "switzerland--bern": {
+     "name": "Berna",
+     "aliases": [
+      "Bern",
+      "Berne"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cote-divoire": {
+   "name": "Costa do Marfim",
+   "officialName": "República da Costa do Marfim",
+   "aliases": [
+    "Côte d’Ivoire",
+    "Côte d'Ivoire"
+   ],
+   "slug": "costa-do-marfim",
+   "capitals": {
+    "cote-divoire--yamoussoukro": {
+     "name": "Yamoussoukro",
+     "aliases": [
+      "Iamussucro"
+     ]
+    },
+    "cote-divoire--abidjan": {
+     "name": "Abidjan",
+     "aliases": [
+      "Abidjã"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cook-islands": {
+   "name": "Ilhas Cook",
+   "officialName": "Ilhas Cook",
+   "aliases": [],
+   "slug": "ilhas-cook",
+   "capitals": {
+    "cook-islands--avarua": {
+     "name": "Avarua",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "chile": {
+   "name": "Chile",
+   "officialName": "República do Chile",
+   "aliases": [],
+   "slug": "chile",
+   "capitals": {
+    "chile--santiago": {
+     "name": "Santiago",
+     "aliases": [
+      "Santiago do Chile",
+      "Santiago de Chile"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cameroon": {
+   "name": "Camarões",
+   "officialName": "República dos Camarões",
+   "aliases": [
+    "Camarão",
+    "Cameroun"
+   ],
+   "slug": "camaroes",
+   "capitals": {
+    "cameroon--yaounde": {
+     "name": "Iaundé",
+     "aliases": [
+      "Yaoundé"
+     ]
+    }
+   },
+   "note": null
+  },
+  "china": {
+   "name": "China",
+   "officialName": "República Popular da China",
+   "aliases": [
+    "RPC",
+    "Zhongguo"
+   ],
+   "slug": "china",
+   "capitals": {
+    "china--beijing": {
+     "name": "Pequim",
+     "aliases": [
+      "Beijing"
+     ]
+    }
+   },
+   "note": null
+  },
+  "colombia": {
+   "name": "Colômbia",
+   "officialName": "República da Colômbia",
+   "aliases": [],
+   "slug": "colombia",
+   "capitals": {
+    "colombia--bogota": {
+     "name": "Bogotá",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "costa-rica": {
+   "name": "Costa Rica",
+   "officialName": "República da Costa Rica",
+   "aliases": [],
+   "slug": "costa-rica",
+   "capitals": {
+    "costa-rica--san-jose": {
+     "name": "San José",
+     "aliases": [
+      "São José"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cuba": {
+   "name": "Cuba",
+   "officialName": "República de Cuba",
+   "aliases": [],
+   "slug": "cuba",
+   "capitals": {
+    "cuba--havana": {
+     "name": "Havana",
+     "aliases": [
+      "La Habana"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cape-verde": {
+   "name": "Cabo Verde",
+   "officialName": "República de Cabo Verde",
+   "aliases": [],
+   "slug": "cabo-verde",
+   "capitals": {
+    "cape-verde--praia": {
+     "name": "Praia",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "curacao": {
+   "name": "Curaçao",
+   "officialName": "País de Curaçao",
+   "aliases": [],
+   "slug": "curacao",
+   "capitals": {
+    "curacao--willemstad": {
+     "name": "Willemstad",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "christmas-island": {
+   "name": "Ilha Christmas",
+   "officialName": "Território da Ilha Christmas",
+   "aliases": [
+    "Ilha do Natal"
+   ],
+   "slug": "ilha-christmas",
+   "capitals": {
+    "christmas-island--flying-fish-cove": {
+     "name": "Flying Fish Cove",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "cyprus": {
+   "name": "Chipre",
+   "officialName": "República de Chipre",
+   "aliases": [],
+   "slug": "chipre",
+   "capitals": {
+    "cyprus--nicosia": {
+     "name": "Nicósia",
+     "aliases": [
+      "Nicosia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "czechia": {
+   "name": "Tchéquia",
+   "officialName": "República Tcheca",
+   "aliases": [
+    "República Tcheca",
+    "Chéquia",
+    "República Checa",
+    "Česko",
+    "Česká republika"
+   ],
+   "slug": "tchequia",
+   "capitals": {
+    "czechia--prague": {
+     "name": "Praga",
+     "aliases": [
+      "Praha"
+     ]
+    }
+   },
+   "note": null
+  },
+  "germany": {
+   "name": "Alemanha",
+   "officialName": "República Federal da Alemanha",
+   "aliases": [
+    "Deutschland"
+   ],
+   "slug": "alemanha",
+   "capitals": {
+    "germany--berlin": {
+     "name": "Berlim",
+     "aliases": [
+      "Berlin"
+     ]
+    }
+   },
+   "note": null
+  },
+  "djibouti": {
+   "name": "Djibuti",
+   "officialName": "República do Djibuti",
+   "aliases": [
+    "Jibuti"
+   ],
+   "slug": "djibuti",
+   "capitals": {
+    "djibouti--djibouti": {
+     "name": "Djibuti",
+     "aliases": [
+      "Jibuti",
+      "Cidade do Djibuti"
+     ]
+    }
+   },
+   "note": null
+  },
+  "denmark": {
+   "name": "Dinamarca",
+   "officialName": "Reino da Dinamarca",
+   "aliases": [
+    "Danmark"
+   ],
+   "slug": "dinamarca",
+   "capitals": {
+    "denmark--copenhagen": {
+     "name": "Copenhague",
+     "aliases": [
+      "København",
+      "Copenhaga"
+     ]
+    }
+   },
+   "note": null
+  },
+  "dominica": {
+   "name": "Dominica",
+   "officialName": "Comunidade da Dominica",
+   "aliases": [],
+   "slug": "dominica",
+   "capitals": {
+    "dominica--roseau": {
+     "name": "Roseau",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "dominican-republic": {
+   "name": "República Dominicana",
+   "officialName": "República Dominicana",
+   "aliases": [],
+   "slug": "republica-dominicana",
+   "capitals": {
+    "dominican-republic--santo-domingo": {
+     "name": "Santo Domingo",
+     "aliases": [
+      "São Domingos"
+     ]
+    }
+   },
+   "note": null
+  },
+  "algeria": {
+   "name": "Argélia",
+   "officialName": "República Argelina Democrática e Popular",
+   "aliases": [],
+   "slug": "argelia",
+   "capitals": {
+    "algeria--algiers": {
+     "name": "Argel",
+     "aliases": [
+      "Alger"
+     ]
+    }
+   },
+   "note": null
+  },
+  "ecuador": {
+   "name": "Equador",
+   "officialName": "República do Equador",
+   "aliases": [
+    "Ecuador"
+   ],
+   "slug": "equador",
+   "capitals": {
+    "ecuador--quito": {
+     "name": "Quito",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "estonia": {
+   "name": "Estônia",
+   "officialName": "República da Estônia",
+   "aliases": [
+    "Estónia",
+    "Eesti"
+   ],
+   "slug": "estonia",
+   "capitals": {
+    "estonia--tallinn": {
+     "name": "Tallinn",
+     "aliases": [
+      "Talin"
+     ]
+    }
+   },
+   "note": null
+  },
+  "egypt": {
+   "name": "Egito",
+   "officialName": "República Árabe do Egito",
+   "aliases": [
+    "Egipto"
+   ],
+   "slug": "egito",
+   "capitals": {
+    "egypt--cairo": {
+     "name": "Cairo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "western-sahara": {
+   "name": "Saara Ocidental",
+   "officialName": "Saara Ocidental",
+   "aliases": [
+    "Sahara Ocidental"
+   ],
+   "slug": "saara-ocidental",
+   "capitals": {
+    "western-sahara--el-aaiun": {
+     "name": "El Aaiún",
+     "aliases": [
+      "Laayoune",
+      "Laâyoune",
+      "El Aiune"
+     ]
+    }
+   },
+   "note": "Território não autônomo segundo a ONU. A soberania é disputada entre Marrocos e a República Árabe Saaraui Democrática."
+  },
+  "eritrea": {
+   "name": "Eritreia",
+   "officialName": "Estado da Eritreia",
+   "aliases": [],
+   "slug": "eritreia",
+   "capitals": {
+    "eritrea--asmara": {
+     "name": "Asmara",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "spain": {
+   "name": "Espanha",
+   "officialName": "Reino da Espanha",
+   "aliases": [
+    "España"
+   ],
+   "slug": "espanha",
+   "capitals": {
+    "spain--madrid": {
+     "name": "Madri",
+     "aliases": [
+      "Madrid"
+     ]
+    }
+   },
+   "note": null
+  },
+  "ethiopia": {
+   "name": "Etiópia",
+   "officialName": "República Democrática Federal da Etiópia",
+   "aliases": [],
+   "slug": "etiopia",
+   "capitals": {
+    "ethiopia--addis-ababa": {
+     "name": "Adis Abeba",
+     "aliases": [
+      "Addis Abeba",
+      "Addis Ababa"
+     ]
+    }
+   },
+   "note": null
+  },
+  "finland": {
+   "name": "Finlândia",
+   "officialName": "República da Finlândia",
+   "aliases": [
+    "Suomi"
+   ],
+   "slug": "finlandia",
+   "capitals": {
+    "finland--helsinki": {
+     "name": "Helsinque",
+     "aliases": [
+      "Helsinki",
+      "Helsínquia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "fiji": {
+   "name": "Fiji",
+   "officialName": "República de Fiji",
+   "aliases": [
+    "Fidji"
+   ],
+   "slug": "fiji",
+   "capitals": {
+    "fiji--suva": {
+     "name": "Suva",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "falkland-islands": {
+   "name": "Ilhas Malvinas",
+   "officialName": "Ilhas Malvinas (Falkland)",
+   "aliases": [
+    "Ilhas Malvinas (Ilhas Falkland)",
+    "Malvinas",
+    "Ilhas Falkland",
+    "Falkland",
+    "Falklands"
+   ],
+   "slug": "ilhas-malvinas",
+   "capitals": {
+    "falkland-islands--stanley": {
+     "name": "Stanley",
+     "aliases": [
+      "Port Stanley"
+     ]
+    }
+   },
+   "note": "Território Britânico Ultramarino; a soberania é reivindicada pela Argentina."
+  },
+  "micronesia": {
+   "name": "Micronésia",
+   "officialName": "Estados Federados da Micronésia",
+   "aliases": [],
+   "slug": "micronesia",
+   "capitals": {
+    "micronesia--palikir": {
+     "name": "Palikir",
+     "aliases": [
+      "Paliquir"
+     ]
+    }
+   },
+   "note": null
+  },
+  "faroe-islands": {
+   "name": "Ilhas Faroé",
+   "officialName": "Ilhas Faroé",
+   "aliases": [
+    "Faroé",
+    "Ilhas Feroé",
+    "Feroé",
+    "Ilhas Faroe",
+    "Føroyar"
+   ],
+   "slug": "ilhas-faroe",
+   "capitals": {
+    "faroe-islands--torshavn": {
+     "name": "Tórshavn",
+     "aliases": [
+      "Thorshavn"
+     ]
+    }
+   },
+   "note": null
+  },
+  "france": {
+   "name": "França",
+   "officialName": "República Francesa",
+   "aliases": [],
+   "slug": "franca",
+   "capitals": {
+    "france--paris": {
+     "name": "Paris",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "gabon": {
+   "name": "Gabão",
+   "officialName": "República Gabonesa",
+   "aliases": [],
+   "slug": "gabao",
+   "capitals": {
+    "gabon--libreville": {
+     "name": "Libreville",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "united-kingdom": {
+   "name": "Reino Unido",
+   "officialName": "Reino Unido da Grã-Bretanha e Irlanda do Norte",
+   "aliases": [
+    "Grã-Bretanha"
+   ],
+   "slug": "reino-unido",
+   "capitals": {
+    "united-kingdom--london": {
+     "name": "Londres",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "grenada": {
+   "name": "Granada",
+   "officialName": "Granada",
+   "aliases": [],
+   "slug": "granada",
+   "capitals": {
+    "grenada--saint-georges": {
+     "name": "Saint George's",
+     "aliases": [
+      "St. George's"
+     ]
+    }
+   },
+   "note": null
+  },
+  "georgia": {
+   "name": "Geórgia",
+   "officialName": "Geórgia",
+   "aliases": [],
+   "slug": "georgia",
+   "capitals": {
+    "georgia--tbilisi": {
+     "name": "Tbilisi",
+     "aliases": [
+      "Tiflis"
+     ]
+    }
+   },
+   "note": null
+  },
+  "french-guiana": {
+   "name": "Guiana Francesa",
+   "officialName": "Guiana Francesa",
+   "aliases": [
+    "Guyane"
+   ],
+   "slug": "guiana-francesa",
+   "capitals": {
+    "french-guiana--cayenne": {
+     "name": "Caiena",
+     "aliases": [
+      "Cayenne"
+     ]
+    }
+   },
+   "note": null
+  },
+  "guernsey": {
+   "name": "Guernsey",
+   "officialName": "Bailiado de Guernsey",
+   "aliases": [
+    "Guernesey"
+   ],
+   "slug": "guernsey",
+   "capitals": {
+    "guernsey--saint-peter-port": {
+     "name": "Saint Peter Port",
+     "aliases": [
+      "St. Peter Port"
+     ]
+    }
+   },
+   "note": null
+  },
+  "ghana": {
+   "name": "Gana",
+   "officialName": "República do Gana",
+   "aliases": [],
+   "slug": "gana",
+   "capitals": {
+    "ghana--accra": {
+     "name": "Acra",
+     "aliases": [
+      "Accra"
+     ]
+    }
+   },
+   "note": null
+  },
+  "gibraltar": {
+   "name": "Gibraltar",
+   "officialName": "Gibraltar",
+   "aliases": [],
+   "slug": "gibraltar",
+   "capitals": {
+    "gibraltar--gibraltar": {
+     "name": "Gibraltar",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "greenland": {
+   "name": "Groenlândia",
+   "officialName": "Groenlândia",
+   "aliases": [
+    "Gronelândia",
+    "Kalaallit Nunaat",
+    "Grønland"
+   ],
+   "slug": "groenlandia",
+   "capitals": {
+    "greenland--nuuk": {
+     "name": "Nuuk",
+     "aliases": [
+      "Godthåb"
+     ]
+    }
+   },
+   "note": null
+  },
+  "gambia": {
+   "name": "Gâmbia",
+   "officialName": "República da Gâmbia",
+   "aliases": [],
+   "slug": "gambia",
+   "capitals": {
+    "gambia--banjul": {
+     "name": "Banjul",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "guinea": {
+   "name": "Guiné",
+   "officialName": "República da Guiné",
+   "aliases": [
+    "Guiné-Conacri"
+   ],
+   "slug": "guine",
+   "capitals": {
+    "guinea--conakry": {
+     "name": "Conacri",
+     "aliases": [
+      "Conakry"
+     ]
+    }
+   },
+   "note": null
+  },
+  "guadeloupe": {
+   "name": "Guadalupe",
+   "officialName": "Guadalupe",
+   "aliases": [],
+   "slug": "guadalupe",
+   "capitals": {
+    "guadeloupe--basse-terre": {
+     "name": "Basse-Terre",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "equatorial-guinea": {
+   "name": "Guiné Equatorial",
+   "officialName": "República da Guiné Equatorial",
+   "aliases": [],
+   "slug": "guine-equatorial",
+   "capitals": {
+    "equatorial-guinea--ciudad-de-la-paz": {
+     "name": "Ciudad de la Paz",
+     "aliases": [
+      "Cidade da Paz",
+      "Oyala"
+     ]
+    },
+    "equatorial-guinea--malabo": {
+     "name": "Malabo",
+     "aliases": []
+    }
+   },
+   "note": "Ciudad de la Paz foi declarada capital por decreto presidencial em janeiro de 2026; os ministérios estão se mudando de Malabo aos poucos."
+  },
+  "greece": {
+   "name": "Grécia",
+   "officialName": "República Helênica",
+   "aliases": [
+    "República Helénica"
+   ],
+   "slug": "grecia",
+   "capitals": {
+    "greece--athens": {
+     "name": "Atenas",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "south-georgia": {
+   "name": "Ilhas Geórgia do Sul e Sandwich do Sul",
+   "officialName": "Ilhas Geórgia do Sul e Sandwich do Sul",
+   "aliases": [
+    "Geórgia do Sul"
+   ],
+   "slug": "ilhas-georgia-do-sul-e-sandwich-do-sul",
+   "capitals": {},
+   "note": null
+  },
+  "guatemala": {
+   "name": "Guatemala",
+   "officialName": "República da Guatemala",
+   "aliases": [],
+   "slug": "guatemala",
+   "capitals": {
+    "guatemala--guatemala-city": {
+     "name": "Cidade da Guatemala",
+     "aliases": [
+      "Guatemala"
+     ]
+    }
+   },
+   "note": null
+  },
+  "guam": {
+   "name": "Guam",
+   "officialName": "Território de Guam",
+   "aliases": [
+    "Guåhån"
+   ],
+   "slug": "guam",
+   "capitals": {
+    "guam--hagatna": {
+     "name": "Hagåtña",
+     "aliases": [
+      "Agana"
+     ]
+    }
+   },
+   "note": null
+  },
+  "guinea-bissau": {
+   "name": "Guiné-Bissau",
+   "officialName": "República da Guiné-Bissau",
+   "aliases": [],
+   "slug": "guine-bissau",
+   "capitals": {
+    "guinea-bissau--bissau": {
+     "name": "Bissau",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "guyana": {
+   "name": "Guiana",
+   "officialName": "República Cooperativa da Guiana",
+   "aliases": [],
+   "slug": "guiana",
+   "capitals": {
+    "guyana--georgetown": {
+     "name": "Georgetown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "hong-kong": {
+   "name": "Hong Kong",
+   "officialName": "Região Administrativa Especial de Hong Kong da República Popular da China",
+   "aliases": [
+    "Hong Kong, RAE da China"
+   ],
+   "slug": "hong-kong",
+   "capitals": {},
+   "note": null
+  },
+  "heard-and-mcdonald-islands": {
+   "name": "Ilhas Heard e McDonald",
+   "officialName": "Território das Ilhas Heard e McDonald",
+   "aliases": [
+    "Ilha Heard"
+   ],
+   "slug": "ilhas-heard-e-mcdonald",
+   "capitals": {},
+   "note": null
+  },
+  "honduras": {
+   "name": "Honduras",
+   "officialName": "República de Honduras",
+   "aliases": [],
+   "slug": "honduras",
+   "capitals": {
+    "honduras--tegucigalpa": {
+     "name": "Tegucigalpa",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "croatia": {
+   "name": "Croácia",
+   "officialName": "República da Croácia",
+   "aliases": [
+    "Hrvatska"
+   ],
+   "slug": "croacia",
+   "capitals": {
+    "croatia--zagreb": {
+     "name": "Zagreb",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "haiti": {
+   "name": "Haiti",
+   "officialName": "República do Haiti",
+   "aliases": [],
+   "slug": "haiti",
+   "capitals": {
+    "haiti--port-au-prince": {
+     "name": "Porto Príncipe",
+     "aliases": [
+      "Port-au-Prince"
+     ]
+    }
+   },
+   "note": null
+  },
+  "hungary": {
+   "name": "Hungria",
+   "officialName": "Hungria",
+   "aliases": [
+    "Magyarország"
+   ],
+   "slug": "hungria",
+   "capitals": {
+    "hungary--budapest": {
+     "name": "Budapeste",
+     "aliases": [
+      "Budapest"
+     ]
+    }
+   },
+   "note": null
+  },
+  "indonesia": {
+   "name": "Indonésia",
+   "officialName": "República da Indonésia",
+   "aliases": [],
+   "slug": "indonesia",
+   "capitals": {
+    "indonesia--jakarta": {
+     "name": "Jacarta",
+     "aliases": [
+      "Jakarta"
+     ]
+    }
+   },
+   "note": null
+  },
+  "ireland": {
+   "name": "Irlanda",
+   "officialName": "Irlanda",
+   "aliases": [
+    "República da Irlanda",
+    "Éire"
+   ],
+   "slug": "irlanda",
+   "capitals": {
+    "ireland--dublin": {
+     "name": "Dublin",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "israel": {
+   "name": "Israel",
+   "officialName": "Estado de Israel",
+   "aliases": [],
+   "slug": "israel",
+   "capitals": {
+    "israel--jerusalem": {
+     "name": "Jerusalém",
+     "aliases": []
+    },
+    "israel--tel-aviv": {
+     "name": "Tel Aviv",
+     "aliases": [
+      "Tel Aviv-Yafo",
+      "Telavive"
+     ]
+    }
+   },
+   "note": "Israel designa Jerusalém como capital, status não reconhecido pela maioria dos países; muitas embaixadas ficam em Tel Aviv."
+  },
+  "isle-of-man": {
+   "name": "Ilha de Man",
+   "officialName": "Ilha de Man",
+   "aliases": [],
+   "slug": "ilha-de-man",
+   "capitals": {
+    "isle-of-man--douglas": {
+     "name": "Douglas",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "india": {
+   "name": "Índia",
+   "officialName": "República da Índia",
+   "aliases": [
+    "Bharat"
+   ],
+   "slug": "india",
+   "capitals": {
+    "india--new-delhi": {
+     "name": "Nova Délhi",
+     "aliases": [
+      "Nova Deli",
+      "Nova Déli",
+      "New Delhi"
+     ]
+    }
+   },
+   "note": null
+  },
+  "british-indian-ocean-territory": {
+   "name": "Território Britânico do Oceano Índico",
+   "officialName": "Território Britânico do Oceano Índico",
+   "aliases": [
+    "Arquipélago de Chagos",
+    "Ilhas Chagos"
+   ],
+   "slug": "territorio-britanico-do-oceano-indico",
+   "capitals": {},
+   "note": null
+  },
+  "iraq": {
+   "name": "Iraque",
+   "officialName": "República do Iraque",
+   "aliases": [],
+   "slug": "iraque",
+   "capitals": {
+    "iraq--baghdad": {
+     "name": "Bagdá",
+     "aliases": [
+      "Bagdad",
+      "Bagdade",
+      "Baghdad"
+     ]
+    }
+   },
+   "note": null
+  },
+  "iran": {
+   "name": "Irã",
+   "officialName": "República Islâmica do Irã",
+   "aliases": [
+    "Irão"
+   ],
+   "slug": "ira",
+   "capitals": {
+    "iran--tehran": {
+     "name": "Teerã",
+     "aliases": [
+      "Teerão",
+      "Tehran",
+      "Teheran"
+     ]
+    }
+   },
+   "note": null
+  },
+  "iceland": {
+   "name": "Islândia",
+   "officialName": "Islândia",
+   "aliases": [
+    "Ísland"
+   ],
+   "slug": "islandia",
+   "capitals": {
+    "iceland--reykjavik": {
+     "name": "Reykjavík",
+     "aliases": [
+      "Reiquiavique"
+     ]
+    }
+   },
+   "note": null
+  },
+  "italy": {
+   "name": "Itália",
+   "officialName": "República Italiana",
+   "aliases": [
+    "Italia"
+   ],
+   "slug": "italia",
+   "capitals": {
+    "italy--rome": {
+     "name": "Roma",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "jersey": {
+   "name": "Jersey",
+   "officialName": "Bailiado de Jersey",
+   "aliases": [],
+   "slug": "jersey",
+   "capitals": {
+    "jersey--saint-helier": {
+     "name": "Saint Helier",
+     "aliases": [
+      "St. Helier"
+     ]
+    }
+   },
+   "note": null
+  },
+  "jamaica": {
+   "name": "Jamaica",
+   "officialName": "Jamaica",
+   "aliases": [],
+   "slug": "jamaica",
+   "capitals": {
+    "jamaica--kingston": {
+     "name": "Kingston",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "jordan": {
+   "name": "Jordânia",
+   "officialName": "Reino Hachemita da Jordânia",
+   "aliases": [],
+   "slug": "jordania",
+   "capitals": {
+    "jordan--amman": {
+     "name": "Amã",
+     "aliases": [
+      "Amman",
+      "Amão"
+     ]
+    }
+   },
+   "note": null
+  },
+  "japan": {
+   "name": "Japão",
+   "officialName": "Japão",
+   "aliases": [
+    "Nippon",
+    "Nihon"
+   ],
+   "slug": "japao",
+   "capitals": {
+    "japan--tokyo": {
+     "name": "Tóquio",
+     "aliases": [
+      "Tokyo"
+     ]
+    }
+   },
+   "note": null
+  },
+  "kenya": {
+   "name": "Quênia",
+   "officialName": "República do Quênia",
+   "aliases": [
+    "Quénia",
+    "Kenya"
+   ],
+   "slug": "quenia",
+   "capitals": {
+    "kenya--nairobi": {
+     "name": "Nairóbi",
+     "aliases": [
+      "Nairobi"
+     ]
+    }
+   },
+   "note": null
+  },
+  "kyrgyzstan": {
+   "name": "Quirguistão",
+   "officialName": "República Quirguiz",
+   "aliases": [
+    "Quirguízia"
+   ],
+   "slug": "quirguistao",
+   "capitals": {
+    "kyrgyzstan--bishkek": {
+     "name": "Bishkek",
+     "aliases": [
+      "Bisqueque"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cambodia": {
+   "name": "Camboja",
+   "officialName": "Reino do Camboja",
+   "aliases": [
+    "Cambodja"
+   ],
+   "slug": "camboja",
+   "capitals": {
+    "cambodia--phnom-penh": {
+     "name": "Phnom Penh",
+     "aliases": [
+      "Pnom Pen",
+      "Pnom Penh"
+     ]
+    }
+   },
+   "note": null
+  },
+  "kiribati": {
+   "name": "Kiribati",
+   "officialName": "República de Kiribati",
+   "aliases": [
+    "Quiribati"
+   ],
+   "slug": "kiribati",
+   "capitals": {
+    "kiribati--south-tarawa": {
+     "name": "Tarawa do Sul",
+     "aliases": [
+      "Tarawa",
+      "South Tarawa"
+     ]
+    }
+   },
+   "note": null
+  },
+  "comoros": {
+   "name": "Comores",
+   "officialName": "União das Comores",
+   "aliases": [],
+   "slug": "comores",
+   "capitals": {
+    "comoros--moroni": {
+     "name": "Moroni",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "saint-kitts-and-nevis": {
+   "name": "São Cristóvão e Névis",
+   "officialName": "Federação de São Cristóvão e Névis",
+   "aliases": [
+    "São Cristóvão e Neves"
+   ],
+   "slug": "sao-cristovao-e-nevis",
+   "capitals": {
+    "saint-kitts-and-nevis--basseterre": {
+     "name": "Basseterre",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "north-korea": {
+   "name": "Coreia do Norte",
+   "officialName": "República Popular Democrática da Coreia",
+   "aliases": [
+    "RPDC",
+    "Coréia do Norte"
+   ],
+   "slug": "coreia-do-norte",
+   "capitals": {
+    "north-korea--pyongyang": {
+     "name": "Pyongyang",
+     "aliases": [
+      "Pionguiangue"
+     ]
+    }
+   },
+   "note": null
+  },
+  "south-korea": {
+   "name": "Coreia do Sul",
+   "officialName": "República da Coreia",
+   "aliases": [
+    "Coréia do Sul"
+   ],
+   "slug": "coreia-do-sul",
+   "capitals": {
+    "south-korea--seoul": {
+     "name": "Seul",
+     "aliases": [
+      "Seoul"
+     ]
+    }
+   },
+   "note": null
+  },
+  "kuwait": {
+   "name": "Kuwait",
+   "officialName": "Estado do Kuwait",
+   "aliases": [
+    "Kuaite"
+   ],
+   "slug": "kuwait",
+   "capitals": {
+    "kuwait--kuwait-city": {
+     "name": "Cidade do Kuwait",
+     "aliases": [
+      "Kuwait",
+      "Kuaite"
+     ]
+    }
+   },
+   "note": null
+  },
+  "cayman-islands": {
+   "name": "Ilhas Cayman",
+   "officialName": "Ilhas Cayman",
+   "aliases": [
+    "Ilhas Caimão",
+    "Ilhas Caimã"
+   ],
+   "slug": "ilhas-cayman",
+   "capitals": {
+    "cayman-islands--george-town": {
+     "name": "George Town",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "kazakhstan": {
+   "name": "Cazaquistão",
+   "officialName": "República do Cazaquistão",
+   "aliases": [
+    "Qazaqstan"
+   ],
+   "slug": "cazaquistao",
+   "capitals": {
+    "kazakhstan--astana": {
+     "name": "Astana",
+     "aliases": [
+      "Nur-Sultan"
+     ]
+    }
+   },
+   "note": null
+  },
+  "laos": {
+   "name": "Laos",
+   "officialName": "República Democrática Popular do Laos",
+   "aliases": [],
+   "slug": "laos",
+   "capitals": {
+    "laos--vientiane": {
+     "name": "Vientiane",
+     "aliases": [
+      "Vienciana"
+     ]
+    }
+   },
+   "note": null
+  },
+  "lebanon": {
+   "name": "Líbano",
+   "officialName": "República Libanesa",
+   "aliases": [],
+   "slug": "libano",
+   "capitals": {
+    "lebanon--beirut": {
+     "name": "Beirute",
+     "aliases": [
+      "Beirut"
+     ]
+    }
+   },
+   "note": null
+  },
+  "saint-lucia": {
+   "name": "Santa Lúcia",
+   "officialName": "Santa Lúcia",
+   "aliases": [],
+   "slug": "santa-lucia",
+   "capitals": {
+    "saint-lucia--castries": {
+     "name": "Castries",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "liechtenstein": {
+   "name": "Liechtenstein",
+   "officialName": "Principado de Liechtenstein",
+   "aliases": [
+    "Listenstaine"
+   ],
+   "slug": "liechtenstein",
+   "capitals": {
+    "liechtenstein--vaduz": {
+     "name": "Vaduz",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "sri-lanka": {
+   "name": "Sri Lanka",
+   "officialName": "República Democrática Socialista do Sri Lanka",
+   "aliases": [],
+   "slug": "sri-lanka",
+   "capitals": {
+    "sri-lanka--sri-jayawardenepura-kotte": {
+     "name": "Sri Jayawardenepura Kotte",
+     "aliases": [
+      "Kotte",
+      "Sri Jayawardenapura Kotte",
+      "Sri Jayewardenepura Kotte"
+     ]
+    },
+    "sri-lanka--colombo": {
+     "name": "Colombo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "liberia": {
+   "name": "Libéria",
+   "officialName": "República da Libéria",
+   "aliases": [],
+   "slug": "liberia",
+   "capitals": {
+    "liberia--monrovia": {
+     "name": "Monróvia",
+     "aliases": [
+      "Monrovia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "lesotho": {
+   "name": "Lesoto",
+   "officialName": "Reino do Lesoto",
+   "aliases": [
+    "Lesotho"
+   ],
+   "slug": "lesoto",
+   "capitals": {
+    "lesotho--maseru": {
+     "name": "Maseru",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "lithuania": {
+   "name": "Lituânia",
+   "officialName": "República da Lituânia",
+   "aliases": [
+    "Lietuva"
+   ],
+   "slug": "lituania",
+   "capitals": {
+    "lithuania--vilnius": {
+     "name": "Vilnius",
+     "aliases": [
+      "Vílnius"
+     ]
+    }
+   },
+   "note": null
+  },
+  "luxembourg": {
+   "name": "Luxemburgo",
+   "officialName": "Grão-Ducado de Luxemburgo",
+   "aliases": [
+    "Lëtzebuerg",
+    "Luxembourg"
+   ],
+   "slug": "luxemburgo",
+   "capitals": {
+    "luxembourg--luxembourg": {
+     "name": "Luxemburgo",
+     "aliases": [
+      "Cidade de Luxemburgo",
+      "Luxembourg"
+     ]
+    }
+   },
+   "note": null
+  },
+  "latvia": {
+   "name": "Letônia",
+   "officialName": "República da Letônia",
+   "aliases": [
+    "Letónia",
+    "Latvija"
+   ],
+   "slug": "letonia",
+   "capitals": {
+    "latvia--riga": {
+     "name": "Riga",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "libya": {
+   "name": "Líbia",
+   "officialName": "Estado da Líbia",
+   "aliases": [],
+   "slug": "libia",
+   "capitals": {
+    "libya--tripoli": {
+     "name": "Trípoli",
+     "aliases": [
+      "Tripoli"
+     ]
+    }
+   },
+   "note": null
+  },
+  "morocco": {
+   "name": "Marrocos",
+   "officialName": "Reino de Marrocos",
+   "aliases": [],
+   "slug": "marrocos",
+   "capitals": {
+    "morocco--rabat": {
+     "name": "Rabat",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "monaco": {
+   "name": "Mônaco",
+   "officialName": "Principado de Mônaco",
+   "aliases": [
+    "Mónaco"
+   ],
+   "slug": "monaco",
+   "capitals": {
+    "monaco--monaco": {
+     "name": "Mônaco",
+     "aliases": [
+      "Mónaco",
+      "Monaco"
+     ]
+    }
+   },
+   "note": null
+  },
+  "moldova": {
+   "name": "Moldávia",
+   "officialName": "República da Moldávia",
+   "aliases": [
+    "Moldova"
+   ],
+   "slug": "moldavia",
+   "capitals": {
+    "moldova--chisinau": {
+     "name": "Chișinău",
+     "aliases": [
+      "Quixinau",
+      "Kishinev"
+     ]
+    }
+   },
+   "note": null
+  },
+  "montenegro": {
+   "name": "Montenegro",
+   "officialName": "Montenegro",
+   "aliases": [
+    "Crna Gora"
+   ],
+   "slug": "montenegro",
+   "capitals": {
+    "montenegro--podgorica": {
+     "name": "Podgorica",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "saint-martin": {
+   "name": "São Martinho",
+   "officialName": "Coletividade de São Martinho",
+   "aliases": [
+    "Saint-Martin"
+   ],
+   "slug": "sao-martinho",
+   "capitals": {
+    "saint-martin--marigot": {
+     "name": "Marigot",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "madagascar": {
+   "name": "Madagascar",
+   "officialName": "República de Madagascar",
+   "aliases": [
+    "Madagáscar"
+   ],
+   "slug": "madagascar",
+   "capitals": {
+    "madagascar--antananarivo": {
+     "name": "Antananarivo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "marshall-islands": {
+   "name": "Ilhas Marshall",
+   "officialName": "República das Ilhas Marshall",
+   "aliases": [],
+   "slug": "ilhas-marshall",
+   "capitals": {
+    "marshall-islands--majuro": {
+     "name": "Majuro",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "north-macedonia": {
+   "name": "Macedônia do Norte",
+   "officialName": "República da Macedônia do Norte",
+   "aliases": [
+    "Macedônia",
+    "Macedónia do Norte",
+    "Macedónia",
+    "Severna Makedonija"
+   ],
+   "slug": "macedonia-do-norte",
+   "capitals": {
+    "north-macedonia--skopje": {
+     "name": "Escópia",
+     "aliases": [
+      "Skopje"
+     ]
+    }
+   },
+   "note": null
+  },
+  "mali": {
+   "name": "Mali",
+   "officialName": "República do Mali",
+   "aliases": [],
+   "slug": "mali",
+   "capitals": {
+    "mali--bamako": {
+     "name": "Bamako",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "myanmar": {
+   "name": "Mianmar",
+   "officialName": "República da União de Mianmar",
+   "aliases": [
+    "Mianmar (Birmânia)",
+    "Myanmar",
+    "Birmânia"
+   ],
+   "slug": "mianmar",
+   "capitals": {
+    "myanmar--naypyidaw": {
+     "name": "Naypyidaw",
+     "aliases": [
+      "Nay Pyi Taw",
+      "Nepiedó"
+     ]
+    }
+   },
+   "note": null
+  },
+  "mongolia": {
+   "name": "Mongólia",
+   "officialName": "Mongólia",
+   "aliases": [],
+   "slug": "mongolia",
+   "capitals": {
+    "mongolia--ulaanbaatar": {
+     "name": "Ulan Bator",
+     "aliases": [
+      "Ulaanbaatar",
+      "Ulão Bator"
+     ]
+    }
+   },
+   "note": null
+  },
+  "macao": {
+   "name": "Macau",
+   "officialName": "Região Administrativa Especial de Macau da República Popular da China",
+   "aliases": [
+    "Macau, RAE da China",
+    "Macao"
+   ],
+   "slug": "macau",
+   "capitals": {},
+   "note": null
+  },
+  "northern-mariana-islands": {
+   "name": "Ilhas Marianas do Norte",
+   "officialName": "Comunidade das Ilhas Marianas do Norte",
+   "aliases": [
+    "Marianas do Norte"
+   ],
+   "slug": "ilhas-marianas-do-norte",
+   "capitals": {
+    "northern-mariana-islands--saipan": {
+     "name": "Saipan",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "martinique": {
+   "name": "Martinica",
+   "officialName": "Martinica",
+   "aliases": [],
+   "slug": "martinica",
+   "capitals": {
+    "martinique--fort-de-france": {
+     "name": "Fort-de-France",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "mauritania": {
+   "name": "Mauritânia",
+   "officialName": "República Islâmica da Mauritânia",
+   "aliases": [],
+   "slug": "mauritania",
+   "capitals": {
+    "mauritania--nouakchott": {
+     "name": "Nouakchott",
+     "aliases": [
+      "Nuaquechote"
+     ]
+    }
+   },
+   "note": null
+  },
+  "montserrat": {
+   "name": "Montserrat",
+   "officialName": "Montserrat",
+   "aliases": [],
+   "slug": "montserrat",
+   "capitals": {
+    "montserrat--plymouth": {
+     "name": "Plymouth",
+     "aliases": []
+    },
+    "montserrat--brades": {
+     "name": "Brades",
+     "aliases": []
+    }
+   },
+   "note": "Plymouth, a capital oficial, foi abandonada após erupções vulcânicas em 1995–97; o governo funciona em Brades."
+  },
+  "malta": {
+   "name": "Malta",
+   "officialName": "República de Malta",
+   "aliases": [],
+   "slug": "malta",
+   "capitals": {
+    "malta--valletta": {
+     "name": "Valeta",
+     "aliases": [
+      "Valletta"
+     ]
+    }
+   },
+   "note": null
+  },
+  "mauritius": {
+   "name": "Maurício",
+   "officialName": "República de Maurício",
+   "aliases": [
+    "Maurícia",
+    "Ilhas Maurício"
+   ],
+   "slug": "mauricio",
+   "capitals": {
+    "mauritius--port-louis": {
+     "name": "Port Louis",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "maldives": {
+   "name": "Maldivas",
+   "officialName": "República das Maldivas",
+   "aliases": [],
+   "slug": "maldivas",
+   "capitals": {
+    "maldives--male": {
+     "name": "Malé",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "malawi": {
+   "name": "Malaui",
+   "officialName": "República do Malawi",
+   "aliases": [
+    "Malawi",
+    "Malávi"
+   ],
+   "slug": "malaui",
+   "capitals": {
+    "malawi--lilongwe": {
+     "name": "Lilongwe",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "mexico": {
+   "name": "México",
+   "officialName": "Estados Unidos Mexicanos",
+   "aliases": [],
+   "slug": "mexico",
+   "capitals": {
+    "mexico--mexico-city": {
+     "name": "Cidade do México",
+     "aliases": [
+      "Ciudad de México",
+      "CDMX"
+     ]
+    }
+   },
+   "note": null
+  },
+  "malaysia": {
+   "name": "Malásia",
+   "officialName": "Malásia",
+   "aliases": [],
+   "slug": "malasia",
+   "capitals": {
+    "malaysia--kuala-lumpur": {
+     "name": "Kuala Lumpur",
+     "aliases": []
+    },
+    "malaysia--putrajaya": {
+     "name": "Putrajaya",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "mozambique": {
+   "name": "Moçambique",
+   "officialName": "República de Moçambique",
+   "aliases": [],
+   "slug": "mocambique",
+   "capitals": {
+    "mozambique--maputo": {
+     "name": "Maputo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "namibia": {
+   "name": "Namíbia",
+   "officialName": "República da Namíbia",
+   "aliases": [],
+   "slug": "namibia",
+   "capitals": {
+    "namibia--windhoek": {
+     "name": "Windhoek",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "new-caledonia": {
+   "name": "Nova Caledônia",
+   "officialName": "Nova Caledônia",
+   "aliases": [
+    "Nova Caledónia",
+    "Nouvelle-Calédonie"
+   ],
+   "slug": "nova-caledonia",
+   "capitals": {
+    "new-caledonia--noumea": {
+     "name": "Nouméa",
+     "aliases": [
+      "Numeia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "niger": {
+   "name": "Níger",
+   "officialName": "República do Níger",
+   "aliases": [],
+   "slug": "niger",
+   "capitals": {
+    "niger--niamey": {
+     "name": "Niamey",
+     "aliases": [
+      "Niamei"
+     ]
+    }
+   },
+   "note": null
+  },
+  "norfolk-island": {
+   "name": "Ilha Norfolk",
+   "officialName": "Território da Ilha Norfolk",
+   "aliases": [],
+   "slug": "ilha-norfolk",
+   "capitals": {
+    "norfolk-island--kingston": {
+     "name": "Kingston",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "nigeria": {
+   "name": "Nigéria",
+   "officialName": "República Federal da Nigéria",
+   "aliases": [],
+   "slug": "nigeria",
+   "capitals": {
+    "nigeria--abuja": {
+     "name": "Abuja",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "nicaragua": {
+   "name": "Nicarágua",
+   "officialName": "República da Nicarágua",
+   "aliases": [],
+   "slug": "nicaragua",
+   "capitals": {
+    "nicaragua--managua": {
+     "name": "Manágua",
+     "aliases": [
+      "Managua"
+     ]
+    }
+   },
+   "note": null
+  },
+  "netherlands": {
+   "name": "Países Baixos",
+   "officialName": "Reino dos Países Baixos",
+   "aliases": [
+    "Holanda",
+    "Nederland"
+   ],
+   "slug": "paises-baixos",
+   "capitals": {
+    "netherlands--amsterdam": {
+     "name": "Amsterdã",
+     "aliases": [
+      "Amesterdão",
+      "Amsterdam"
+     ]
+    },
+    "netherlands--the-hague": {
+     "name": "Haia",
+     "aliases": [
+      "Den Haag"
+     ]
+    }
+   },
+   "note": "Amsterdã é a capital constitucional; o governo funciona em Haia."
+  },
+  "norway": {
+   "name": "Noruega",
+   "officialName": "Reino da Noruega",
+   "aliases": [
+    "Norge",
+    "Noreg"
+   ],
+   "slug": "noruega",
+   "capitals": {
+    "norway--oslo": {
+     "name": "Oslo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "nepal": {
+   "name": "Nepal",
+   "officialName": "República Democrática Federal do Nepal",
+   "aliases": [],
+   "slug": "nepal",
+   "capitals": {
+    "nepal--kathmandu": {
+     "name": "Katmandu",
+     "aliases": [
+      "Kathmandu"
+     ]
+    }
+   },
+   "note": null
+  },
+  "nauru": {
+   "name": "Nauru",
+   "officialName": "República de Nauru",
+   "aliases": [],
+   "slug": "nauru",
+   "capitals": {
+    "nauru--yaren": {
+     "name": "Yaren",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "niue": {
+   "name": "Niue",
+   "officialName": "Niue",
+   "aliases": [],
+   "slug": "niue",
+   "capitals": {
+    "niue--alofi": {
+     "name": "Alofi",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "new-zealand": {
+   "name": "Nova Zelândia",
+   "officialName": "Nova Zelândia",
+   "aliases": [
+    "Aotearoa da Nova Zelândia",
+    "Aotearoa"
+   ],
+   "slug": "nova-zelandia",
+   "capitals": {
+    "new-zealand--wellington": {
+     "name": "Wellington",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "oman": {
+   "name": "Omã",
+   "officialName": "Sultanato de Omã",
+   "aliases": [
+    "Omão"
+   ],
+   "slug": "oma",
+   "capitals": {
+    "oman--muscat": {
+     "name": "Mascate",
+     "aliases": [
+      "Muscat"
+     ]
+    }
+   },
+   "note": null
+  },
+  "panama": {
+   "name": "Panamá",
+   "officialName": "República do Panamá",
+   "aliases": [],
+   "slug": "panama",
+   "capitals": {
+    "panama--panama-city": {
+     "name": "Cidade do Panamá",
+     "aliases": [
+      "Panamá"
+     ]
+    }
+   },
+   "note": null
+  },
+  "peru": {
+   "name": "Peru",
+   "officialName": "República do Peru",
+   "aliases": [
+    "Perú"
+   ],
+   "slug": "peru",
+   "capitals": {
+    "peru--lima": {
+     "name": "Lima",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "french-polynesia": {
+   "name": "Polinésia Francesa",
+   "officialName": "Polinésia Francesa",
+   "aliases": [
+    "Polynésie française"
+   ],
+   "slug": "polinesia-francesa",
+   "capitals": {
+    "french-polynesia--papeete": {
+     "name": "Papeete",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "papua-new-guinea": {
+   "name": "Papua-Nova Guiné",
+   "officialName": "Estado Independente de Papua-Nova Guiné",
+   "aliases": [
+    "Papua Nova Guiné"
+   ],
+   "slug": "papua-nova-guine",
+   "capitals": {
+    "papua-new-guinea--port-moresby": {
+     "name": "Port Moresby",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "philippines": {
+   "name": "Filipinas",
+   "officialName": "República das Filipinas",
+   "aliases": [
+    "Pilipinas"
+   ],
+   "slug": "filipinas",
+   "capitals": {
+    "philippines--manila": {
+     "name": "Manila",
+     "aliases": [
+      "Manilha"
+     ]
+    }
+   },
+   "note": null
+  },
+  "pakistan": {
+   "name": "Paquistão",
+   "officialName": "República Islâmica do Paquistão",
+   "aliases": [],
+   "slug": "paquistao",
+   "capitals": {
+    "pakistan--islamabad": {
+     "name": "Islamabad",
+     "aliases": [
+      "Islamabade"
+     ]
+    }
+   },
+   "note": null
+  },
+  "poland": {
+   "name": "Polônia",
+   "officialName": "República da Polônia",
+   "aliases": [
+    "Polónia",
+    "Polska"
+   ],
+   "slug": "polonia",
+   "capitals": {
+    "poland--warsaw": {
+     "name": "Varsóvia",
+     "aliases": [
+      "Warszawa"
+     ]
+    }
+   },
+   "note": null
+  },
+  "saint-pierre-and-miquelon": {
+   "name": "São Pedro e Miquelão",
+   "officialName": "Coletividade Territorial de São Pedro e Miquelão",
+   "aliases": [
+    "Saint-Pierre e Miquelon",
+    "Saint-Pierre-et-Miquelon"
+   ],
+   "slug": "sao-pedro-e-miquelao",
+   "capitals": {
+    "saint-pierre-and-miquelon--saint-pierre": {
+     "name": "Saint-Pierre",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "pitcairn-islands": {
+   "name": "Ilhas Pitcairn",
+   "officialName": "Ilhas Pitcairn, Henderson, Ducie e Oeno",
+   "aliases": [
+    "Pitcairn"
+   ],
+   "slug": "ilhas-pitcairn",
+   "capitals": {
+    "pitcairn-islands--adamstown": {
+     "name": "Adamstown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "puerto-rico": {
+   "name": "Porto Rico",
+   "officialName": "Estado Livre Associado de Porto Rico",
+   "aliases": [
+    "Puerto Rico"
+   ],
+   "slug": "porto-rico",
+   "capitals": {
+    "puerto-rico--san-juan": {
+     "name": "San Juan",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "palestine": {
+   "name": "Palestina",
+   "officialName": "Estado da Palestina",
+   "aliases": [
+    "Territórios palestinos",
+    "Territórios Palestinos",
+    "Estado da Palestina"
+   ],
+   "slug": "palestina",
+   "capitals": {
+    "palestine--east-jerusalem": {
+     "name": "Jerusalém Oriental",
+     "aliases": [
+      "Jerusalém"
+     ]
+    },
+    "palestine--ramallah": {
+     "name": "Ramallah",
+     "aliases": [
+      "Ramala"
+     ]
+    }
+   },
+   "note": "Estado observador não membro da ONU. Jerusalém Oriental é a capital proclamada; as instituições de governo funcionam em Ramallah."
+  },
+  "portugal": {
+   "name": "Portugal",
+   "officialName": "República Portuguesa",
+   "aliases": [],
+   "slug": "portugal",
+   "capitals": {
+    "portugal--lisbon": {
+     "name": "Lisboa",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "palau": {
+   "name": "Palau",
+   "officialName": "República de Palau",
+   "aliases": [],
+   "slug": "palau",
+   "capitals": {
+    "palau--ngerulmud": {
+     "name": "Ngerulmud",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "paraguay": {
+   "name": "Paraguai",
+   "officialName": "República do Paraguai",
+   "aliases": [],
+   "slug": "paraguai",
+   "capitals": {
+    "paraguay--asuncion": {
+     "name": "Assunção",
+     "aliases": [
+      "Asunción"
+     ]
+    }
+   },
+   "note": null
+  },
+  "qatar": {
+   "name": "Catar",
+   "officialName": "Estado do Catar",
+   "aliases": [
+    "Qatar"
+   ],
+   "slug": "catar",
+   "capitals": {
+    "qatar--doha": {
+     "name": "Doha",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "reunion": {
+   "name": "Reunião",
+   "officialName": "Reunião",
+   "aliases": [
+    "Ilha da Reunião",
+    "Réunion"
+   ],
+   "slug": "reuniao",
+   "capitals": {
+    "reunion--saint-denis": {
+     "name": "Saint-Denis",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "romania": {
+   "name": "Romênia",
+   "officialName": "Romênia",
+   "aliases": [
+    "Roménia",
+    "România"
+   ],
+   "slug": "romenia",
+   "capitals": {
+    "romania--bucharest": {
+     "name": "Bucareste",
+     "aliases": [
+      "București"
+     ]
+    }
+   },
+   "note": null
+  },
+  "serbia": {
+   "name": "Sérvia",
+   "officialName": "República da Sérvia",
+   "aliases": [
+    "Srbija"
+   ],
+   "slug": "servia",
+   "capitals": {
+    "serbia--belgrade": {
+     "name": "Belgrado",
+     "aliases": [
+      "Beograd"
+     ]
+    }
+   },
+   "note": null
+  },
+  "russia": {
+   "name": "Rússia",
+   "officialName": "Federação Russa",
+   "aliases": [],
+   "slug": "russia",
+   "capitals": {
+    "russia--moscow": {
+     "name": "Moscou",
+     "aliases": [
+      "Moscovo",
+      "Moskva"
+     ]
+    }
+   },
+   "note": null
+  },
+  "rwanda": {
+   "name": "Ruanda",
+   "officialName": "República do Ruanda",
+   "aliases": [
+    "Rwanda"
+   ],
+   "slug": "ruanda",
+   "capitals": {
+    "rwanda--kigali": {
+     "name": "Kigali",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "saudi-arabia": {
+   "name": "Arábia Saudita",
+   "officialName": "Reino da Arábia Saudita",
+   "aliases": [],
+   "slug": "arabia-saudita",
+   "capitals": {
+    "saudi-arabia--riyadh": {
+     "name": "Riad",
+     "aliases": [
+      "Riyadh",
+      "Riade"
+     ]
+    }
+   },
+   "note": null
+  },
+  "solomon-islands": {
+   "name": "Ilhas Salomão",
+   "officialName": "Ilhas Salomão",
+   "aliases": [],
+   "slug": "ilhas-salomao",
+   "capitals": {
+    "solomon-islands--honiara": {
+     "name": "Honiara",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "seychelles": {
+   "name": "Seicheles",
+   "officialName": "República das Seicheles",
+   "aliases": [
+    "Seychelles"
+   ],
+   "slug": "seicheles",
+   "capitals": {
+    "seychelles--victoria": {
+     "name": "Vitória",
+     "aliases": [
+      "Victoria"
+     ]
+    }
+   },
+   "note": null
+  },
+  "sudan": {
+   "name": "Sudão",
+   "officialName": "República do Sudão",
+   "aliases": [],
+   "slug": "sudao",
+   "capitals": {
+    "sudan--khartoum": {
+     "name": "Cartum",
+     "aliases": [
+      "Khartoum"
+     ]
+    }
+   },
+   "note": null
+  },
+  "sweden": {
+   "name": "Suécia",
+   "officialName": "Reino da Suécia",
+   "aliases": [
+    "Sverige"
+   ],
+   "slug": "suecia",
+   "capitals": {
+    "sweden--stockholm": {
+     "name": "Estocolmo",
+     "aliases": [
+      "Stockholm"
+     ]
+    }
+   },
+   "note": null
+  },
+  "singapore": {
+   "name": "Singapura",
+   "officialName": "República de Singapura",
+   "aliases": [],
+   "slug": "singapura",
+   "capitals": {
+    "singapore--singapore": {
+     "name": "Singapura",
+     "aliases": [
+      "Singapore"
+     ]
+    }
+   },
+   "note": null
+  },
+  "saint-helena": {
+   "name": "Santa Helena",
+   "officialName": "Santa Helena, Ascensão e Tristão da Cunha",
+   "aliases": [
+    "Santa Helena, Ascensão e Tristão da Cunha"
+   ],
+   "slug": "santa-helena",
+   "capitals": {
+    "saint-helena--jamestown": {
+     "name": "Jamestown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "slovenia": {
+   "name": "Eslovênia",
+   "officialName": "República da Eslovênia",
+   "aliases": [
+    "Eslovénia",
+    "Slovenija"
+   ],
+   "slug": "eslovenia",
+   "capitals": {
+    "slovenia--ljubljana": {
+     "name": "Liubliana",
+     "aliases": [
+      "Ljubljana"
+     ]
+    }
+   },
+   "note": null
+  },
+  "svalbard-and-jan-mayen": {
+   "name": "Svalbard e Jan Mayen",
+   "officialName": "Svalbard e Jan Mayen",
+   "aliases": [
+    "Svalbard"
+   ],
+   "slug": "svalbard-e-jan-mayen",
+   "capitals": {
+    "svalbard-and-jan-mayen--longyearbyen": {
+     "name": "Longyearbyen",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "slovakia": {
+   "name": "Eslováquia",
+   "officialName": "República Eslovaca",
+   "aliases": [
+    "Slovensko"
+   ],
+   "slug": "eslovaquia",
+   "capitals": {
+    "slovakia--bratislava": {
+     "name": "Bratislava",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "sierra-leone": {
+   "name": "Serra Leoa",
+   "officialName": "República da Serra Leoa",
+   "aliases": [],
+   "slug": "serra-leoa",
+   "capitals": {
+    "sierra-leone--freetown": {
+     "name": "Freetown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "san-marino": {
+   "name": "San Marino",
+   "officialName": "República de San Marino",
+   "aliases": [
+    "São Marinho"
+   ],
+   "slug": "san-marino",
+   "capitals": {
+    "san-marino--san-marino": {
+     "name": "San Marino",
+     "aliases": [
+      "Cidade de San Marino",
+      "São Marinho"
+     ]
+    }
+   },
+   "note": null
+  },
+  "senegal": {
+   "name": "Senegal",
+   "officialName": "República do Senegal",
+   "aliases": [],
+   "slug": "senegal",
+   "capitals": {
+    "senegal--dakar": {
+     "name": "Dacar",
+     "aliases": [
+      "Dakar"
+     ]
+    }
+   },
+   "note": null
+  },
+  "somalia": {
+   "name": "Somália",
+   "officialName": "República Federal da Somália",
+   "aliases": [],
+   "slug": "somalia",
+   "capitals": {
+    "somalia--mogadishu": {
+     "name": "Mogadíscio",
+     "aliases": [
+      "Mogadíxio",
+      "Mogadishu"
+     ]
+    }
+   },
+   "note": null
+  },
+  "suriname": {
+   "name": "Suriname",
+   "officialName": "República do Suriname",
+   "aliases": [],
+   "slug": "suriname",
+   "capitals": {
+    "suriname--paramaribo": {
+     "name": "Paramaribo",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "south-sudan": {
+   "name": "Sudão do Sul",
+   "officialName": "República do Sudão do Sul",
+   "aliases": [],
+   "slug": "sudao-do-sul",
+   "capitals": {
+    "south-sudan--juba": {
+     "name": "Juba",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "sao-tome-and-principe": {
+   "name": "São Tomé e Príncipe",
+   "officialName": "República Democrática de São Tomé e Príncipe",
+   "aliases": [],
+   "slug": "sao-tome-e-principe",
+   "capitals": {
+    "sao-tome-and-principe--sao-tome": {
+     "name": "São Tomé",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "el-salvador": {
+   "name": "El Salvador",
+   "officialName": "República de El Salvador",
+   "aliases": [],
+   "slug": "el-salvador",
+   "capitals": {
+    "el-salvador--san-salvador": {
+     "name": "San Salvador",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "sint-maarten": {
+   "name": "Sint Maarten",
+   "officialName": "Sint Maarten",
+   "aliases": [],
+   "slug": "sint-maarten",
+   "capitals": {
+    "sint-maarten--philipsburg": {
+     "name": "Philipsburg",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "syria": {
+   "name": "Síria",
+   "officialName": "República Árabe Síria",
+   "aliases": [],
+   "slug": "siria",
+   "capitals": {
+    "syria--damascus": {
+     "name": "Damasco",
+     "aliases": [
+      "Damascus"
+     ]
+    }
+   },
+   "note": null
+  },
+  "eswatini": {
+   "name": "Essuatíni",
+   "officialName": "Reino de Essuatíni",
+   "aliases": [
+    "Suazilândia",
+    "Eswatini"
+   ],
+   "slug": "essuatini",
+   "capitals": {
+    "eswatini--mbabane": {
+     "name": "Mbabane",
+     "aliases": []
+    },
+    "eswatini--lobamba": {
+     "name": "Lobamba",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "turks-and-caicos-islands": {
+   "name": "Ilhas Turcas e Caicos",
+   "officialName": "Ilhas Turcas e Caicos",
+   "aliases": [
+    "Turcas e Caicos"
+   ],
+   "slug": "ilhas-turcas-e-caicos",
+   "capitals": {
+    "turks-and-caicos-islands--cockburn-town": {
+     "name": "Cockburn Town",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "chad": {
+   "name": "Chade",
+   "officialName": "República do Chade",
+   "aliases": [],
+   "slug": "chade",
+   "capitals": {
+    "chad--ndjamena": {
+     "name": "N'Djamena",
+     "aliases": [
+      "Jamena",
+      "Ndjamena"
+     ]
+    }
+   },
+   "note": null
+  },
+  "french-southern-lands": {
+   "name": "Terras Austrais e Antárticas Francesas",
+   "officialName": "Terras Austrais e Antárticas Francesas",
+   "aliases": [
+    "Territórios Franceses do Sul",
+    "TAAF"
+   ],
+   "slug": "terras-austrais-e-antarticas-francesas",
+   "capitals": {},
+   "note": null
+  },
+  "togo": {
+   "name": "Togo",
+   "officialName": "República Togolesa",
+   "aliases": [],
+   "slug": "togo",
+   "capitals": {
+    "togo--lome": {
+     "name": "Lomé",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "thailand": {
+   "name": "Tailândia",
+   "officialName": "Reino da Tailândia",
+   "aliases": [],
+   "slug": "tailandia",
+   "capitals": {
+    "thailand--bangkok": {
+     "name": "Bangkok",
+     "aliases": [
+      "Banguecoque"
+     ]
+    }
+   },
+   "note": null
+  },
+  "tajikistan": {
+   "name": "Tadjiquistão",
+   "officialName": "República do Tadjiquistão",
+   "aliases": [
+    "Tajiquistão"
+   ],
+   "slug": "tadjiquistao",
+   "capitals": {
+    "tajikistan--dushanbe": {
+     "name": "Duchambé",
+     "aliases": [
+      "Dushanbe"
+     ]
+    }
+   },
+   "note": null
+  },
+  "tokelau": {
+   "name": "Tokelau",
+   "officialName": "Tokelau",
+   "aliases": [],
+   "slug": "tokelau",
+   "capitals": {},
+   "note": null
+  },
+  "timor-leste": {
+   "name": "Timor-Leste",
+   "officialName": "República Democrática de Timor-Leste",
+   "aliases": [
+    "República Democrática de Timor-Leste"
+   ],
+   "slug": "timor-leste",
+   "capitals": {
+    "timor-leste--dili": {
+     "name": "Díli",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "turkmenistan": {
+   "name": "Turcomenistão",
+   "officialName": "Turcomenistão",
+   "aliases": [
+    "Turquemenistão"
+   ],
+   "slug": "turcomenistao",
+   "capitals": {
+    "turkmenistan--ashgabat": {
+     "name": "Asgabate",
+     "aliases": [
+      "Ashgabat"
+     ]
+    }
+   },
+   "note": null
+  },
+  "tunisia": {
+   "name": "Tunísia",
+   "officialName": "República da Tunísia",
+   "aliases": [],
+   "slug": "tunisia",
+   "capitals": {
+    "tunisia--tunis": {
+     "name": "Túnis",
+     "aliases": [
+      "Tunis"
+     ]
+    }
+   },
+   "note": null
+  },
+  "tonga": {
+   "name": "Tonga",
+   "officialName": "Reino de Tonga",
+   "aliases": [],
+   "slug": "tonga",
+   "capitals": {
+    "tonga--nukualofa": {
+     "name": "Nukuʻalofa",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "turkiye": {
+   "name": "Turquia",
+   "officialName": "República da Turquia",
+   "aliases": [
+    "Türkiye"
+   ],
+   "slug": "turquia",
+   "capitals": {
+    "turkiye--ankara": {
+     "name": "Ancara",
+     "aliases": [
+      "Ankara"
+     ]
+    }
+   },
+   "note": null
+  },
+  "trinidad-and-tobago": {
+   "name": "Trinidad e Tobago",
+   "officialName": "República de Trinidad e Tobago",
+   "aliases": [
+    "Trindade e Tobago"
+   ],
+   "slug": "trinidad-e-tobago",
+   "capitals": {
+    "trinidad-and-tobago--port-of-spain": {
+     "name": "Porto de Espanha",
+     "aliases": [
+      "Port of Spain"
+     ]
+    }
+   },
+   "note": null
+  },
+  "tuvalu": {
+   "name": "Tuvalu",
+   "officialName": "Tuvalu",
+   "aliases": [],
+   "slug": "tuvalu",
+   "capitals": {
+    "tuvalu--funafuti": {
+     "name": "Funafuti",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "taiwan": {
+   "name": "Taiwan",
+   "officialName": "República da China",
+   "aliases": [
+    "Formosa"
+   ],
+   "slug": "taiwan",
+   "capitals": {
+    "taiwan--taipei": {
+     "name": "Taipé",
+     "aliases": [
+      "Taipei",
+      "Taibei"
+     ]
+    }
+   },
+   "note": "Governado pela República da China. Seu status é disputado e é reconhecido por um pequeno número de Estados; não é membro da ONU."
+  },
+  "tanzania": {
+   "name": "Tanzânia",
+   "officialName": "República Unida da Tanzânia",
+   "aliases": [],
+   "slug": "tanzania",
+   "capitals": {
+    "tanzania--dodoma": {
+     "name": "Dodoma",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "ukraine": {
+   "name": "Ucrânia",
+   "officialName": "Ucrânia",
+   "aliases": [],
+   "slug": "ucrania",
+   "capitals": {
+    "ukraine--kyiv": {
+     "name": "Kiev",
+     "aliases": [
+      "Kyiv",
+      "Quieve"
+     ]
+    }
+   },
+   "note": null
+  },
+  "uganda": {
+   "name": "Uganda",
+   "officialName": "República de Uganda",
+   "aliases": [],
+   "slug": "uganda",
+   "capitals": {
+    "uganda--kampala": {
+     "name": "Campala",
+     "aliases": [
+      "Kampala"
+     ]
+    }
+   },
+   "note": null
+  },
+  "us-minor-outlying-islands": {
+   "name": "Ilhas Menores Distantes dos Estados Unidos",
+   "officialName": "Ilhas Menores Distantes dos Estados Unidos",
+   "aliases": [
+    "Ilhas Menores Distantes dos EUA"
+   ],
+   "slug": "ilhas-menores-distantes-dos-estados-unidos",
+   "capitals": {},
+   "note": null
+  },
+  "united-states": {
+   "name": "Estados Unidos",
+   "officialName": "Estados Unidos da América",
+   "aliases": [
+    "EUA",
+    "Estados Unidos da América"
+   ],
+   "slug": "estados-unidos",
+   "capitals": {
+    "united-states--washington-dc": {
+     "name": "Washington, D.C.",
+     "aliases": [
+      "Washington",
+      "Washington DC"
+     ]
+    }
+   },
+   "note": null
+  },
+  "uruguay": {
+   "name": "Uruguai",
+   "officialName": "República Oriental do Uruguai",
+   "aliases": [],
+   "slug": "uruguai",
+   "capitals": {
+    "uruguay--montevideo": {
+     "name": "Montevidéu",
+     "aliases": [
+      "Montevideo"
+     ]
+    }
+   },
+   "note": null
+  },
+  "uzbekistan": {
+   "name": "Uzbequistão",
+   "officialName": "República do Uzbequistão",
+   "aliases": [
+    "Oʻzbekiston"
+   ],
+   "slug": "uzbequistao",
+   "capitals": {
+    "uzbekistan--tashkent": {
+     "name": "Tashkent",
+     "aliases": [
+      "Tasquente",
+      "Toshkent"
+     ]
+    }
+   },
+   "note": null
+  },
+  "vatican-city": {
+   "name": "Vaticano",
+   "officialName": "Estado da Cidade do Vaticano",
+   "aliases": [
+    "Cidade do Vaticano",
+    "Santa Sé"
+   ],
+   "slug": "vaticano",
+   "capitals": {
+    "vatican-city--vatican-city": {
+     "name": "Cidade do Vaticano",
+     "aliases": [
+      "Vaticano"
+     ]
+    }
+   },
+   "note": null
+  },
+  "saint-vincent-and-the-grenadines": {
+   "name": "São Vicente e Granadinas",
+   "officialName": "São Vicente e Granadinas",
+   "aliases": [
+    "São Vicente e as Granadinas"
+   ],
+   "slug": "sao-vicente-e-granadinas",
+   "capitals": {
+    "saint-vincent-and-the-grenadines--kingstown": {
+     "name": "Kingstown",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "venezuela": {
+   "name": "Venezuela",
+   "officialName": "República Bolivariana da Venezuela",
+   "aliases": [],
+   "slug": "venezuela",
+   "capitals": {
+    "venezuela--caracas": {
+     "name": "Caracas",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "british-virgin-islands": {
+   "name": "Ilhas Virgens Britânicas",
+   "officialName": "Ilhas Virgens Britânicas",
+   "aliases": [],
+   "slug": "ilhas-virgens-britanicas",
+   "capitals": {
+    "british-virgin-islands--road-town": {
+     "name": "Road Town",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "us-virgin-islands": {
+   "name": "Ilhas Virgens Americanas",
+   "officialName": "Ilhas Virgens dos Estados Unidos",
+   "aliases": [
+    "Ilhas Virgens dos Estados Unidos",
+    "Ilhas Virgens dos EUA"
+   ],
+   "slug": "ilhas-virgens-americanas",
+   "capitals": {
+    "us-virgin-islands--charlotte-amalie": {
+     "name": "Charlotte Amalie",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "vietnam": {
+   "name": "Vietnã",
+   "officialName": "República Socialista do Vietnã",
+   "aliases": [
+    "Vietname",
+    "Vietnam",
+    "Việt Nam"
+   ],
+   "slug": "vietna",
+   "capitals": {
+    "vietnam--hanoi": {
+     "name": "Hanói",
+     "aliases": [
+      "Hanoi"
+     ]
+    }
+   },
+   "note": null
+  },
+  "vanuatu": {
+   "name": "Vanuatu",
+   "officialName": "República de Vanuatu",
+   "aliases": [],
+   "slug": "vanuatu",
+   "capitals": {
+    "vanuatu--port-vila": {
+     "name": "Port Vila",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "wallis-and-futuna": {
+   "name": "Wallis e Futuna",
+   "officialName": "Território das Ilhas Wallis e Futuna",
+   "aliases": [],
+   "slug": "wallis-e-futuna",
+   "capitals": {
+    "wallis-and-futuna--mata-utu": {
+     "name": "Mata-Utu",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "samoa": {
+   "name": "Samoa",
+   "officialName": "Estado Independente de Samoa",
+   "aliases": [],
+   "slug": "samoa",
+   "capitals": {
+    "samoa--apia": {
+     "name": "Ápia",
+     "aliases": [
+      "Apia"
+     ]
+    }
+   },
+   "note": null
+  },
+  "kosovo": {
+   "name": "Kosovo",
+   "officialName": "República do Kosovo",
+   "aliases": [
+    "Kosova"
+   ],
+   "slug": "kosovo",
+   "capitals": {
+    "kosovo--pristina": {
+     "name": "Pristina",
+     "aliases": [
+      "Prishtina",
+      "Prishtinë"
+     ]
+    }
+   },
+   "note": "Declarou independência da Sérvia em 2008. Reconhecido por parte dos Estados-membros da ONU; não é membro da organização."
+  },
+  "yemen": {
+   "name": "Iêmen",
+   "officialName": "República do Iêmen",
+   "aliases": [
+    "Iémen"
+   ],
+   "slug": "iemen",
+   "capitals": {
+    "yemen--sanaa": {
+     "name": "Sanaá",
+     "aliases": [
+      "Sana",
+      "Sanaa",
+      "Sana'a"
+     ]
+    }
+   },
+   "note": null
+  },
+  "mayotte": {
+   "name": "Mayotte",
+   "officialName": "Departamento de Mayotte",
+   "aliases": [
+    "Maiote"
+   ],
+   "slug": "mayotte",
+   "capitals": {
+    "mayotte--mamoudzou": {
+     "name": "Mamoudzou",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "south-africa": {
+   "name": "África do Sul",
+   "officialName": "República da África do Sul",
+   "aliases": [],
+   "slug": "africa-do-sul",
+   "capitals": {
+    "south-africa--pretoria": {
+     "name": "Pretória",
+     "aliases": [
+      "Tshwane"
+     ]
+    },
+    "south-africa--cape-town": {
+     "name": "Cidade do Cabo",
+     "aliases": [
+      "Cape Town"
+     ]
+    },
+    "south-africa--bloemfontein": {
+     "name": "Bloemfontein",
+     "aliases": [
+      "Mangaung"
+     ]
+    }
+   },
+   "note": "Três capitais: Pretória (executivo), Cidade do Cabo (legislativo) e Bloemfontein (judiciário)."
+  },
+  "zambia": {
+   "name": "Zâmbia",
+   "officialName": "República da Zâmbia",
+   "aliases": [],
+   "slug": "zambia",
+   "capitals": {
+    "zambia--lusaka": {
+     "name": "Lusaka",
+     "aliases": []
+    }
+   },
+   "note": null
+  },
+  "zimbabwe": {
+   "name": "Zimbábue",
+   "officialName": "República do Zimbábue",
+   "aliases": [
+    "Zimbabué",
+    "Zimbabwe"
+   ],
+   "slug": "zimbabue",
+   "capitals": {
+    "zimbabwe--harare": {
+     "name": "Harare",
+     "aliases": []
+    }
+   },
+   "note": null
+  }
+ },
+ "subregions": {
+  "143": "Ásia Central",
+  "145": "Ásia Ocidental",
+  "151": "Europa Oriental",
+  "154": "Europa Setentrional",
+  "155": "Europa Ocidental",
+  "039": "Europa Meridional",
+  "034": "Ásia Meridional",
+  "029": "Caribe",
+  "017": "África Central",
+  "005": "América do Sul",
+  "061": "Polinésia",
+  "053": "Australásia",
+  "011": "África Ocidental",
+  "014": "África Oriental",
+  "021": "América Setentrional",
+  "035": "Sudeste Asiático",
+  "018": "África Meridional",
+  "013": "América Central",
+  "030": "Ásia Oriental",
+  "015": "África Setentrional",
+  "054": "Melanésia",
+  "057": "Região da Micronésia"
+ },
+ "currencies": {
+  "EUR": {
+   "name": "Euro",
+   "symbol": "€"
+  },
+  "AED": {
+   "name": "Dirham dos Emirados Árabes Unidos",
+   "symbol": "AED"
+  },
+  "AFN": {
+   "name": "Afegane afegão",
+   "symbol": "؋"
+  },
+  "XCD": {
+   "name": "Dólar do Caribe Oriental",
+   "symbol": "$"
+  },
+  "ALL": {
+   "name": "Lek albanês",
+   "symbol": "ALL"
+  },
+  "AMD": {
+   "name": "Dram armênio",
+   "symbol": "֏"
+  },
+  "AOA": {
+   "name": "Kwanza angolano",
+   "symbol": "Kz"
+  },
+  "ARS": {
+   "name": "Peso argentino",
+   "symbol": "$"
+  },
+  "USD": {
+   "name": "Dólar americano",
+   "symbol": "$"
+  },
+  "AUD": {
+   "name": "Dólar australiano",
+   "symbol": "$"
+  },
+  "AWG": {
+   "name": "Florim arubano",
+   "symbol": "AWG"
+  },
+  "AZN": {
+   "name": "Manat azeri",
+   "symbol": "₼"
+  },
+  "BAM": {
+   "name": "Marco conversível da Bósnia e Herzegovina",
+   "symbol": "KM"
+  },
+  "BBD": {
+   "name": "Dólar barbadense",
+   "symbol": "$"
+  },
+  "BDT": {
+   "name": "Taka bengali",
+   "symbol": "৳"
+  },
+  "XOF": {
+   "name": "Franco CFA de BCEAO",
+   "symbol": "F CFA"
+  },
+  "BHD": {
+   "name": "Dinar bareinita",
+   "symbol": "BHD"
+  },
+  "BIF": {
+   "name": "Franco burundiano",
+   "symbol": "BIF"
+  },
+  "BMD": {
+   "name": "Dólar bermudense",
+   "symbol": "$"
+  },
+  "BND": {
+   "name": "Dólar bruneano",
+   "symbol": "$"
+  },
+  "BOB": {
+   "name": "Boliviano da Bolívia",
+   "symbol": "Bs"
+  },
+  "BRL": {
+   "name": "Real brasileiro",
+   "symbol": "R$"
+  },
+  "BSD": {
+   "name": "Dólar bahamense",
+   "symbol": "$"
+  },
+  "BTN": {
+   "name": "Ngultrum butanês",
+   "symbol": "BTN"
+  },
+  "INR": {
+   "name": "Rupia indiana",
+   "symbol": "₹"
+  },
+  "NOK": {
+   "name": "Coroa norueguesa",
+   "symbol": "kr"
+  },
+  "BWP": {
+   "name": "Pula botsuanesa",
+   "symbol": "P"
+  },
+  "BYN": {
+   "name": "Rublo bielorrusso",
+   "symbol": "р."
+  },
+  "BZD": {
+   "name": "Dólar belizenho",
+   "symbol": "$"
+  },
+  "CAD": {
+   "name": "Dólar canadense",
+   "symbol": "$"
+  },
+  "CDF": {
+   "name": "Franco congolês",
+   "symbol": "CDF"
+  },
+  "XAF": {
+   "name": "Franco CFA de BEAC",
+   "symbol": "FCFA"
+  },
+  "CHF": {
+   "name": "Franco suíço",
+   "symbol": "Fr."
+  },
+  "NZD": {
+   "name": "Dólar neozelandês",
+   "symbol": "$"
+  },
+  "CLP": {
+   "name": "Peso chileno",
+   "symbol": "$"
+  },
+  "CNY": {
+   "name": "Yuan chinês",
+   "symbol": "¥"
+  },
+  "COP": {
+   "name": "Peso colombiano",
+   "symbol": "$"
+  },
+  "CRC": {
+   "name": "Colón costarriquenho",
+   "symbol": "₡"
+  },
+  "CUP": {
+   "name": "Peso cubano",
+   "symbol": "$"
+  },
+  "CVE": {
+   "name": "Escudo cabo-verdiano",
+   "symbol": "CVE"
+  },
+  "XCG": {
+   "name": "Florim do Caribe",
+   "symbol": "Cg."
+  },
+  "CZK": {
+   "name": "Coroa tcheca",
+   "symbol": "Kč"
+  },
+  "DJF": {
+   "name": "Franco djiboutiano",
+   "symbol": "DJF"
+  },
+  "DKK": {
+   "name": "Coroa dinamarquesa",
+   "symbol": "kr"
+  },
+  "DOP": {
+   "name": "Peso dominicano",
+   "symbol": "$"
+  },
+  "DZD": {
+   "name": "Dinar argelino",
+   "symbol": "DZD"
+  },
+  "EGP": {
+   "name": "Libra egípcia",
+   "symbol": "E£"
+  },
+  "MAD": {
+   "name": "Dirham marroquino",
+   "symbol": "MAD"
+  },
+  "ERN": {
+   "name": "Nakfa da Eritreia",
+   "symbol": "ERN"
+  },
+  "ETB": {
+   "name": "Birr etíope",
+   "symbol": "ETB"
+  },
+  "FJD": {
+   "name": "Dólar fijiano",
+   "symbol": "$"
+  },
+  "FKP": {
+   "name": "Libra malvinense",
+   "symbol": "£"
+  },
+  "GBP": {
+   "name": "Libra esterlina",
+   "symbol": "£"
+  },
+  "GEL": {
+   "name": "Lari georgiano",
+   "symbol": "₾"
+  },
+  "GHS": {
+   "name": "Cedi ganês",
+   "symbol": "GH₵"
+  },
+  "GIP": {
+   "name": "Libra de Gibraltar",
+   "symbol": "£"
+  },
+  "GMD": {
+   "name": "Dalasi gambiano",
+   "symbol": "GMD"
+  },
+  "GNF": {
+   "name": "Franco guineano",
+   "symbol": "FG"
+  },
+  "GTQ": {
+   "name": "Quetzal guatemalteco",
+   "symbol": "Q"
+  },
+  "GYD": {
+   "name": "Dólar guianense",
+   "symbol": "$"
+  },
+  "HKD": {
+   "name": "Dólar de Hong Kong",
+   "symbol": "$"
+  },
+  "HNL": {
+   "name": "Lempira hondurenha",
+   "symbol": "L"
+  },
+  "HTG": {
+   "name": "Gourde haitiano",
+   "symbol": "HTG"
+  },
+  "HUF": {
+   "name": "Florim húngaro",
+   "symbol": "Ft"
+  },
+  "IDR": {
+   "name": "Rupia indonésia",
+   "symbol": "Rp"
+  },
+  "ILS": {
+   "name": "Novo shekel israelense",
+   "symbol": "₪"
+  },
+  "IQD": {
+   "name": "Dinar iraquiano",
+   "symbol": "IQD"
+  },
+  "IRR": {
+   "name": "Rial iraniano",
+   "symbol": "IRR"
+  },
+  "ISK": {
+   "name": "Coroa islandesa",
+   "symbol": "kr"
+  },
+  "JMD": {
+   "name": "Dólar jamaicano",
+   "symbol": "$"
+  },
+  "JOD": {
+   "name": "Dinar jordaniano",
+   "symbol": "JOD"
+  },
+  "JPY": {
+   "name": "Iene japonês",
+   "symbol": "¥"
+  },
+  "KES": {
+   "name": "Xelim queniano",
+   "symbol": "KES"
+  },
+  "KGS": {
+   "name": "Som quirguiz",
+   "symbol": "⃀"
+  },
+  "KHR": {
+   "name": "Riel cambojano",
+   "symbol": "៛"
+  },
+  "KMF": {
+   "name": "Franco comoriano",
+   "symbol": "CF"
+  },
+  "KPW": {
+   "name": "Won norte-coreano",
+   "symbol": "₩"
+  },
+  "KRW": {
+   "name": "Won sul-coreano",
+   "symbol": "₩"
+  },
+  "KWD": {
+   "name": "Dinar kuwaitiano",
+   "symbol": "KWD"
+  },
+  "KYD": {
+   "name": "Dólar das Ilhas Cayman",
+   "symbol": "$"
+  },
+  "KZT": {
+   "name": "Tenge cazaque",
+   "symbol": "₸"
+  },
+  "LAK": {
+   "name": "Kip laosiano",
+   "symbol": "₭"
+  },
+  "LBP": {
+   "name": "Libra libanesa",
+   "symbol": "L£"
+  },
+  "LKR": {
+   "name": "Rupia cingalesa",
+   "symbol": "Rs"
+  },
+  "LRD": {
+   "name": "Dólar liberiano",
+   "symbol": "$"
+  },
+  "ZAR": {
+   "name": "Rand sul-africano",
+   "symbol": "R"
+  },
+  "LSL": {
+   "name": "Loti lesotiano",
+   "symbol": "LSL"
+  },
+  "LYD": {
+   "name": "Dinar líbio",
+   "symbol": "LYD"
+  },
+  "MDL": {
+   "name": "Leu moldávio",
+   "symbol": "MDL"
+  },
+  "MGA": {
+   "name": "Ariary malgaxe",
+   "symbol": "Ar"
+  },
+  "MKD": {
+   "name": "Dinar macedônio",
+   "symbol": "MKD"
+  },
+  "MMK": {
+   "name": "Quiate mianmarense",
+   "symbol": "K"
+  },
+  "MNT": {
+   "name": "Tugrik mongol",
+   "symbol": "₮"
+  },
+  "MOP": {
+   "name": "Pataca macaense",
+   "symbol": "MOP"
+  },
+  "MRU": {
+   "name": "Ouguiya mauritana",
+   "symbol": "MRU"
+  },
+  "MUR": {
+   "name": "Rupia mauriciana",
+   "symbol": "Rs"
+  },
+  "MVR": {
+   "name": "Rupia maldivana",
+   "symbol": "MVR"
+  },
+  "MWK": {
+   "name": "Kwacha malauiana",
+   "symbol": "MWK"
+  },
+  "MXN": {
+   "name": "Peso mexicano",
+   "symbol": "$"
+  },
+  "MYR": {
+   "name": "Ringgit malaio",
+   "symbol": "RM"
+  },
+  "MZN": {
+   "name": "Metical moçambicano",
+   "symbol": "MZN"
+  },
+  "NAD": {
+   "name": "Dólar namibiano",
+   "symbol": "$"
+  },
+  "XPF": {
+   "name": "Franco CFP",
+   "symbol": "CFPF"
+  },
+  "NGN": {
+   "name": "Naira nigeriana",
+   "symbol": "₦"
+  },
+  "NIO": {
+   "name": "Córdoba nicaraguense",
+   "symbol": "C$"
+  },
+  "NPR": {
+   "name": "Rupia nepalesa",
+   "symbol": "Rs"
+  },
+  "OMR": {
+   "name": "Rial omanense",
+   "symbol": "OMR"
+  },
+  "PAB": {
+   "name": "Balboa panamenho",
+   "symbol": "PAB"
+  },
+  "PEN": {
+   "name": "Novo sol peruano",
+   "symbol": "PEN"
+  },
+  "PGK": {
+   "name": "Kina papuásia",
+   "symbol": "PGK"
+  },
+  "PHP": {
+   "name": "Peso filipino",
+   "symbol": "₱"
+  },
+  "PKR": {
+   "name": "Rupia paquistanesa",
+   "symbol": "Rs"
+  },
+  "PLN": {
+   "name": "Zloty polonês",
+   "symbol": "zł"
+  },
+  "PYG": {
+   "name": "Guarani paraguaio",
+   "symbol": "₲"
+  },
+  "QAR": {
+   "name": "Rial catariano",
+   "symbol": "QAR"
+  },
+  "RON": {
+   "name": "Leu romeno",
+   "symbol": "L"
+  },
+  "RSD": {
+   "name": "Dinar sérvio",
+   "symbol": "RSD"
+  },
+  "RUB": {
+   "name": "Rublo russo",
+   "symbol": "₽"
+  },
+  "RWF": {
+   "name": "Franco ruandês",
+   "symbol": "RF"
+  },
+  "SAR": {
+   "name": "Riyal saudita",
+   "symbol": "SAR"
+  },
+  "SBD": {
+   "name": "Dólar das Ilhas Salomão",
+   "symbol": "$"
+  },
+  "SCR": {
+   "name": "Rupia seichelense",
+   "symbol": "SCR"
+  },
+  "SDG": {
+   "name": "Libra sudanesa",
+   "symbol": "SDG"
+  },
+  "SEK": {
+   "name": "Coroa sueca",
+   "symbol": "kr"
+  },
+  "SGD": {
+   "name": "Dólar singapuriano",
+   "symbol": "$"
+  },
+  "SHP": {
+   "name": "Libra de Santa Helena",
+   "symbol": "£"
+  },
+  "SLE": {
+   "name": "Leone de Serra Leoa",
+   "symbol": "SLE"
+  },
+  "SOS": {
+   "name": "Xelim somali",
+   "symbol": "SOS"
+  },
+  "SRD": {
+   "name": "Dólar surinamês",
+   "symbol": "$"
+  },
+  "SSP": {
+   "name": "Libra sul-sudanesa",
+   "symbol": "£"
+  },
+  "STN": {
+   "name": "Dobra de São Tomé e Príncipe",
+   "symbol": "Db"
+  },
+  "SYP": {
+   "name": "Libra síria",
+   "symbol": "S£"
+  },
+  "SZL": {
+   "name": "Lilangeni suazi",
+   "symbol": "SZL"
+  },
+  "THB": {
+   "name": "Baht tailandês",
+   "symbol": "฿"
+  },
+  "TJS": {
+   "name": "Somoni tadjique",
+   "symbol": "TJS"
+  },
+  "TMT": {
+   "name": "Manat turcomeno",
+   "symbol": "TMT"
+  },
+  "TND": {
+   "name": "Dinar tunisiano",
+   "symbol": "TND"
+  },
+  "TOP": {
+   "name": "Paʻanga tonganesa",
+   "symbol": "T$"
+  },
+  "TRY": {
+   "name": "Lira turca",
+   "symbol": "₺"
+  },
+  "TTD": {
+   "name": "Dólar de Trinidad e Tobago",
+   "symbol": "$"
+  },
+  "TWD": {
+   "name": "Novo dólar taiwanês",
+   "symbol": "NT$"
+  },
+  "TZS": {
+   "name": "Xelim tanzaniano",
+   "symbol": "TZS"
+  },
+  "UAH": {
+   "name": "Hryvnia ucraniano",
+   "symbol": "₴"
+  },
+  "UGX": {
+   "name": "Xelim ugandense",
+   "symbol": "UGX"
+  },
+  "UYU": {
+   "name": "Peso uruguaio",
+   "symbol": "$"
+  },
+  "UZS": {
+   "name": "Som uzbeque",
+   "symbol": "UZS"
+  },
+  "VES": {
+   "name": "Bolívar venezuelano",
+   "symbol": "VES"
+  },
+  "VND": {
+   "name": "Dong vietnamita",
+   "symbol": "₫"
+  },
+  "VUV": {
+   "name": "Vatu de Vanuatu",
+   "symbol": "VUV"
+  },
+  "WST": {
+   "name": "Tala samoano",
+   "symbol": "WST"
+  },
+  "YER": {
+   "name": "Rial iemenita",
+   "symbol": "YER"
+  },
+  "ZMW": {
+   "name": "Kwacha zambiano",
+   "symbol": "ZK"
+  },
+  "ZWG": {
+   "name": "Ouro zimbabueano",
+   "symbol": "ZWG"
+  }
+ },
+ "languages": {
+  "ca": "Catalão",
+  "ar": "Árabe",
+  "ps": "Pashto",
+  "fa": "Persa",
+  "uz": "Uzbeque",
+  "tk": "Turcomeno",
+  "en": "Inglês",
+  "sq": "Albanês",
+  "hy": "Armênio",
+  "ru": "Russo",
+  "pt": "Português",
+  "es": "Espanhol",
+  "gn": "Guarani",
+  "sm": "Samoano",
+  "de": "Alemão",
+  "nl": "Holandês",
+  "pa": "Panjabi",
+  "sv": "Sueco",
+  "az": "Azerbaijano",
+  "bs": "Bósnio",
+  "hr": "Croata",
+  "sr": "Sérvio",
+  "bn": "Bengali",
+  "fr": "Francês",
+  "ff": "Fula",
+  "bg": "Búlgaro",
+  "rn": "Rundi",
+  "ms": "Malaio",
+  "ay": "Aimará",
+  "qu": "Quíchua",
+  "dz": "Dzonga",
+  "no": "Norueguês",
+  "nb": "Bokmål norueguês",
+  "nn": "Nynorsk norueguês",
+  "tn": "Tswana",
+  "be": "Bielorrusso",
+  "ln": "Lingala",
+  "kg": "Congolês",
+  "sw": "Suaíli",
+  "lu": "Luba-catanga",
+  "sg": "Sango",
+  "it": "Italiano",
+  "rm": "Romanche",
+  "zh": "Chinês",
+  "el": "Grego",
+  "tr": "Turco",
+  "cs": "Tcheco",
+  "da": "Dinamarquês",
+  "et": "Estoniano",
+  "ti": "Tigrínia",
+  "eu": "Basco",
+  "gl": "Galego",
+  "oc": "Occitânico",
+  "am": "Amárico",
+  "fi": "Finlandês",
+  "fj": "Fijiano",
+  "hi": "Hindi",
+  "ur": "Urdu",
+  "fo": "Feroês",
+  "ka": "Georgiano",
+  "kl": "Groenlandês",
+  "ch": "Chamorro",
+  "ht": "Haitiano",
+  "hu": "Húngaro",
+  "id": "Indonésio",
+  "ga": "Irlandês",
+  "he": "Hebraico",
+  "gv": "Manx",
+  "ku": "Curdo",
+  "is": "Islandês",
+  "ja": "Japonês",
+  "ky": "Quirguiz",
+  "km": "Khmer",
+  "ko": "Coreano",
+  "kk": "Cazaque",
+  "lo": "Laosiano",
+  "si": "Cingalês",
+  "ta": "Tâmil",
+  "st": "Soto do sul",
+  "lt": "Lituano",
+  "lb": "Luxemburguês",
+  "lv": "Letão",
+  "ro": "Romeno",
+  "mg": "Malgaxe",
+  "mh": "Marshalês",
+  "mk": "Macedônio",
+  "my": "Birmanês",
+  "mn": "Mongol",
+  "mt": "Maltês",
+  "dv": "Divehi",
+  "ny": "Nianja",
+  "af": "Africâner",
+  "ne": "Nepalês",
+  "na": "Nauruano",
+  "mi": "Maori",
+  "tl": "Tagalo",
+  "pl": "Polonês",
+  "rw": "Quiniaruanda",
+  "sl": "Esloveno",
+  "sk": "Eslovaco",
+  "so": "Somali",
+  "ss": "Suázi",
+  "th": "Tailandês",
+  "tg": "Tadjique",
+  "to": "Tonganês",
+  "uk": "Ucraniano",
+  "la": "Latim",
+  "vi": "Vietnamita",
+  "bi": "Bislamá",
+  "nr": "Ndebele do sul",
+  "ts": "Tsonga",
+  "ve": "Venda",
+  "xh": "Xhosa",
+  "zu": "Zulu",
+  "nso": "Soto setentrional",
+  "sn": "Xona",
+  "nd": "Ndebele do norte"
+ }
+}

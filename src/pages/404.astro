@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LOCALES, t } from '@/i18n';
+import { routes } from '@/i18n/routes';
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
+---
+
+<BaseLayout locale="en" title={t('en').notFound.title} alternates={alternates}>
+  <div class="pt-16 grid gap-10">
+    {LOCALES.map((l) => (
+      <section lang={l} class="grid gap-3">
+        <h1 class="text-4xl font-extrabold">{t(l).notFound.title}</h1>
+        <a class="text-ocean underline underline-offset-4" href={routes.home(l)}>
+          {t(l).notFound.back}
+        </a>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

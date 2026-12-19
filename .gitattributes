@@ -1,0 +1,13 @@
+# Normalize line endings: Prettier checks for LF on every platform.
+* text=auto eol=lf
+
+*.png binary
+*.woff binary
+*.woff2 binary
+
+# Generated files: collapsed in diffs, excluded from language stats.
+src/data/generated/** linguist-generated=true
+data-pipeline/generated/** linguist-generated=true
+public/flags/** linguist-generated=true
+public/silhouettes/** linguist-generated=true
+package-lock.json linguist-generated=true

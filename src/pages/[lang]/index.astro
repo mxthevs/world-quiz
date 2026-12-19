@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuizApp from '@/features/quiz/QuizApp';
+import { LOCALES, PATH_PREFIX, localeFromPrefix } from '@/i18n';
+import { routes } from '@/i18n/routes';
+
+export function getStaticPaths() {
+  return LOCALES.map((l) => ({ params: { lang: PATH_PREFIX[l] } }));
+}
+
+const locale = localeFromPrefix(Astro.params.lang)!;
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
+---
+
+<BaseLayout locale={locale} alternates={alternates} active="play">
+  <QuizApp client:load locale={locale} />
+</BaseLayout>

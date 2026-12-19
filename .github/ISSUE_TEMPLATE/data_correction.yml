@@ -1,0 +1,45 @@
+name: Data correction
+description: A wrong or missing name, capital, flag, silhouette or other country data.
+labels: [data]
+body:
+  - type: input
+    id: entity
+    attributes:
+      label: Country or territory
+      placeholder: Netherlands (NL)
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is wrong?
+      options:
+        - Answer not accepted (missing alias)
+        - Wrong answer accepted
+        - Capital
+        - Name or official name
+        - Flag
+        - Silhouette
+        - Other data (currency, languages, borders, area…)
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language
+      options: [English, Português (pt-BR), Both]
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Current value and suggested correction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A reliable reference (CLDR, ISO, UN, an official government site…).
+    validations:
+      required: true

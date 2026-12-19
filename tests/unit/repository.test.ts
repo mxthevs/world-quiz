@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+import { MemoryAdapter } from '@/storage/adapter';
+import { Repository } from '@/storage/repository';
+import { ENTITIES } from '@/data/dataset';
+import {
+  answerCorrect,
+  createGame,
+  skipQuestion,
+  startGame,
+  summarize,
+  type GameState,
+} from '@/domain/game';
+import { compareResults } from '@/domain/scoring';
+
+const cfg = { mode: 'flag', scope: 'countries', region: 'europe', length: 'quick' } as const;
+
+function finish(seed: number, stepMs: number, skips: number): GameState {
+  let s = startGame(createGame(ENTITIES, cfg, seed), 0);
+  let t = 0;
+  let i = 0;
+  while (s.status === 'playing') {
+    t += stepMs;
+    s = i++ < skips ? skipQuestion(s, t) : answerCorrect(s, t);
+  }
+  return s;
+}
+
+describe('records', () => {
+  it('orders by correct answers, then skips, then time', () => {
+    expect(
+      compareResults(
+        { correct: 10, skipped: 0, totalMs: 9999 },
+        { correct: 9, skipped: 0, totalMs: 1 },
+      ),
+    ).toBeLessThan(0);
+    expect(
+      compareResults(
+        { correct: 10, skipped: 1, totalMs: 1 },
+        { correct: 10, skipped: 0, totalMs: 9999 },
+      ),
+    ).toBeGreaterThan(0);
+    expect(
+      compareResults(
+        { correct: 10, skipped: 0, totalMs: 5 },
+        { correct: 10, skipped: 0, totalMs: 6 },
+      ),
+    ).toBeLessThan(0);
+  });
+
+  it('saves history, record and stats', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = finish(1, 2000, 2);
+    const r1 = repo.saveGame(a, summarize(a), 'en', 1);
+    expect(r1.isNewRecord).toBe(true);
+    expect(r1.previousBest).toBeNull();
+
+    const b = finish(2, 3000, 2); // slower
+    const r2 = repo.saveGame(b, summarize(b), 'en', 2);
+    expect(r2.isNewRecord).toBe(false);
+
+    const c = finish(3, 1000, 0); // better
+    const r3 = repo.saveGame(c, summarize(c), 'pt-BR', 3);
+    expect(r3.isNewRecord).toBe(true);
+    expect(r3.previousBest?.id).toBe(r1.record.id);
+
+    expect(repo.getHistory()).toHaveLength(3);
+    expect(repo.getRecord(cfg)?.id).toBe(r3.record.id);
+    const stats = repo.getStats().flag!;
+    const total = Object.values(stats).reduce((n, s) => n + s.correct + s.skipped, 0);
+    expect(total).toBe(60);
+  });
+
+  it('records are independent per configuration', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = finish(1, 1000, 0);
+    repo.saveGame(a, summarize(a), 'en');
+    expect(repo.getRecord({ ...cfg, region: 'asia' })).toBeNull();
+    expect(repo.getRecord({ ...cfg, mode: 'capital' })).toBeNull();
+  });
+
+  it('an abandoned game never becomes a record', () => {
+    const repo = new Repository(new MemoryAdapter());
+    let s = startGame(createGame(ENTITIES, cfg, 1), 0);
+    s = answerCorrect(s, 100);
+    s = { ...s, status: 'abandoned', finishedAt: 200 };
+    expect(repo.saveGame(s, summarize(s), 'en').isNewRecord).toBe(false);
+    expect(repo.getRecord(cfg)).toBeNull();
+    expect(repo.getHistory()).toHaveLength(1);
+  });
+
+  it('settings persist and ignore invalid values', () => {
+    const store = new MemoryAdapter();
+    store.set('wq:v1:settings', { theme: 'neon', lastConfig: { mode: 'x' } });
+    const repo = new Repository(store);
+    expect(repo.getSettings().theme).toBe('light');
+    expect(repo.getSettings().lastConfig).toBeNull();
+    repo.updateSettings({ theme: 'dark', sound: true });
+    expect(new Repository(store).getSettings()).toMatchObject({ theme: 'dark', sound: true });
+  });
+});

@@ -1,0 +1,11184 @@
+[
+ {
+  "id": "andorra",
+  "iso": {
+   "alpha2": "AD",
+   "alpha3": "AND",
+   "numeric": "020",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "andorra--andorra-la-vella",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".ad",
+  "callingCodes": [
+   "+376"
+  ],
+  "areaKm2": 452,
+  "officialLanguages": [
+   "ca"
+  ],
+  "borders": [
+   "spain",
+   "france"
+  ],
+  "centroid": [
+   1.561,
+   42.541
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "united-arab-emirates",
+  "iso": {
+   "alpha2": "AE",
+   "alpha3": "ARE",
+   "numeric": "784",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "united-arab-emirates--abu-dhabi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AED"
+  ],
+  "tld": ".ae",
+  "callingCodes": [
+   "+971"
+  ],
+  "areaKm2": 71247,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "oman",
+   "saudi-arabia"
+  ],
+  "centroid": [
+   54.293,
+   23.906
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "afghanistan",
+  "iso": {
+   "alpha2": "AF",
+   "alpha3": "AFG",
+   "numeric": "004",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "afghanistan--kabul",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AFN"
+  ],
+  "tld": ".af",
+  "callingCodes": [
+   "+93"
+  ],
+  "areaKm2": 642393,
+  "officialLanguages": [
+   "ps",
+   "fa",
+   "uz",
+   "tk"
+  ],
+  "borders": [
+   "china",
+   "iran",
+   "pakistan",
+   "tajikistan",
+   "turkmenistan",
+   "uzbekistan"
+  ],
+  "centroid": [
+   65.93,
+   33.82
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "antigua-and-barbuda",
+  "iso": {
+   "alpha2": "AG",
+   "alpha3": "ATG",
+   "numeric": "028",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "antigua-and-barbuda--saint-johns",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".ag",
+  "callingCodes": [
+   "+1268"
+  ],
+  "areaKm2": 453,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.792,
+   17.284
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "anguilla",
+  "iso": {
+   "alpha2": "AI",
+   "alpha3": "AIA",
+   "numeric": "660",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "anguilla--the-valley",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".ai",
+  "callingCodes": [
+   "+1264"
+  ],
+  "areaKm2": 88,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -63.059,
+   18.23
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "albania",
+  "iso": {
+   "alpha2": "AL",
+   "alpha3": "ALB",
+   "numeric": "008",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "albania--tirana",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ALL"
+  ],
+  "tld": ".al",
+  "callingCodes": [
+   "+355"
+  ],
+  "areaKm2": 28298,
+  "officialLanguages": [
+   "sq"
+  ],
+  "borders": [
+   "greece",
+   "montenegro",
+   "north-macedonia",
+   "kosovo"
+  ],
+  "centroid": [
+   20.056,
+   41.135
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "armenia",
+  "iso": {
+   "alpha2": "AM",
+   "alpha3": "ARM",
+   "numeric": "051",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "armenia--yerevan",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AMD"
+  ],
+  "tld": ".am",
+  "callingCodes": [
+   "+374"
+  ],
+  "areaKm2": 29555,
+  "officialLanguages": [
+   "hy",
+   "ru"
+  ],
+  "borders": [
+   "azerbaijan",
+   "georgia",
+   "iran",
+   "turkiye"
+  ],
+  "centroid": [
+   44.941,
+   40.286
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "angola",
+  "iso": {
+   "alpha2": "AO",
+   "alpha3": "AGO",
+   "numeric": "024",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "angola--luanda",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AOA"
+  ],
+  "tld": ".ao",
+  "callingCodes": [
+   "+244"
+  ],
+  "areaKm2": 1249442,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "dr-congo",
+   "congo",
+   "namibia",
+   "zambia"
+  ],
+  "centroid": [
+   17.531,
+   -12.27
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "antarctica",
+  "iso": {
+   "alpha2": "AQ",
+   "alpha3": "ATA",
+   "numeric": "010",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": null,
+  "continent": "antarctica",
+  "subregion": null,
+  "capitals": [],
+  "currencies": [],
+  "tld": ".aq",
+  "callingCodes": [
+   "+672"
+  ],
+  "areaKm2": 14200000,
+  "officialLanguages": [],
+  "borders": [],
+  "centroid": [
+   82.039,
+   -84.942
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "argentina",
+  "iso": {
+   "alpha2": "AR",
+   "alpha3": "ARG",
+   "numeric": "032",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "argentina--buenos-aires",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ARS"
+  ],
+  "tld": ".ar",
+  "callingCodes": [
+   "+54"
+  ],
+  "areaKm2": 2783122,
+  "officialLanguages": [
+   "es",
+   "gn"
+  ],
+  "borders": [
+   "bolivia",
+   "brazil",
+   "chile",
+   "paraguay",
+   "uruguay"
+  ],
+  "centroid": [
+   -64.757,
+   -34.682
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "american-samoa",
+  "iso": {
+   "alpha2": "AS",
+   "alpha3": "ASM",
+   "numeric": "016",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-states",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "american-samoa--pago-pago",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".as",
+  "callingCodes": [
+   "+1684"
+  ],
+  "areaKm2": 181,
+  "officialLanguages": [
+   "en",
+   "sm"
+  ],
+  "borders": [],
+  "centroid": [
+   -170.399,
+   -14.255
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "austria",
+  "iso": {
+   "alpha2": "AT",
+   "alpha3": "AUT",
+   "numeric": "040",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "austria--vienna",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".at",
+  "callingCodes": [
+   "+43"
+  ],
+  "areaKm2": 83756,
+  "officialLanguages": [
+   "de"
+  ],
+  "borders": [
+   "switzerland",
+   "czechia",
+   "germany",
+   "hungary",
+   "italy",
+   "liechtenstein",
+   "slovenia",
+   "slovakia"
+  ],
+  "centroid": [
+   14.115,
+   47.592
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "australia",
+  "iso": {
+   "alpha2": "AU",
+   "alpha3": "AUS",
+   "numeric": "036",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [
+   {
+    "id": "australia--canberra",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".au",
+  "callingCodes": [
+   "+61"
+  ],
+  "areaKm2": 7705931,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   134.304,
+   -25.763
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "aruba",
+  "iso": {
+   "alpha2": "AW",
+   "alpha3": "ABW",
+   "numeric": "533",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "netherlands",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "aruba--oranjestad",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AWG"
+  ],
+  "tld": ".aw",
+  "callingCodes": [
+   "+297"
+  ],
+  "areaKm2": 170,
+  "officialLanguages": [
+   "nl",
+   "pa"
+  ],
+  "borders": [],
+  "centroid": [
+   -69.974,
+   12.517
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "aland-islands",
+  "iso": {
+   "alpha2": "AX",
+   "alpha3": "ALA",
+   "numeric": "248",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "finland",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "aland-islands--mariehamn",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".ax",
+  "callingCodes": [
+   "+358"
+  ],
+  "areaKm2": 937,
+  "officialLanguages": [
+   "sv"
+  ],
+  "borders": [],
+  "centroid": [
+   20.056,
+   60.186
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "azerbaijan",
+  "iso": {
+   "alpha2": "AZ",
+   "alpha3": "AZE",
+   "numeric": "031",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "azerbaijan--baku",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AZN"
+  ],
+  "tld": ".az",
+  "callingCodes": [
+   "+994"
+  ],
+  "areaKm2": 86153,
+  "officialLanguages": [
+   "az"
+  ],
+  "borders": [
+   "armenia",
+   "georgia",
+   "iran",
+   "russia",
+   "turkiye"
+  ],
+  "centroid": [
+   47.544,
+   40.287
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bosnia-and-herzegovina",
+  "iso": {
+   "alpha2": "BA",
+   "alpha3": "BIH",
+   "numeric": "070",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "bosnia-and-herzegovina--sarajevo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BAM"
+  ],
+  "tld": ".ba",
+  "callingCodes": [
+   "+387"
+  ],
+  "areaKm2": 51721,
+  "officialLanguages": [
+   "bs",
+   "hr",
+   "sr"
+  ],
+  "borders": [
+   "croatia",
+   "montenegro",
+   "serbia"
+  ],
+  "centroid": [
+   17.78,
+   44.169
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "barbados",
+  "iso": {
+   "alpha2": "BB",
+   "alpha3": "BRB",
+   "numeric": "052",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "barbados--bridgetown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BBD"
+  ],
+  "tld": ".bb",
+  "callingCodes": [
+   "+1246"
+  ],
+  "areaKm2": 446,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -59.561,
+   13.181
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bangladesh",
+  "iso": {
+   "alpha2": "BD",
+   "alpha3": "BGD",
+   "numeric": "050",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "bangladesh--dhaka",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BDT"
+  ],
+  "tld": ".bd",
+  "callingCodes": [
+   "+880"
+  ],
+  "areaKm2": 137217,
+  "officialLanguages": [
+   "bn"
+  ],
+  "borders": [
+   "india",
+   "myanmar"
+  ],
+  "centroid": [
+   90.251,
+   23.839
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "belgium",
+  "iso": {
+   "alpha2": "BE",
+   "alpha3": "BEL",
+   "numeric": "056",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "belgium--brussels",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".be",
+  "callingCodes": [
+   "+32"
+  ],
+  "areaKm2": 30562,
+  "officialLanguages": [
+   "nl",
+   "fr",
+   "de"
+  ],
+  "borders": [
+   "germany",
+   "france",
+   "luxembourg",
+   "netherlands"
+  ],
+  "centroid": [
+   4.647,
+   50.637
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "burkina-faso",
+  "iso": {
+   "alpha2": "BF",
+   "alpha3": "BFA",
+   "numeric": "854",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "burkina-faso--ouagadougou",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".bf",
+  "callingCodes": [
+   "+226"
+  ],
+  "areaKm2": 273827,
+  "officialLanguages": [
+   "fr",
+   "ff"
+  ],
+  "borders": [
+   "benin",
+   "cote-divoire",
+   "ghana",
+   "mali",
+   "niger",
+   "togo"
+  ],
+  "centroid": [
+   -1.762,
+   12.271
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bulgaria",
+  "iso": {
+   "alpha2": "BG",
+   "alpha3": "BGR",
+   "numeric": "100",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "bulgaria--sofia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".bg",
+  "callingCodes": [
+   "+359"
+  ],
+  "areaKm2": 112569,
+  "officialLanguages": [
+   "bg"
+  ],
+  "borders": [
+   "greece",
+   "north-macedonia",
+   "romania",
+   "serbia",
+   "turkiye"
+  ],
+  "centroid": [
+   25.211,
+   42.771
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bahrain",
+  "iso": {
+   "alpha2": "BH",
+   "alpha3": "BHR",
+   "numeric": "048",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "bahrain--manama",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BHD"
+  ],
+  "tld": ".bh",
+  "callingCodes": [
+   "+973"
+  ],
+  "areaKm2": 689,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [],
+  "centroid": [
+   50.564,
+   26.035
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "burundi",
+  "iso": {
+   "alpha2": "BI",
+   "alpha3": "BDI",
+   "numeric": "108",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "burundi--gitega",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BIF"
+  ],
+  "tld": ".bi",
+  "callingCodes": [
+   "+257"
+  ],
+  "areaKm2": 27161,
+  "officialLanguages": [
+   "fr",
+   "rn"
+  ],
+  "borders": [
+   "dr-congo",
+   "rwanda",
+   "tanzania"
+  ],
+  "centroid": [
+   29.875,
+   -3.357
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "benin",
+  "iso": {
+   "alpha2": "BJ",
+   "alpha3": "BEN",
+   "numeric": "204",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "benin--porto-novo",
+    "role": "capital"
+   },
+   {
+    "id": "benin--cotonou",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".bj",
+  "callingCodes": [
+   "+229"
+  ],
+  "areaKm2": 116590,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "burkina-faso",
+   "niger",
+   "nigeria",
+   "togo"
+  ],
+  "centroid": [
+   2.327,
+   9.635
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-barthelemy",
+  "iso": {
+   "alpha2": "BL",
+   "alpha3": "BLM",
+   "numeric": "652",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "saint-barthelemy--gustavia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": null,
+  "callingCodes": [
+   "+590"
+  ],
+  "areaKm2": 25,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -62.833,
+   17.906
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bermuda",
+  "iso": {
+   "alpha2": "BM",
+   "alpha3": "BMU",
+   "numeric": "060",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "021",
+  "capitals": [
+   {
+    "id": "bermuda--hamilton",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BMD"
+  ],
+  "tld": ".bm",
+  "callingCodes": [
+   "+1441"
+  ],
+  "areaKm2": 62,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -64.764,
+   32.31
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "brunei",
+  "iso": {
+   "alpha2": "BN",
+   "alpha3": "BRN",
+   "numeric": "096",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "brunei--bandar-seri-begawan",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BND"
+  ],
+  "tld": ".bn",
+  "callingCodes": [
+   "+673"
+  ],
+  "areaKm2": 5742,
+  "officialLanguages": [
+   "ms"
+  ],
+  "borders": [
+   "malaysia"
+  ],
+  "centroid": [
+   114.727,
+   4.516
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bolivia",
+  "iso": {
+   "alpha2": "BO",
+   "alpha3": "BOL",
+   "numeric": "068",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "bolivia--sucre",
+    "role": "constitutional"
+   },
+   {
+    "id": "bolivia--la-paz",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "BOB"
+  ],
+  "tld": ".bo",
+  "callingCodes": [
+   "+591"
+  ],
+  "areaKm2": 1090457,
+  "officialLanguages": [
+   "es",
+   "ay",
+   "qu"
+  ],
+  "borders": [
+   "argentina",
+   "brazil",
+   "chile",
+   "peru",
+   "paraguay"
+  ],
+  "centroid": [
+   -64.698,
+   -16.681
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "caribbean-netherlands",
+  "iso": {
+   "alpha2": "BQ",
+   "alpha3": "BES",
+   "numeric": "535",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "netherlands",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "caribbean-netherlands--kralendijk",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".bq",
+  "callingCodes": [
+   "+5997"
+  ],
+  "areaKm2": 296,
+  "officialLanguages": [
+   "nl"
+  ],
+  "borders": [],
+  "centroid": [
+   -67.835,
+   12.662
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "brazil",
+  "iso": {
+   "alpha2": "BR",
+   "alpha3": "BRA",
+   "numeric": "076",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "brazil--brasilia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BRL"
+  ],
+  "tld": ".br",
+  "callingCodes": [
+   "+55"
+  ],
+  "areaKm2": 8504958,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "argentina",
+   "bolivia",
+   "colombia",
+   "french-guiana",
+   "guyana",
+   "peru",
+   "paraguay",
+   "suriname",
+   "uruguay",
+   "venezuela"
+  ],
+  "centroid": [
+   -53.21,
+   -10.632
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bahamas",
+  "iso": {
+   "alpha2": "BS",
+   "alpha3": "BHS",
+   "numeric": "044",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "bahamas--nassau",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BSD"
+  ],
+  "tld": ".bs",
+  "callingCodes": [
+   "+1242"
+  ],
+  "areaKm2": 12632,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -76.512,
+   24.214
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bhutan",
+  "iso": {
+   "alpha2": "BT",
+   "alpha3": "BTN",
+   "numeric": "064",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "bhutan--thimphu",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BTN",
+   "INR"
+  ],
+  "tld": ".bt",
+  "callingCodes": [
+   "+975"
+  ],
+  "areaKm2": 40488,
+  "officialLanguages": [
+   "dz"
+  ],
+  "borders": [
+   "china",
+   "india"
+  ],
+  "centroid": [
+   90.407,
+   27.422
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "bouvet-island",
+  "iso": {
+   "alpha2": "BV",
+   "alpha3": "BVT",
+   "numeric": "074",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": "norway",
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [],
+  "currencies": [
+   "NOK"
+  ],
+  "tld": ".bv",
+  "callingCodes": [
+   "+47"
+  ],
+  "areaKm2": 55,
+  "officialLanguages": [
+   "no",
+   "nb",
+   "nn"
+  ],
+  "borders": [],
+  "centroid": [
+   3.413,
+   -54.419
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "botswana",
+  "iso": {
+   "alpha2": "BW",
+   "alpha3": "BWA",
+   "numeric": "072",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "018",
+  "capitals": [
+   {
+    "id": "botswana--gaborone",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BWP"
+  ],
+  "tld": ".bw",
+  "callingCodes": [
+   "+267"
+  ],
+  "areaKm2": 580515,
+  "officialLanguages": [
+   "en",
+   "tn"
+  ],
+  "borders": [
+   "namibia",
+   "south-africa",
+   "zimbabwe"
+  ],
+  "centroid": [
+   23.809,
+   -22.167
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "belarus",
+  "iso": {
+   "alpha2": "BY",
+   "alpha3": "BLR",
+   "numeric": "112",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "belarus--minsk",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BYN"
+  ],
+  "tld": ".by",
+  "callingCodes": [
+   "+375"
+  ],
+  "areaKm2": 206632,
+  "officialLanguages": [
+   "be",
+   "ru"
+  ],
+  "borders": [
+   "lithuania",
+   "latvia",
+   "poland",
+   "russia",
+   "ukraine"
+  ],
+  "centroid": [
+   28.016,
+   53.52
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "belize",
+  "iso": {
+   "alpha2": "BZ",
+   "alpha3": "BLZ",
+   "numeric": "084",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "belize--belmopan",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "BZD"
+  ],
+  "tld": ".bz",
+  "callingCodes": [
+   "+501"
+  ],
+  "areaKm2": 22373,
+  "officialLanguages": [
+   "en",
+   "es"
+  ],
+  "borders": [
+   "guatemala",
+   "mexico"
+  ],
+  "centroid": [
+   -88.695,
+   17.206
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "canada",
+  "iso": {
+   "alpha2": "CA",
+   "alpha3": "CAN",
+   "numeric": "124",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "021",
+  "capitals": [
+   {
+    "id": "canada--ottawa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CAD"
+  ],
+  "tld": ".ca",
+  "callingCodes": [
+   "+1"
+  ],
+  "areaKm2": 9894501,
+  "officialLanguages": [
+   "en",
+   "fr"
+  ],
+  "borders": [
+   "united-states"
+  ],
+  "centroid": [
+   -96.536,
+   60.427
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cocos-keeling-islands",
+  "iso": {
+   "alpha2": "CC",
+   "alpha3": "CCK",
+   "numeric": "166",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "australia",
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [
+   {
+    "id": "cocos-keeling-islands--west-island",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".cc",
+  "callingCodes": [
+   "+61"
+  ],
+  "areaKm2": 13,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   96.867,
+   -12.176
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "dr-congo",
+  "iso": {
+   "alpha2": "CD",
+   "alpha3": "COD",
+   "numeric": "180",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "dr-congo--kinshasa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CDF"
+  ],
+  "tld": ".cd",
+  "callingCodes": [
+   "+243"
+  ],
+  "areaKm2": 2335423,
+  "officialLanguages": [
+   "fr",
+   "ln",
+   "kg",
+   "sw",
+   "lu"
+  ],
+  "borders": [
+   "angola",
+   "burundi",
+   "central-african-republic",
+   "congo",
+   "rwanda",
+   "south-sudan",
+   "tanzania",
+   "uganda",
+   "zambia"
+  ],
+  "centroid": [
+   23.639,
+   -2.868
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "central-african-republic",
+  "iso": {
+   "alpha2": "CF",
+   "alpha3": "CAF",
+   "numeric": "140",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "central-african-republic--bangui",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".cf",
+  "callingCodes": [
+   "+236"
+  ],
+  "areaKm2": 620644,
+  "officialLanguages": [
+   "fr",
+   "sg"
+  ],
+  "borders": [
+   "dr-congo",
+   "congo",
+   "cameroon",
+   "sudan",
+   "south-sudan",
+   "chad"
+  ],
+  "centroid": [
+   20.458,
+   6.57
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "congo",
+  "iso": {
+   "alpha2": "CG",
+   "alpha3": "COG",
+   "numeric": "178",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "congo--brazzaville",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".cg",
+  "callingCodes": [
+   "+242"
+  ],
+  "areaKm2": 346429,
+  "officialLanguages": [
+   "fr",
+   "ln"
+  ],
+  "borders": [
+   "angola",
+   "dr-congo",
+   "central-african-republic",
+   "cameroon",
+   "gabon"
+  ],
+  "centroid": [
+   15.22,
+   -0.838
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "switzerland",
+  "iso": {
+   "alpha2": "CH",
+   "alpha3": "CHE",
+   "numeric": "756",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "switzerland--bern",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CHF"
+  ],
+  "tld": ".ch",
+  "callingCodes": [
+   "+41"
+  ],
+  "areaKm2": 41326,
+  "officialLanguages": [
+   "de",
+   "fr",
+   "it",
+   "rm"
+  ],
+  "borders": [
+   "austria",
+   "germany",
+   "france",
+   "italy",
+   "liechtenstein"
+  ],
+  "centroid": [
+   8.213,
+   46.8
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cote-divoire",
+  "iso": {
+   "alpha2": "CI",
+   "alpha3": "CIV",
+   "numeric": "384",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "cote-divoire--yamoussoukro",
+    "role": "capital"
+   },
+   {
+    "id": "cote-divoire--abidjan",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".ci",
+  "callingCodes": [
+   "+225"
+  ],
+  "areaKm2": 322038,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "burkina-faso",
+   "ghana",
+   "guinea",
+   "liberia",
+   "mali"
+  ],
+  "centroid": [
+   -5.569,
+   7.625
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cook-islands",
+  "iso": {
+   "alpha2": "CK",
+   "alpha3": "COK",
+   "numeric": "184",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "free_association",
+  "administeredBy": "new-zealand",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "cook-islands--avarua",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NZD"
+  ],
+  "tld": ".ck",
+  "callingCodes": [
+   "+682"
+  ],
+  "areaKm2": 192,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -158.795,
+   -19.77
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "chile",
+  "iso": {
+   "alpha2": "CL",
+   "alpha3": "CHL",
+   "numeric": "152",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "chile--santiago",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CLP"
+  ],
+  "tld": ".cl",
+  "callingCodes": [
+   "+56"
+  ],
+  "areaKm2": 736362,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "argentina",
+   "bolivia",
+   "peru"
+  ],
+  "centroid": [
+   -71.045,
+   -36.08
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cameroon",
+  "iso": {
+   "alpha2": "CM",
+   "alpha3": "CMR",
+   "numeric": "120",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "cameroon--yaounde",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".cm",
+  "callingCodes": [
+   "+237"
+  ],
+  "areaKm2": 466332,
+  "officialLanguages": [
+   "en",
+   "fr"
+  ],
+  "borders": [
+   "central-african-republic",
+   "congo",
+   "gabon",
+   "equatorial-guinea",
+   "nigeria",
+   "chad"
+  ],
+  "centroid": [
+   12.731,
+   5.683
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "china",
+  "iso": {
+   "alpha2": "CN",
+   "alpha3": "CHN",
+   "numeric": "156",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "china--beijing",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CNY"
+  ],
+  "tld": ".cn",
+  "callingCodes": [
+   "+86"
+  ],
+  "areaKm2": 9373430,
+  "officialLanguages": [
+   "zh"
+  ],
+  "borders": [
+   "afghanistan",
+   "bhutan",
+   "hong-kong",
+   "india",
+   "kyrgyzstan",
+   "north-korea",
+   "kazakhstan",
+   "laos",
+   "myanmar",
+   "mongolia",
+   "nepal",
+   "pakistan",
+   "russia",
+   "tajikistan",
+   "vietnam"
+  ],
+  "centroid": [
+   103.393,
+   36.688
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "colombia",
+  "iso": {
+   "alpha2": "CO",
+   "alpha3": "COL",
+   "numeric": "170",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "colombia--bogota",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "COP"
+  ],
+  "tld": ".co",
+  "callingCodes": [
+   "+57"
+  ],
+  "areaKm2": 1140095,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "brazil",
+   "ecuador",
+   "panama",
+   "peru",
+   "venezuela"
+  ],
+  "centroid": [
+   -73.08,
+   3.899
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "costa-rica",
+  "iso": {
+   "alpha2": "CR",
+   "alpha3": "CRI",
+   "numeric": "188",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "costa-rica--san-jose",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CRC"
+  ],
+  "tld": ".cr",
+  "callingCodes": [
+   "+506"
+  ],
+  "areaKm2": 51360,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "nicaragua",
+   "panama"
+  ],
+  "centroid": [
+   -84.191,
+   9.973
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cuba",
+  "iso": {
+   "alpha2": "CU",
+   "alpha3": "CUB",
+   "numeric": "192",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "cuba--havana",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CUP"
+  ],
+  "tld": ".cu",
+  "callingCodes": [
+   "+53"
+  ],
+  "areaKm2": 110222,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [],
+  "centroid": [
+   -79.006,
+   21.64
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cape-verde",
+  "iso": {
+   "alpha2": "CV",
+   "alpha3": "CPV",
+   "numeric": "132",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "cape-verde--praia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CVE"
+  ],
+  "tld": ".cv",
+  "callingCodes": [
+   "+238"
+  ],
+  "areaKm2": 3940,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [],
+  "centroid": [
+   -23.973,
+   15.943
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "curacao",
+  "iso": {
+   "alpha2": "CW",
+   "alpha3": "CUW",
+   "numeric": "531",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "netherlands",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "curacao--willemstad",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCG"
+  ],
+  "tld": ".cw",
+  "callingCodes": [
+   "+5999"
+  ],
+  "areaKm2": 465,
+  "officialLanguages": [
+   "nl",
+   "pa",
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -68.971,
+   12.194
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "christmas-island",
+  "iso": {
+   "alpha2": "CX",
+   "alpha3": "CXR",
+   "numeric": "162",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "australia",
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [
+   {
+    "id": "christmas-island--flying-fish-cove",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".cx",
+  "callingCodes": [
+   "+61"
+  ],
+  "areaKm2": 99,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   105.663,
+   -10.493
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cyprus",
+  "iso": {
+   "alpha2": "CY",
+   "alpha3": "CYP",
+   "numeric": "196",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "cyprus--nicosia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".cy",
+  "callingCodes": [
+   "+357"
+  ],
+  "areaKm2": 9056,
+  "officialLanguages": [
+   "el",
+   "tr",
+   "hy"
+  ],
+  "borders": [],
+  "centroid": [
+   33.222,
+   35.055
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "czechia",
+  "iso": {
+   "alpha2": "CZ",
+   "alpha3": "CZE",
+   "numeric": "203",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "czechia--prague",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CZK"
+  ],
+  "tld": ".cz",
+  "callingCodes": [
+   "+420"
+  ],
+  "areaKm2": 78497,
+  "officialLanguages": [
+   "cs"
+  ],
+  "borders": [
+   "austria",
+   "germany",
+   "poland",
+   "slovakia"
+  ],
+  "centroid": [
+   15.321,
+   49.737
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "germany",
+  "iso": {
+   "alpha2": "DE",
+   "alpha3": "DEU",
+   "numeric": "276",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "germany--berlin",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".de",
+  "callingCodes": [
+   "+49"
+  ],
+  "areaKm2": 356379,
+  "officialLanguages": [
+   "de"
+  ],
+  "borders": [
+   "austria",
+   "belgium",
+   "switzerland",
+   "czechia",
+   "denmark",
+   "france",
+   "luxembourg",
+   "netherlands",
+   "poland"
+  ],
+  "centroid": [
+   10.361,
+   51.05
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "djibouti",
+  "iso": {
+   "alpha2": "DJ",
+   "alpha3": "DJI",
+   "numeric": "262",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "djibouti--djibouti",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DJF"
+  ],
+  "tld": ".dj",
+  "callingCodes": [
+   "+253"
+  ],
+  "areaKm2": 21934,
+  "officialLanguages": [
+   "fr",
+   "ar"
+  ],
+  "borders": [
+   "eritrea",
+   "ethiopia",
+   "somalia"
+  ],
+  "centroid": [
+   42.566,
+   11.75
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "denmark",
+  "iso": {
+   "alpha2": "DK",
+   "alpha3": "DNK",
+   "numeric": "208",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "denmark--copenhagen",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DKK"
+  ],
+  "tld": ".dk",
+  "callingCodes": [
+   "+45"
+  ],
+  "areaKm2": 42495,
+  "officialLanguages": [
+   "da"
+  ],
+  "borders": [
+   "germany"
+  ],
+  "centroid": [
+   10.066,
+   55.959
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "dominica",
+  "iso": {
+   "alpha2": "DM",
+   "alpha3": "DMA",
+   "numeric": "212",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "dominica--roseau",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".dm",
+  "callingCodes": [
+   "+1767"
+  ],
+  "areaKm2": 733,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.357,
+   15.436
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "dominican-republic",
+  "iso": {
+   "alpha2": "DO",
+   "alpha3": "DOM",
+   "numeric": "214",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "dominican-republic--santo-domingo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DOP"
+  ],
+  "tld": ".do",
+  "callingCodes": [
+   "+1809",
+   "+1829",
+   "+1849"
+  ],
+  "areaKm2": 48589,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "haiti"
+  ],
+  "centroid": [
+   -70.496,
+   18.897
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "algeria",
+  "iso": {
+   "alpha2": "DZ",
+   "alpha3": "DZA",
+   "numeric": "012",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "algeria--algiers",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DZD"
+  ],
+  "tld": ".dz",
+  "callingCodes": [
+   "+213"
+  ],
+  "areaKm2": 2312302,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "western-sahara",
+   "libya",
+   "morocco",
+   "mali",
+   "mauritania",
+   "niger",
+   "tunisia"
+  ],
+  "centroid": [
+   2.666,
+   28.044
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "ecuador",
+  "iso": {
+   "alpha2": "EC",
+   "alpha3": "ECU",
+   "numeric": "218",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "ecuador--quito",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".ec",
+  "callingCodes": [
+   "+593"
+  ],
+  "areaKm2": 256155,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "colombia",
+   "peru"
+  ],
+  "centroid": [
+   -78.769,
+   -1.427
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "estonia",
+  "iso": {
+   "alpha2": "EE",
+   "alpha3": "EST",
+   "numeric": "233",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "estonia--tallinn",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".ee",
+  "callingCodes": [
+   "+372"
+  ],
+  "areaKm2": 45576,
+  "officialLanguages": [
+   "et"
+  ],
+  "borders": [
+   "latvia",
+   "russia"
+  ],
+  "centroid": [
+   25.538,
+   58.672
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "egypt",
+  "iso": {
+   "alpha2": "EG",
+   "alpha3": "EGY",
+   "numeric": "818",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "egypt--cairo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EGP"
+  ],
+  "tld": ".eg",
+  "callingCodes": [
+   "+20"
+  ],
+  "areaKm2": 1002870,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "israel",
+   "libya",
+   "palestine",
+   "sudan"
+  ],
+  "centroid": [
+   29.878,
+   26.457
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "western-sahara",
+  "iso": {
+   "alpha2": "EH",
+   "alpha3": "ESH",
+   "numeric": "732",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "disputed",
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "western-sahara--el-aaiun",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MAD"
+  ],
+  "tld": null,
+  "callingCodes": [
+   "+212"
+  ],
+  "areaKm2": 90696,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "algeria",
+   "morocco",
+   "mauritania"
+  ],
+  "centroid": [
+   -12.267,
+   24.215
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "eritrea",
+  "iso": {
+   "alpha2": "ER",
+   "alpha3": "ERI",
+   "numeric": "232",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "eritrea--asmara",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ERN"
+  ],
+  "tld": ".er",
+  "callingCodes": [
+   "+291"
+  ],
+  "areaKm2": 122972,
+  "officialLanguages": [
+   "ti",
+   "ar",
+   "en"
+  ],
+  "borders": [
+   "djibouti",
+   "ethiopia",
+   "sudan"
+  ],
+  "centroid": [
+   38.864,
+   15.357
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "spain",
+  "iso": {
+   "alpha2": "ES",
+   "alpha3": "ESP",
+   "numeric": "724",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "spain--madrid",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".es",
+  "callingCodes": [
+   "+34"
+  ],
+  "areaKm2": 506327,
+  "officialLanguages": [
+   "es",
+   "eu",
+   "ca",
+   "gl",
+   "oc"
+  ],
+  "borders": [
+   "andorra",
+   "france",
+   "gibraltar",
+   "morocco",
+   "portugal"
+  ],
+  "centroid": [
+   -3.711,
+   40.19
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "ethiopia",
+  "iso": {
+   "alpha2": "ET",
+   "alpha3": "ETH",
+   "numeric": "231",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "ethiopia--addis-ababa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ETB"
+  ],
+  "tld": ".et",
+  "callingCodes": [
+   "+251"
+  ],
+  "areaKm2": 1132068,
+  "officialLanguages": [
+   "am"
+  ],
+  "borders": [
+   "djibouti",
+   "eritrea",
+   "kenya",
+   "sudan",
+   "somalia",
+   "south-sudan"
+  ],
+  "centroid": [
+   39.61,
+   8.615
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "finland",
+  "iso": {
+   "alpha2": "FI",
+   "alpha3": "FIN",
+   "numeric": "246",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "finland--helsinki",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".fi",
+  "callingCodes": [
+   "+358"
+  ],
+  "areaKm2": 330938,
+  "officialLanguages": [
+   "fi",
+   "sv"
+  ],
+  "borders": [
+   "norway",
+   "russia",
+   "sweden"
+  ],
+  "centroid": [
+   26.191,
+   64.252
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "fiji",
+  "iso": {
+   "alpha2": "FJ",
+   "alpha3": "FJI",
+   "numeric": "242",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "054",
+  "capitals": [
+   {
+    "id": "fiji--suva",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "FJD"
+  ],
+  "tld": ".fj",
+  "callingCodes": [
+   "+679"
+  ],
+  "areaKm2": 18992,
+  "officialLanguages": [
+   "en",
+   "fj",
+   "hi",
+   "ur"
+  ],
+  "borders": [],
+  "centroid": [
+   178.526,
+   -17.447
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "falkland-islands",
+  "iso": {
+   "alpha2": "FK",
+   "alpha3": "FLK",
+   "numeric": "238",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "falkland-islands--stanley",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "FKP"
+  ],
+  "tld": ".fk",
+  "callingCodes": [
+   "+500"
+  ],
+  "areaKm2": 11553,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -59.374,
+   -51.735
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "micronesia",
+  "iso": {
+   "alpha2": "FM",
+   "alpha3": "FSM",
+   "numeric": "583",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "micronesia--palikir",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".fm",
+  "callingCodes": [
+   "+691"
+  ],
+  "areaKm2": 637,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   155.337,
+   7.027
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "faroe-islands",
+  "iso": {
+   "alpha2": "FO",
+   "alpha3": "FRO",
+   "numeric": "234",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "denmark",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "faroe-islands--torshavn",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DKK"
+  ],
+  "tld": ".fo",
+  "callingCodes": [
+   "+298"
+  ],
+  "areaKm2": 1321,
+  "officialLanguages": [
+   "fo"
+  ],
+  "borders": [],
+  "centroid": [
+   -6.87,
+   62.072
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "france",
+  "iso": {
+   "alpha2": "FR",
+   "alpha3": "FRA",
+   "numeric": "250",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "france--paris",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".fr",
+  "callingCodes": [
+   "+33"
+  ],
+  "areaKm2": 546437,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "andorra",
+   "belgium",
+   "switzerland",
+   "germany",
+   "spain",
+   "italy",
+   "luxembourg",
+   "monaco"
+  ],
+  "centroid": [
+   2.57,
+   46.506
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "gabon",
+  "iso": {
+   "alpha2": "GA",
+   "alpha3": "GAB",
+   "numeric": "266",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "gabon--libreville",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".ga",
+  "callingCodes": [
+   "+241"
+  ],
+  "areaKm2": 261134,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "congo",
+   "cameroon",
+   "equatorial-guinea"
+  ],
+  "centroid": [
+   11.79,
+   -0.591
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "united-kingdom",
+  "iso": {
+   "alpha2": "GB",
+   "alpha3": "GBR",
+   "numeric": "826",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "united-kingdom--london",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GBP"
+  ],
+  "tld": ".uk",
+  "callingCodes": [
+   "+44"
+  ],
+  "areaKm2": 242737,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "ireland"
+  ],
+  "centroid": [
+   -2.778,
+   54.034
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "grenada",
+  "iso": {
+   "alpha2": "GD",
+   "alpha3": "GRD",
+   "numeric": "308",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "grenada--saint-georges",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".gd",
+  "callingCodes": [
+   "+1473"
+  ],
+  "areaKm2": 349,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.657,
+   12.153
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "georgia",
+  "iso": {
+   "alpha2": "GE",
+   "alpha3": "GEO",
+   "numeric": "268",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "georgia--tbilisi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GEL"
+  ],
+  "tld": ".ge",
+  "callingCodes": [
+   "+995"
+  ],
+  "areaKm2": 69462,
+  "officialLanguages": [
+   "ka"
+  ],
+  "borders": [
+   "armenia",
+   "azerbaijan",
+   "russia",
+   "turkiye"
+  ],
+  "centroid": [
+   43.524,
+   42.173
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "french-guiana",
+  "iso": {
+   "alpha2": "GF",
+   "alpha3": "GUF",
+   "numeric": "254",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "french-guiana--cayenne",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".gf",
+  "callingCodes": [
+   "+594"
+  ],
+  "areaKm2": 83552,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "brazil",
+   "suriname"
+  ],
+  "centroid": [
+   -53.245,
+   3.922
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guernsey",
+  "iso": {
+   "alpha2": "GG",
+   "alpha3": "GGY",
+   "numeric": "831",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "crown_dependency",
+  "administeredBy": "united-kingdom",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "guernsey--saint-peter-port",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GBP"
+  ],
+  "tld": ".gg",
+  "callingCodes": [
+   "+44"
+  ],
+  "areaKm2": 74,
+  "officialLanguages": [
+   "en",
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -2.531,
+   49.484
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "ghana",
+  "iso": {
+   "alpha2": "GH",
+   "alpha3": "GHA",
+   "numeric": "288",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "ghana--accra",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GHS"
+  ],
+  "tld": ".gh",
+  "callingCodes": [
+   "+233"
+  ],
+  "areaKm2": 239676,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "burkina-faso",
+   "cote-divoire",
+   "togo"
+  ],
+  "centroid": [
+   -1.217,
+   7.948
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "gibraltar",
+  "iso": {
+   "alpha2": "GI",
+   "alpha3": "GIB",
+   "numeric": "292",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "gibraltar--gibraltar",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GIP"
+  ],
+  "tld": ".gi",
+  "callingCodes": [
+   "+350"
+  ],
+  "areaKm2": null,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "spain"
+  ],
+  "centroid": [
+   -5.347,
+   36.129
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "greenland",
+  "iso": {
+   "alpha2": "GL",
+   "alpha3": "GRL",
+   "numeric": "304",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "denmark",
+  "continent": "americas",
+  "subregion": "021",
+  "capitals": [
+   {
+    "id": "greenland--nuuk",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "DKK"
+  ],
+  "tld": ".gl",
+  "callingCodes": [
+   "+299"
+  ],
+  "areaKm2": 2137891,
+  "officialLanguages": [
+   "kl"
+  ],
+  "borders": [],
+  "centroid": [
+   -41.777,
+   73.127
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "gambia",
+  "iso": {
+   "alpha2": "GM",
+   "alpha3": "GMB",
+   "numeric": "270",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "gambia--banjul",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GMD"
+  ],
+  "tld": ".gm",
+  "callingCodes": [
+   "+220"
+  ],
+  "areaKm2": 10540,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "senegal"
+  ],
+  "centroid": [
+   -15.398,
+   13.451
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guinea",
+  "iso": {
+   "alpha2": "GN",
+   "alpha3": "GIN",
+   "numeric": "324",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "guinea--conakry",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GNF"
+  ],
+  "tld": ".gn",
+  "callingCodes": [
+   "+224"
+  ],
+  "areaKm2": 245290,
+  "officialLanguages": [
+   "fr",
+   "ff"
+  ],
+  "borders": [
+   "cote-divoire",
+   "guinea-bissau",
+   "liberia",
+   "mali",
+   "sierra-leone",
+   "senegal"
+  ],
+  "centroid": [
+   -10.937,
+   10.436
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guadeloupe",
+  "iso": {
+   "alpha2": "GP",
+   "alpha3": "GLP",
+   "numeric": "312",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "guadeloupe--basse-terre",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".gp",
+  "callingCodes": [
+   "+590"
+  ],
+  "areaKm2": 1663,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.53,
+   16.208
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "equatorial-guinea",
+  "iso": {
+   "alpha2": "GQ",
+   "alpha3": "GNQ",
+   "numeric": "226",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "equatorial-guinea--ciudad-de-la-paz",
+    "role": "capital"
+   },
+   {
+    "id": "equatorial-guinea--malabo",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".gq",
+  "callingCodes": [
+   "+240"
+  ],
+  "areaKm2": 26791,
+  "officialLanguages": [
+   "es",
+   "fr"
+  ],
+  "borders": [
+   "cameroon",
+   "gabon"
+  ],
+  "centroid": [
+   10.333,
+   1.707
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "greece",
+  "iso": {
+   "alpha2": "GR",
+   "alpha3": "GRC",
+   "numeric": "300",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "greece--athens",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".gr",
+  "callingCodes": [
+   "+30"
+  ],
+  "areaKm2": 131244,
+  "officialLanguages": [
+   "el"
+  ],
+  "borders": [
+   "albania",
+   "bulgaria",
+   "north-macedonia",
+   "turkiye"
+  ],
+  "centroid": [
+   22.985,
+   39.024
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "south-georgia",
+  "iso": {
+   "alpha2": "GS",
+   "alpha3": "SGS",
+   "numeric": "239",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [],
+  "currencies": [
+   "GBP"
+  ],
+  "tld": ".gs",
+  "callingCodes": [
+   "+500"
+  ],
+  "areaKm2": 3904,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -36.028,
+   -54.675
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "guatemala",
+  "iso": {
+   "alpha2": "GT",
+   "alpha3": "GTM",
+   "numeric": "320",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "guatemala--guatemala-city",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GTQ"
+  ],
+  "tld": ".gt",
+  "callingCodes": [
+   "+502"
+  ],
+  "areaKm2": 109192,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "belize",
+   "honduras",
+   "mexico",
+   "el-salvador"
+  ],
+  "centroid": [
+   -90.363,
+   15.692
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guam",
+  "iso": {
+   "alpha2": "GU",
+   "alpha3": "GUM",
+   "numeric": "316",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-states",
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "guam--hagatna",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".gu",
+  "callingCodes": [
+   "+1671"
+  ],
+  "areaKm2": 566,
+  "officialLanguages": [
+   "en",
+   "ch",
+   "es"
+  ],
+  "borders": [],
+  "centroid": [
+   144.772,
+   13.444
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guinea-bissau",
+  "iso": {
+   "alpha2": "GW",
+   "alpha3": "GNB",
+   "numeric": "624",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "guinea-bissau--bissau",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".gw",
+  "callingCodes": [
+   "+245"
+  ],
+  "areaKm2": 32958,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "guinea",
+   "senegal"
+  ],
+  "centroid": [
+   -14.978,
+   12.027
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "guyana",
+  "iso": {
+   "alpha2": "GY",
+   "alpha3": "GUY",
+   "numeric": "328",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "guyana--georgetown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GYD"
+  ],
+  "tld": ".gy",
+  "callingCodes": [
+   "+592"
+  ],
+  "areaKm2": 212139,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "brazil",
+   "suriname",
+   "venezuela"
+  ],
+  "centroid": [
+   -58.978,
+   4.789
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "hong-kong",
+  "iso": {
+   "alpha2": "HK",
+   "alpha3": "HKG",
+   "numeric": "344",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "china",
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [],
+  "currencies": [
+   "HKD"
+  ],
+  "tld": ".hk",
+  "callingCodes": [
+   "+852"
+  ],
+  "areaKm2": 1039,
+  "officialLanguages": [
+   "zh",
+   "en"
+  ],
+  "borders": [
+   "china"
+  ],
+  "centroid": [
+   114.131,
+   22.385
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "heard-and-mcdonald-islands",
+  "iso": {
+   "alpha2": "HM",
+   "alpha3": "HMD",
+   "numeric": "334",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": "australia",
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".hm",
+  "callingCodes": [
+   "+61"
+  ],
+  "areaKm2": 393,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   73.505,
+   -53.089
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "honduras",
+  "iso": {
+   "alpha2": "HN",
+   "alpha3": "HND",
+   "numeric": "340",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "honduras--tegucigalpa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "HNL"
+  ],
+  "tld": ".hn",
+  "callingCodes": [
+   "+504"
+  ],
+  "areaKm2": 112642,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "guatemala",
+   "nicaragua",
+   "el-salvador"
+  ],
+  "centroid": [
+   -86.628,
+   14.823
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "croatia",
+  "iso": {
+   "alpha2": "HR",
+   "alpha3": "HRV",
+   "numeric": "191",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "croatia--zagreb",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".hr",
+  "callingCodes": [
+   "+385"
+  ],
+  "areaKm2": 54900,
+  "officialLanguages": [
+   "hr"
+  ],
+  "borders": [
+   "bosnia-and-herzegovina",
+   "hungary",
+   "montenegro",
+   "serbia",
+   "slovenia"
+  ],
+  "centroid": [
+   16.393,
+   45.063
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "haiti",
+  "iso": {
+   "alpha2": "HT",
+   "alpha3": "HTI",
+   "numeric": "332",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "haiti--port-au-prince",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "HTG",
+   "USD"
+  ],
+  "tld": ".ht",
+  "callingCodes": [
+   "+509"
+  ],
+  "areaKm2": 26974,
+  "officialLanguages": [
+   "fr",
+   "ht"
+  ],
+  "borders": [
+   "dominican-republic"
+  ],
+  "centroid": [
+   -72.692,
+   18.938
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "hungary",
+  "iso": {
+   "alpha2": "HU",
+   "alpha3": "HUN",
+   "numeric": "348",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "hungary--budapest",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "HUF"
+  ],
+  "tld": ".hu",
+  "callingCodes": [
+   "+36"
+  ],
+  "areaKm2": 92947,
+  "officialLanguages": [
+   "hu"
+  ],
+  "borders": [
+   "austria",
+   "croatia",
+   "romania",
+   "serbia",
+   "slovenia",
+   "slovakia",
+   "ukraine"
+  ],
+  "centroid": [
+   19.38,
+   47.166
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "indonesia",
+  "iso": {
+   "alpha2": "ID",
+   "alpha3": "IDN",
+   "numeric": "360",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "indonesia--jakarta",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "IDR"
+  ],
+  "tld": ".id",
+  "callingCodes": [
+   "+62"
+  ],
+  "areaKm2": 1888148,
+  "officialLanguages": [
+   "id"
+  ],
+  "borders": [
+   "malaysia",
+   "papua-new-guinea",
+   "timor-leste"
+  ],
+  "centroid": [
+   117.211,
+   -2.272
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "ireland",
+  "iso": {
+   "alpha2": "IE",
+   "alpha3": "IRL",
+   "numeric": "372",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "ireland--dublin",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".ie",
+  "callingCodes": [
+   "+353"
+  ],
+  "areaKm2": 69160,
+  "officialLanguages": [
+   "ga",
+   "en"
+  ],
+  "borders": [
+   "united-kingdom"
+  ],
+  "centroid": [
+   -8.153,
+   53.165
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "israel",
+  "iso": {
+   "alpha2": "IL",
+   "alpha3": "ISR",
+   "numeric": "376",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "israel--jerusalem",
+    "role": "proclaimed"
+   },
+   {
+    "id": "israel--tel-aviv",
+    "role": "diplomatic"
+   }
+  ],
+  "currencies": [
+   "ILS"
+  ],
+  "tld": ".il",
+  "callingCodes": [
+   "+972"
+  ],
+  "areaKm2": 22120,
+  "officialLanguages": [
+   "he",
+   "ar"
+  ],
+  "borders": [
+   "egypt",
+   "jordan",
+   "lebanon",
+   "palestine"
+  ],
+  "centroid": [
+   34.993,
+   31.438
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "isle-of-man",
+  "iso": {
+   "alpha2": "IM",
+   "alpha3": "IMN",
+   "numeric": "833",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "crown_dependency",
+  "administeredBy": "united-kingdom",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "isle-of-man--douglas",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GBP"
+  ],
+  "tld": ".im",
+  "callingCodes": [
+   "+44"
+  ],
+  "areaKm2": 572,
+  "officialLanguages": [
+   "en",
+   "gv"
+  ],
+  "borders": [],
+  "centroid": [
+   -4.534,
+   54.229
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "india",
+  "iso": {
+   "alpha2": "IN",
+   "alpha3": "IND",
+   "numeric": "356",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "india--new-delhi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "INR"
+  ],
+  "tld": ".in",
+  "callingCodes": [
+   "+91"
+  ],
+  "areaKm2": 3158319,
+  "officialLanguages": [
+   "hi",
+   "en"
+  ],
+  "borders": [
+   "bangladesh",
+   "bhutan",
+   "china",
+   "myanmar",
+   "nepal",
+   "pakistan"
+  ],
+  "centroid": [
+   79.56,
+   22.778
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "british-indian-ocean-territory",
+  "iso": {
+   "alpha2": "IO",
+   "alpha3": "IOT",
+   "numeric": "086",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".io",
+  "callingCodes": [
+   "+246"
+  ],
+  "areaKm2": 49,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   72.298,
+   -7.144
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "iraq",
+  "iso": {
+   "alpha2": "IQ",
+   "alpha3": "IRQ",
+   "numeric": "368",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "iraq--baghdad",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "IQD"
+  ],
+  "tld": ".iq",
+  "callingCodes": [
+   "+964"
+  ],
+  "areaKm2": 437586,
+  "officialLanguages": [
+   "ar",
+   "ku"
+  ],
+  "borders": [
+   "iran",
+   "jordan",
+   "kuwait",
+   "saudi-arabia",
+   "syria",
+   "turkiye"
+  ],
+  "centroid": [
+   43.775,
+   33.01
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "iran",
+  "iso": {
+   "alpha2": "IR",
+   "alpha3": "IRN",
+   "numeric": "364",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "iran--tehran",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "IRR"
+  ],
+  "tld": ".ir",
+  "callingCodes": [
+   "+98"
+  ],
+  "areaKm2": 1623489,
+  "officialLanguages": [
+   "fa"
+  ],
+  "borders": [
+   "afghanistan",
+   "armenia",
+   "azerbaijan",
+   "iraq",
+   "pakistan",
+   "turkmenistan",
+   "turkiye"
+  ],
+  "centroid": [
+   54.444,
+   32.523
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "iceland",
+  "iso": {
+   "alpha2": "IS",
+   "alpha3": "ISL",
+   "numeric": "352",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "iceland--reykjavik",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ISK"
+  ],
+  "tld": ".is",
+  "callingCodes": [
+   "+354"
+  ],
+  "areaKm2": 101722,
+  "officialLanguages": [
+   "is"
+  ],
+  "borders": [],
+  "centroid": [
+   -18.602,
+   65
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "italy",
+  "iso": {
+   "alpha2": "IT",
+   "alpha3": "ITA",
+   "numeric": "380",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "italy--rome",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".it",
+  "callingCodes": [
+   "+39"
+  ],
+  "areaKm2": 300679,
+  "officialLanguages": [
+   "it"
+  ],
+  "borders": [
+   "austria",
+   "switzerland",
+   "france",
+   "slovenia",
+   "san-marino",
+   "vatican-city"
+  ],
+  "centroid": [
+   12.203,
+   42.705
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "jersey",
+  "iso": {
+   "alpha2": "JE",
+   "alpha3": "JEY",
+   "numeric": "832",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "crown_dependency",
+  "administeredBy": "united-kingdom",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "jersey--saint-helier",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "GBP"
+  ],
+  "tld": ".je",
+  "callingCodes": [
+   "+44"
+  ],
+  "areaKm2": 119,
+  "officialLanguages": [
+   "en",
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -2.127,
+   49.221
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "jamaica",
+  "iso": {
+   "alpha2": "JM",
+   "alpha3": "JAM",
+   "numeric": "388",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "jamaica--kingston",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "JMD"
+  ],
+  "tld": ".jm",
+  "callingCodes": [
+   "+1876"
+  ],
+  "areaKm2": 11068,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -77.318,
+   18.156
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "jordan",
+  "iso": {
+   "alpha2": "JO",
+   "alpha3": "JOR",
+   "numeric": "400",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "jordan--amman",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "JOD"
+  ],
+  "tld": ".jo",
+  "callingCodes": [
+   "+962"
+  ],
+  "areaKm2": 88941,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "israel",
+   "iraq",
+   "palestine",
+   "saudi-arabia",
+   "syria"
+  ],
+  "centroid": [
+   36.757,
+   31.238
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "japan",
+  "iso": {
+   "alpha2": "JP",
+   "alpha3": "JPN",
+   "numeric": "392",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "japan--tokyo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "JPY"
+  ],
+  "tld": ".jp",
+  "callingCodes": [
+   "+81"
+  ],
+  "areaKm2": 373333,
+  "officialLanguages": [
+   "ja"
+  ],
+  "borders": [],
+  "centroid": [
+   137.605,
+   37.42
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kenya",
+  "iso": {
+   "alpha2": "KE",
+   "alpha3": "KEN",
+   "numeric": "404",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "kenya--nairobi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KES"
+  ],
+  "tld": ".ke",
+  "callingCodes": [
+   "+254"
+  ],
+  "areaKm2": 588320,
+  "officialLanguages": [
+   "en",
+   "sw"
+  ],
+  "borders": [
+   "ethiopia",
+   "somalia",
+   "south-sudan",
+   "tanzania",
+   "uganda"
+  ],
+  "centroid": [
+   37.823,
+   0.55
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kyrgyzstan",
+  "iso": {
+   "alpha2": "KG",
+   "alpha3": "KGZ",
+   "numeric": "417",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "143",
+  "capitals": [
+   {
+    "id": "kyrgyzstan--bishkek",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KGS"
+  ],
+  "tld": ".kg",
+  "callingCodes": [
+   "+996"
+  ],
+  "areaKm2": 198713,
+  "officialLanguages": [
+   "ky",
+   "ru"
+  ],
+  "borders": [
+   "china",
+   "kazakhstan",
+   "tajikistan",
+   "uzbekistan"
+  ],
+  "centroid": [
+   74.509,
+   41.474
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cambodia",
+  "iso": {
+   "alpha2": "KH",
+   "alpha3": "KHM",
+   "numeric": "116",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "cambodia--phnom-penh",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KHR"
+  ],
+  "tld": ".kh",
+  "callingCodes": [
+   "+855"
+  ],
+  "areaKm2": 181754,
+  "officialLanguages": [
+   "km"
+  ],
+  "borders": [
+   "laos",
+   "thailand",
+   "vietnam"
+  ],
+  "centroid": [
+   104.901,
+   12.715
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kiribati",
+  "iso": {
+   "alpha2": "KI",
+   "alpha3": "KIR",
+   "numeric": "296",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "kiribati--south-tarawa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".ki",
+  "callingCodes": [
+   "+686"
+  ],
+  "areaKm2": 954,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -167.049,
+   0.64
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "comoros",
+  "iso": {
+   "alpha2": "KM",
+   "alpha3": "COM",
+   "numeric": "174",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "comoros--moroni",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KMF"
+  ],
+  "tld": ".km",
+  "callingCodes": [
+   "+269"
+  ],
+  "areaKm2": 1679,
+  "officialLanguages": [
+   "ar",
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   43.679,
+   -11.884
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-kitts-and-nevis",
+  "iso": {
+   "alpha2": "KN",
+   "alpha3": "KNA",
+   "numeric": "659",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "saint-kitts-and-nevis--basseterre",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".kn",
+  "callingCodes": [
+   "+1869"
+  ],
+  "areaKm2": 265,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -62.698,
+   17.271
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "north-korea",
+  "iso": {
+   "alpha2": "KP",
+   "alpha3": "PRK",
+   "numeric": "408",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "north-korea--pyongyang",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KPW"
+  ],
+  "tld": ".kp",
+  "callingCodes": [
+   "+850"
+  ],
+  "areaKm2": 121105,
+  "officialLanguages": [
+   "ko"
+  ],
+  "borders": [
+   "china",
+   "russia"
+  ],
+  "centroid": [
+   127.147,
+   40.155
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "south-korea",
+  "iso": {
+   "alpha2": "KR",
+   "alpha3": "KOR",
+   "numeric": "410",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "south-korea--seoul",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KRW"
+  ],
+  "tld": ".kr",
+  "callingCodes": [
+   "+82"
+  ],
+  "areaKm2": 97425,
+  "officialLanguages": [
+   "ko"
+  ],
+  "borders": [],
+  "centroid": [
+   127.818,
+   36.34
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kuwait",
+  "iso": {
+   "alpha2": "KW",
+   "alpha3": "KWT",
+   "numeric": "414",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "kuwait--kuwait-city",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KWD"
+  ],
+  "tld": ".kw",
+  "callingCodes": [
+   "+965"
+  ],
+  "areaKm2": 17496,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "iraq",
+   "saudi-arabia"
+  ],
+  "centroid": [
+   47.595,
+   29.339
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "cayman-islands",
+  "iso": {
+   "alpha2": "KY",
+   "alpha3": "CYM",
+   "numeric": "136",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "cayman-islands--george-town",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KYD"
+  ],
+  "tld": ".ky",
+  "callingCodes": [
+   "+1345"
+  ],
+  "areaKm2": 310,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -80.878,
+   19.427
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kazakhstan",
+  "iso": {
+   "alpha2": "KZ",
+   "alpha3": "KAZ",
+   "numeric": "398",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "143",
+  "capitals": [
+   {
+    "id": "kazakhstan--astana",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "KZT"
+  ],
+  "tld": ".kz",
+  "callingCodes": [
+   "+7"
+  ],
+  "areaKm2": 2712840,
+  "officialLanguages": [
+   "kk",
+   "ru"
+  ],
+  "borders": [
+   "china",
+   "kyrgyzstan",
+   "russia",
+   "turkmenistan",
+   "uzbekistan"
+  ],
+  "centroid": [
+   67.241,
+   48.361
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "laos",
+  "iso": {
+   "alpha2": "LA",
+   "alpha3": "LAO",
+   "numeric": "418",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "laos--vientiane",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "LAK"
+  ],
+  "tld": ".la",
+  "callingCodes": [
+   "+856"
+  ],
+  "areaKm2": 228827,
+  "officialLanguages": [
+   "lo"
+  ],
+  "borders": [
+   "china",
+   "cambodia",
+   "myanmar",
+   "thailand",
+   "vietnam"
+  ],
+  "centroid": [
+   103.775,
+   18.488
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "lebanon",
+  "iso": {
+   "alpha2": "LB",
+   "alpha3": "LBN",
+   "numeric": "422",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "lebanon--beirut",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "LBP"
+  ],
+  "tld": ".lb",
+  "callingCodes": [
+   "+961"
+  ],
+  "areaKm2": 10007,
+  "officialLanguages": [
+   "ar",
+   "fr"
+  ],
+  "borders": [
+   "israel",
+   "syria"
+  ],
+  "centroid": [
+   35.877,
+   33.919
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-lucia",
+  "iso": {
+   "alpha2": "LC",
+   "alpha3": "LCA",
+   "numeric": "662",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "saint-lucia--castries",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".lc",
+  "callingCodes": [
+   "+1758"
+  ],
+  "areaKm2": 607,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -60.97,
+   13.903
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "liechtenstein",
+  "iso": {
+   "alpha2": "LI",
+   "alpha3": "LIE",
+   "numeric": "438",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "liechtenstein--vaduz",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "CHF"
+  ],
+  "tld": ".li",
+  "callingCodes": [
+   "+423"
+  ],
+  "areaKm2": 137,
+  "officialLanguages": [
+   "de"
+  ],
+  "borders": [
+   "austria",
+   "switzerland"
+  ],
+  "centroid": [
+   9.541,
+   47.138
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sri-lanka",
+  "iso": {
+   "alpha2": "LK",
+   "alpha3": "LKA",
+   "numeric": "144",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "sri-lanka--sri-jayawardenepura-kotte",
+    "role": "legislative"
+   },
+   {
+    "id": "sri-lanka--colombo",
+    "role": "administrative"
+   }
+  ],
+  "currencies": [
+   "LKR"
+  ],
+  "tld": ".lk",
+  "callingCodes": [
+   "+94"
+  ],
+  "areaKm2": 66573,
+  "officialLanguages": [
+   "si",
+   "ta"
+  ],
+  "borders": [],
+  "centroid": [
+   80.704,
+   7.614
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "liberia",
+  "iso": {
+   "alpha2": "LR",
+   "alpha3": "LBR",
+   "numeric": "430",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "liberia--monrovia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "LRD"
+  ],
+  "tld": ".lr",
+  "callingCodes": [
+   "+231"
+  ],
+  "areaKm2": 95710,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "cote-divoire",
+   "guinea",
+   "sierra-leone"
+  ],
+  "centroid": [
+   -9.318,
+   6.451
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "lesotho",
+  "iso": {
+   "alpha2": "LS",
+   "alpha3": "LSO",
+   "numeric": "426",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "018",
+  "capitals": [
+   {
+    "id": "lesotho--maseru",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ZAR",
+   "LSL"
+  ],
+  "tld": ".ls",
+  "callingCodes": [
+   "+266"
+  ],
+  "areaKm2": 30143,
+  "officialLanguages": [
+   "en",
+   "st"
+  ],
+  "borders": [
+   "south-africa"
+  ],
+  "centroid": [
+   28.23,
+   -29.579
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "lithuania",
+  "iso": {
+   "alpha2": "LT",
+   "alpha3": "LTU",
+   "numeric": "440",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "lithuania--vilnius",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".lt",
+  "callingCodes": [
+   "+370"
+  ],
+  "areaKm2": 64642,
+  "officialLanguages": [
+   "lt"
+  ],
+  "borders": [
+   "belarus",
+   "latvia",
+   "poland",
+   "russia"
+  ],
+  "centroid": [
+   23.898,
+   55.325
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "luxembourg",
+  "iso": {
+   "alpha2": "LU",
+   "alpha3": "LUX",
+   "numeric": "442",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "luxembourg--luxembourg",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".lu",
+  "callingCodes": [
+   "+352"
+  ],
+  "areaKm2": 2600,
+  "officialLanguages": [
+   "fr",
+   "de",
+   "lb"
+  ],
+  "borders": [
+   "belgium",
+   "germany",
+   "france"
+  ],
+  "centroid": [
+   6.072,
+   49.766
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "latvia",
+  "iso": {
+   "alpha2": "LV",
+   "alpha3": "LVA",
+   "numeric": "428",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "latvia--riga",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".lv",
+  "callingCodes": [
+   "+371"
+  ],
+  "areaKm2": 64259,
+  "officialLanguages": [
+   "lv"
+  ],
+  "borders": [
+   "belarus",
+   "estonia",
+   "lithuania",
+   "russia"
+  ],
+  "centroid": [
+   24.917,
+   56.86
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "libya",
+  "iso": {
+   "alpha2": "LY",
+   "alpha3": "LBY",
+   "numeric": "434",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "libya--tripoli",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "LYD"
+  ],
+  "tld": ".ly",
+  "callingCodes": [
+   "+218"
+  ],
+  "areaKm2": 1626533,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "algeria",
+   "egypt",
+   "niger",
+   "sudan",
+   "chad",
+   "tunisia"
+  ],
+  "centroid": [
+   18.068,
+   27.016
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "morocco",
+  "iso": {
+   "alpha2": "MA",
+   "alpha3": "MAR",
+   "numeric": "504",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "morocco--rabat",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MAD"
+  ],
+  "tld": ".ma",
+  "callingCodes": [
+   "+212"
+  ],
+  "areaKm2": 592431,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "algeria",
+   "western-sahara",
+   "spain"
+  ],
+  "centroid": [
+   -8.664,
+   29.773
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "monaco",
+  "iso": {
+   "alpha2": "MC",
+   "alpha3": "MCO",
+   "numeric": "492",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "monaco--monaco",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".mc",
+  "callingCodes": [
+   "+377"
+  ],
+  "areaKm2": 19,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "france"
+  ],
+  "centroid": [
+   7.399,
+   43.74
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "moldova",
+  "iso": {
+   "alpha2": "MD",
+   "alpha3": "MDA",
+   "numeric": "498",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "moldova--chisinau",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MDL"
+  ],
+  "tld": ".md",
+  "callingCodes": [
+   "+373"
+  ],
+  "areaKm2": 33116,
+  "officialLanguages": [
+   "ro"
+  ],
+  "borders": [
+   "romania",
+   "ukraine"
+  ],
+  "centroid": [
+   28.47,
+   47.187
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "montenegro",
+  "iso": {
+   "alpha2": "ME",
+   "alpha3": "MNE",
+   "numeric": "499",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "montenegro--podgorica",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".me",
+  "callingCodes": [
+   "+382"
+  ],
+  "areaKm2": 13704,
+  "officialLanguages": [
+   "sr",
+   "bs",
+   "sq",
+   "hr"
+  ],
+  "borders": [
+   "albania",
+   "bosnia-and-herzegovina",
+   "croatia",
+   "serbia",
+   "kosovo"
+  ],
+  "centroid": [
+   19.238,
+   42.785
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-martin",
+  "iso": {
+   "alpha2": "MF",
+   "alpha3": "MAF",
+   "numeric": "663",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "saint-martin--marigot",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": null,
+  "callingCodes": [
+   "+590"
+  ],
+  "areaKm2": 68,
+  "officialLanguages": [
+   "en",
+   "fr",
+   "nl"
+  ],
+  "borders": [
+   "sint-maarten"
+  ],
+  "centroid": [
+   -63.055,
+   18.078
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "madagascar",
+  "iso": {
+   "alpha2": "MG",
+   "alpha3": "MDG",
+   "numeric": "450",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "madagascar--antananarivo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MGA"
+  ],
+  "tld": ".mg",
+  "callingCodes": [
+   "+261"
+  ],
+  "areaKm2": 594755,
+  "officialLanguages": [
+   "fr",
+   "mg"
+  ],
+  "borders": [],
+  "centroid": [
+   46.744,
+   -19.318
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "marshall-islands",
+  "iso": {
+   "alpha2": "MH",
+   "alpha3": "MHL",
+   "numeric": "584",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "marshall-islands--majuro",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".mh",
+  "callingCodes": [
+   "+692"
+  ],
+  "areaKm2": 166,
+  "officialLanguages": [
+   "en",
+   "mh"
+  ],
+  "borders": [],
+  "centroid": [
+   170.105,
+   7.11
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "north-macedonia",
+  "iso": {
+   "alpha2": "MK",
+   "alpha3": "MKD",
+   "numeric": "807",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "north-macedonia--skopje",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MKD"
+  ],
+  "tld": ".mk",
+  "callingCodes": [
+   "+389"
+  ],
+  "areaKm2": 25349,
+  "officialLanguages": [
+   "mk"
+  ],
+  "borders": [
+   "albania",
+   "bulgaria",
+   "greece",
+   "serbia",
+   "kosovo"
+  ],
+  "centroid": [
+   21.682,
+   41.595
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mali",
+  "iso": {
+   "alpha2": "ML",
+   "alpha3": "MLI",
+   "numeric": "466",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "mali--bamako",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".ml",
+  "callingCodes": [
+   "+223"
+  ],
+  "areaKm2": 1256813,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "burkina-faso",
+   "cote-divoire",
+   "algeria",
+   "guinea",
+   "mauritania",
+   "niger",
+   "senegal"
+  ],
+  "centroid": [
+   -3.587,
+   17.313
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "myanmar",
+  "iso": {
+   "alpha2": "MM",
+   "alpha3": "MMR",
+   "numeric": "104",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "myanmar--naypyidaw",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MMK"
+  ],
+  "tld": ".mm",
+  "callingCodes": [
+   "+95"
+  ],
+  "areaKm2": 664957,
+  "officialLanguages": [
+   "my"
+  ],
+  "borders": [
+   "bangladesh",
+   "china",
+   "india",
+   "laos",
+   "thailand"
+  ],
+  "centroid": [
+   96.496,
+   21.094
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mongolia",
+  "iso": {
+   "alpha2": "MN",
+   "alpha3": "MNG",
+   "numeric": "496",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "mongolia--ulaanbaatar",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MNT"
+  ],
+  "tld": ".mn",
+  "callingCodes": [
+   "+976"
+  ],
+  "areaKm2": 1560538,
+  "officialLanguages": [
+   "mn"
+  ],
+  "borders": [
+   "china",
+   "russia"
+  ],
+  "centroid": [
+   103.127,
+   46.955
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "macao",
+  "iso": {
+   "alpha2": "MO",
+   "alpha3": "MAC",
+   "numeric": "446",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "china",
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [],
+  "currencies": [
+   "MOP"
+  ],
+  "tld": ".mo",
+  "callingCodes": [
+   "+853"
+  ],
+  "areaKm2": 30,
+  "officialLanguages": [
+   "zh",
+   "pt"
+  ],
+  "borders": [],
+  "centroid": [
+   113.55,
+   22.158
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "northern-mariana-islands",
+  "iso": {
+   "alpha2": "MP",
+   "alpha3": "MNP",
+   "numeric": "580",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-states",
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "northern-mariana-islands--saipan",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".mp",
+  "callingCodes": [
+   "+1670"
+  ],
+  "areaKm2": 581,
+  "officialLanguages": [
+   "en",
+   "ch"
+  ],
+  "borders": [],
+  "centroid": [
+   145.599,
+   16.233
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "martinique",
+  "iso": {
+   "alpha2": "MQ",
+   "alpha3": "MTQ",
+   "numeric": "474",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "martinique--fort-de-france",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".mq",
+  "callingCodes": [
+   "+596"
+  ],
+  "areaKm2": 1101,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.018,
+   14.656
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mauritania",
+  "iso": {
+   "alpha2": "MR",
+   "alpha3": "MRT",
+   "numeric": "478",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "mauritania--nouakchott",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MRU"
+  ],
+  "tld": ".mr",
+  "callingCodes": [
+   "+222"
+  ],
+  "areaKm2": 1039357,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "algeria",
+   "western-sahara",
+   "mali",
+   "senegal"
+  ],
+  "centroid": [
+   -10.365,
+   20.22
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "montserrat",
+  "iso": {
+   "alpha2": "MS",
+   "alpha3": "MSR",
+   "numeric": "500",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "montserrat--plymouth",
+    "role": "capital"
+   },
+   {
+    "id": "montserrat--brades",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".ms",
+  "callingCodes": [
+   "+1664"
+  ],
+  "areaKm2": 100,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -62.187,
+   16.738
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "malta",
+  "iso": {
+   "alpha2": "MT",
+   "alpha3": "MLT",
+   "numeric": "470",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "malta--valletta",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".mt",
+  "callingCodes": [
+   "+356"
+  ],
+  "areaKm2": 326,
+  "officialLanguages": [
+   "mt",
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   14.404,
+   35.921
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mauritius",
+  "iso": {
+   "alpha2": "MU",
+   "alpha3": "MUS",
+   "numeric": "480",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "mauritius--port-louis",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MUR"
+  ],
+  "tld": ".mu",
+  "callingCodes": [
+   "+230"
+  ],
+  "areaKm2": 2020,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   57.85,
+   -20.187
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "maldives",
+  "iso": {
+   "alpha2": "MV",
+   "alpha3": "MDV",
+   "numeric": "462",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "maldives--male",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MVR"
+  ],
+  "tld": ".mv",
+  "callingCodes": [
+   "+960"
+  ],
+  "areaKm2": 109,
+  "officialLanguages": [
+   "dv"
+  ],
+  "borders": [],
+  "centroid": [
+   73.302,
+   3.823
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "malawi",
+  "iso": {
+   "alpha2": "MW",
+   "alpha3": "MWI",
+   "numeric": "454",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "malawi--lilongwe",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MWK"
+  ],
+  "tld": ".mw",
+  "callingCodes": [
+   "+265"
+  ],
+  "areaKm2": 119849,
+  "officialLanguages": [
+   "en",
+   "ny"
+  ],
+  "borders": [
+   "mozambique",
+   "tanzania",
+   "zambia"
+  ],
+  "centroid": [
+   34.283,
+   -13.204
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mexico",
+  "iso": {
+   "alpha2": "MX",
+   "alpha3": "MEX",
+   "numeric": "484",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "mexico--mexico-city",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MXN"
+  ],
+  "tld": ".mx",
+  "callingCodes": [
+   "+52"
+  ],
+  "areaKm2": 1962245,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "belize",
+   "guatemala",
+   "united-states"
+  ],
+  "centroid": [
+   -102.178,
+   23.926
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "malaysia",
+  "iso": {
+   "alpha2": "MY",
+   "alpha3": "MYS",
+   "numeric": "458",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "malaysia--kuala-lumpur",
+    "role": "capital"
+   },
+   {
+    "id": "malaysia--putrajaya",
+    "role": "administrative"
+   }
+  ],
+  "currencies": [
+   "MYR"
+  ],
+  "tld": ".my",
+  "callingCodes": [
+   "+60"
+  ],
+  "areaKm2": 329335,
+  "officialLanguages": [
+   "ms"
+  ],
+  "borders": [
+   "brunei",
+   "indonesia",
+   "thailand"
+  ],
+  "centroid": [
+   109.7,
+   3.814
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mozambique",
+  "iso": {
+   "alpha2": "MZ",
+   "alpha3": "MOZ",
+   "numeric": "508",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "mozambique--maputo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "MZN"
+  ],
+  "tld": ".mz",
+  "callingCodes": [
+   "+258"
+  ],
+  "areaKm2": 791023,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "malawi",
+   "eswatini",
+   "tanzania",
+   "south-africa",
+   "zambia",
+   "zimbabwe"
+  ],
+  "centroid": [
+   35.607,
+   -17.192
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "namibia",
+  "iso": {
+   "alpha2": "NA",
+   "alpha3": "NAM",
+   "numeric": "516",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "018",
+  "capitals": [
+   {
+    "id": "namibia--windhoek",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NAD",
+   "ZAR"
+  ],
+  "tld": ".na",
+  "callingCodes": [
+   "+264"
+  ],
+  "areaKm2": 824824,
+  "officialLanguages": [
+   "en",
+   "af"
+  ],
+  "borders": [
+   "angola",
+   "botswana",
+   "south-africa",
+   "zambia"
+  ],
+  "centroid": [
+   17.197,
+   -22.069
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "new-caledonia",
+  "iso": {
+   "alpha2": "NC",
+   "alpha3": "NCL",
+   "numeric": "540",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "oceania",
+  "subregion": "054",
+  "capitals": [
+   {
+    "id": "new-caledonia--noumea",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XPF"
+  ],
+  "tld": ".nc",
+  "callingCodes": [
+   "+687"
+  ],
+  "areaKm2": 18892,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   165.698,
+   -21.305
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "niger",
+  "iso": {
+   "alpha2": "NE",
+   "alpha3": "NER",
+   "numeric": "562",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "niger--niamey",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".ne",
+  "callingCodes": [
+   "+227"
+  ],
+  "areaKm2": 1185160,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "burkina-faso",
+   "benin",
+   "algeria",
+   "libya",
+   "mali",
+   "nigeria",
+   "chad"
+  ],
+  "centroid": [
+   9.332,
+   17.411
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "norfolk-island",
+  "iso": {
+   "alpha2": "NF",
+   "alpha3": "NFK",
+   "numeric": "574",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "australia",
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [
+   {
+    "id": "norfolk-island--kingston",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".nf",
+  "callingCodes": [
+   "+672"
+  ],
+  "areaKm2": 41,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   167.955,
+   -29.035
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "nigeria",
+  "iso": {
+   "alpha2": "NG",
+   "alpha3": "NGA",
+   "numeric": "566",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "nigeria--abuja",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NGN"
+  ],
+  "tld": ".ng",
+  "callingCodes": [
+   "+234"
+  ],
+  "areaKm2": 911220,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "benin",
+   "cameroon",
+   "niger",
+   "chad"
+  ],
+  "centroid": [
+   8.081,
+   9.592
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "nicaragua",
+  "iso": {
+   "alpha2": "NI",
+   "alpha3": "NIC",
+   "numeric": "558",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "nicaragua--managua",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NIO"
+  ],
+  "tld": ".ni",
+  "callingCodes": [
+   "+505"
+  ],
+  "areaKm2": 129176,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "costa-rica",
+   "honduras"
+  ],
+  "centroid": [
+   -85.035,
+   12.843
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "netherlands",
+  "iso": {
+   "alpha2": "NL",
+   "alpha3": "NLD",
+   "numeric": "528",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "155",
+  "capitals": [
+   {
+    "id": "netherlands--amsterdam",
+    "role": "constitutional"
+   },
+   {
+    "id": "netherlands--the-hague",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".nl",
+  "callingCodes": [
+   "+31"
+  ],
+  "areaKm2": 36958,
+  "officialLanguages": [
+   "nl"
+  ],
+  "borders": [
+   "belgium",
+   "germany"
+  ],
+  "centroid": [
+   5.573,
+   52.262
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "norway",
+  "iso": {
+   "alpha2": "NO",
+   "alpha3": "NOR",
+   "numeric": "578",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "norway--oslo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NOK"
+  ],
+  "tld": ".no",
+  "callingCodes": [
+   "+47"
+  ],
+  "areaKm2": 317466,
+  "officialLanguages": [
+   "no",
+   "nb",
+   "nn"
+  ],
+  "borders": [
+   "finland",
+   "russia",
+   "sweden"
+  ],
+  "centroid": [
+   12.352,
+   63.981
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "nepal",
+  "iso": {
+   "alpha2": "NP",
+   "alpha3": "NPL",
+   "numeric": "524",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "nepal--kathmandu",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NPR"
+  ],
+  "tld": ".np",
+  "callingCodes": [
+   "+977"
+  ],
+  "areaKm2": 147323,
+  "officialLanguages": [
+   "ne"
+  ],
+  "borders": [
+   "china",
+   "india"
+  ],
+  "centroid": [
+   83.947,
+   28.257
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "nauru",
+  "iso": {
+   "alpha2": "NR",
+   "alpha3": "NRU",
+   "numeric": "520",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "nauru--yaren",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".nr",
+  "callingCodes": [
+   "+674"
+  ],
+  "areaKm2": 29,
+  "officialLanguages": [
+   "en",
+   "na"
+  ],
+  "borders": [],
+  "centroid": [
+   166.933,
+   -0.521
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "niue",
+  "iso": {
+   "alpha2": "NU",
+   "alpha3": "NIU",
+   "numeric": "570",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "free_association",
+  "administeredBy": "new-zealand",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "niue--alofi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NZD"
+  ],
+  "tld": ".nu",
+  "callingCodes": [
+   "+683"
+  ],
+  "areaKm2": 221,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -169.869,
+   -19.049
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "new-zealand",
+  "iso": {
+   "alpha2": "NZ",
+   "alpha3": "NZL",
+   "numeric": "554",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "053",
+  "capitals": [
+   {
+    "id": "new-zealand--wellington",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NZD"
+  ],
+  "tld": ".nz",
+  "callingCodes": [
+   "+64"
+  ],
+  "areaKm2": 268107,
+  "officialLanguages": [
+   "en",
+   "mi"
+  ],
+  "borders": [],
+  "centroid": [
+   172.906,
+   -41.719
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "oman",
+  "iso": {
+   "alpha2": "OM",
+   "alpha3": "OMN",
+   "numeric": "512",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "oman--muscat",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "OMR"
+  ],
+  "tld": ".om",
+  "callingCodes": [
+   "+968"
+  ],
+  "areaKm2": 312090,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "united-arab-emirates",
+   "saudi-arabia",
+   "yemen"
+  ],
+  "centroid": [
+   56.063,
+   20.582
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "panama",
+  "iso": {
+   "alpha2": "PA",
+   "alpha3": "PAN",
+   "numeric": "591",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "panama--panama-city",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PAB",
+   "USD"
+  ],
+  "tld": ".pa",
+  "callingCodes": [
+   "+507"
+  ],
+  "areaKm2": 74843,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "colombia",
+   "costa-rica"
+  ],
+  "centroid": [
+   -80.121,
+   8.517
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "peru",
+  "iso": {
+   "alpha2": "PE",
+   "alpha3": "PER",
+   "numeric": "604",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "peru--lima",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PEN"
+  ],
+  "tld": ".pe",
+  "callingCodes": [
+   "+51"
+  ],
+  "areaKm2": 1295127,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "bolivia",
+   "brazil",
+   "chile",
+   "colombia",
+   "ecuador"
+  ],
+  "centroid": [
+   -74.416,
+   -9.109
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "french-polynesia",
+  "iso": {
+   "alpha2": "PF",
+   "alpha3": "PYF",
+   "numeric": "258",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "french-polynesia--papeete",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XPF"
+  ],
+  "tld": ".pf",
+  "callingCodes": [
+   "+689"
+  ],
+  "areaKm2": 3348,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -144.944,
+   -15.158
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "papua-new-guinea",
+  "iso": {
+   "alpha2": "PG",
+   "alpha3": "PNG",
+   "numeric": "598",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "054",
+  "capitals": [
+   {
+    "id": "papua-new-guinea--port-moresby",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PGK"
+  ],
+  "tld": ".pg",
+  "callingCodes": [
+   "+675"
+  ],
+  "areaKm2": 467151,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "indonesia"
+  ],
+  "centroid": [
+   145.224,
+   -6.475
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "philippines",
+  "iso": {
+   "alpha2": "PH",
+   "alpha3": "PHL",
+   "numeric": "608",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "philippines--manila",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PHP"
+  ],
+  "tld": ".ph",
+  "callingCodes": [
+   "+63"
+  ],
+  "areaKm2": 294430,
+  "officialLanguages": [
+   "en",
+   "tl"
+  ],
+  "borders": [],
+  "centroid": [
+   122.909,
+   11.717
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "pakistan",
+  "iso": {
+   "alpha2": "PK",
+   "alpha3": "PAK",
+   "numeric": "586",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "034",
+  "capitals": [
+   {
+    "id": "pakistan--islamabad",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PKR"
+  ],
+  "tld": ".pk",
+  "callingCodes": [
+   "+92"
+  ],
+  "areaKm2": 873936,
+  "officialLanguages": [
+   "en",
+   "ur"
+  ],
+  "borders": [
+   "afghanistan",
+   "china",
+   "india",
+   "iran"
+  ],
+  "centroid": [
+   69.17,
+   29.883
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "poland",
+  "iso": {
+   "alpha2": "PL",
+   "alpha3": "POL",
+   "numeric": "616",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "poland--warsaw",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PLN"
+  ],
+  "tld": ".pl",
+  "callingCodes": [
+   "+48"
+  ],
+  "areaKm2": 312221,
+  "officialLanguages": [
+   "pl"
+  ],
+  "borders": [
+   "belarus",
+   "czechia",
+   "germany",
+   "lithuania",
+   "russia",
+   "slovakia",
+   "ukraine"
+  ],
+  "centroid": [
+   19.424,
+   52.109
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-pierre-and-miquelon",
+  "iso": {
+   "alpha2": "PM",
+   "alpha3": "SPM",
+   "numeric": "666",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "americas",
+  "subregion": "021",
+  "capitals": [
+   {
+    "id": "saint-pierre-and-miquelon--saint-pierre",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".pm",
+  "callingCodes": [
+   "+508"
+  ],
+  "areaKm2": 242,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -56.308,
+   46.93
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "pitcairn-islands",
+  "iso": {
+   "alpha2": "PN",
+   "alpha3": "PCN",
+   "numeric": "612",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "pitcairn-islands--adamstown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NZD"
+  ],
+  "tld": ".pn",
+  "callingCodes": [
+   "+64"
+  ],
+  "areaKm2": 43,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -128.478,
+   -24.414
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "puerto-rico",
+  "iso": {
+   "alpha2": "PR",
+   "alpha3": "PRI",
+   "numeric": "630",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-states",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "puerto-rico--san-juan",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".pr",
+  "callingCodes": [
+   "+1787",
+   "+1939"
+  ],
+  "areaKm2": 9035,
+  "officialLanguages": [
+   "es",
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -66.468,
+   18.224
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "palestine",
+  "iso": {
+   "alpha2": "PS",
+   "alpha3": "PSE",
+   "numeric": "275",
+   "official": true
+  },
+  "category": "observer",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "palestine--east-jerusalem",
+    "role": "proclaimed"
+   },
+   {
+    "id": "palestine--ramallah",
+    "role": "seat_of_government"
+   }
+  ],
+  "currencies": [
+   "ILS",
+   "JOD"
+  ],
+  "tld": ".ps",
+  "callingCodes": [
+   "+970"
+  ],
+  "areaKm2": 6079,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "egypt",
+   "israel",
+   "jordan"
+  ],
+  "centroid": [
+   35.2,
+   31.917
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "portugal",
+  "iso": {
+   "alpha2": "PT",
+   "alpha3": "PRT",
+   "numeric": "620",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "portugal--lisbon",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".pt",
+  "callingCodes": [
+   "+351"
+  ],
+  "areaKm2": 91303,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "spain"
+  ],
+  "centroid": [
+   -8.62,
+   39.604
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "palau",
+  "iso": {
+   "alpha2": "PW",
+   "alpha3": "PLW",
+   "numeric": "585",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [
+   {
+    "id": "palau--ngerulmud",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".pw",
+  "callingCodes": [
+   "+680"
+  ],
+  "areaKm2": 494,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   134.346,
+   7.197
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "paraguay",
+  "iso": {
+   "alpha2": "PY",
+   "alpha3": "PRY",
+   "numeric": "600",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "paraguay--asuncion",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "PYG"
+  ],
+  "tld": ".py",
+  "callingCodes": [
+   "+595"
+  ],
+  "areaKm2": 400858,
+  "officialLanguages": [
+   "es",
+   "gn"
+  ],
+  "borders": [
+   "argentina",
+   "bolivia",
+   "brazil"
+  ],
+  "centroid": [
+   -58.442,
+   -23.208
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "qatar",
+  "iso": {
+   "alpha2": "QA",
+   "alpha3": "QAT",
+   "numeric": "634",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "qatar--doha",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "QAR"
+  ],
+  "tld": ".qa",
+  "callingCodes": [
+   "+974"
+  ],
+  "areaKm2": 11173,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "saudi-arabia"
+  ],
+  "centroid": [
+   51.187,
+   25.312
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "reunion",
+  "iso": {
+   "alpha2": "RE",
+   "alpha3": "REU",
+   "numeric": "638",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "france",
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "reunion--saint-denis",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".re",
+  "callingCodes": [
+   "+262"
+  ],
+  "areaKm2": 2590,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   55.542,
+   -21.119
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "romania",
+  "iso": {
+   "alpha2": "RO",
+   "alpha3": "ROU",
+   "numeric": "642",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "romania--bucharest",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "RON"
+  ],
+  "tld": ".ro",
+  "callingCodes": [
+   "+40"
+  ],
+  "areaKm2": 235805,
+  "officialLanguages": [
+   "ro"
+  ],
+  "borders": [
+   "bulgaria",
+   "hungary",
+   "moldova",
+   "serbia",
+   "ukraine"
+  ],
+  "centroid": [
+   24.983,
+   45.849
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "serbia",
+  "iso": {
+   "alpha2": "RS",
+   "alpha3": "SRB",
+   "numeric": "688",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "serbia--belgrade",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "RSD"
+  ],
+  "tld": ".rs",
+  "callingCodes": [
+   "+381"
+  ],
+  "areaKm2": 77471,
+  "officialLanguages": [
+   "sr"
+  ],
+  "borders": [
+   "bosnia-and-herzegovina",
+   "bulgaria",
+   "croatia",
+   "hungary",
+   "montenegro",
+   "north-macedonia",
+   "romania",
+   "kosovo"
+  ],
+  "centroid": [
+   20.806,
+   44.212
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "russia",
+  "iso": {
+   "alpha2": "RU",
+   "alpha3": "RUS",
+   "numeric": "643",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "russia--moscow",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "RUB"
+  ],
+  "tld": ".ru",
+  "callingCodes": [
+   "+7"
+  ],
+  "areaKm2": 16886313,
+  "officialLanguages": [
+   "ru"
+  ],
+  "borders": [
+   "azerbaijan",
+   "belarus",
+   "china",
+   "estonia",
+   "finland",
+   "georgia",
+   "north-korea",
+   "kazakhstan",
+   "lithuania",
+   "latvia",
+   "mongolia",
+   "norway",
+   "poland",
+   "ukraine"
+  ],
+  "centroid": [
+   95.653,
+   66.036
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "rwanda",
+  "iso": {
+   "alpha2": "RW",
+   "alpha3": "RWA",
+   "numeric": "646",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "rwanda--kigali",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "RWF"
+  ],
+  "tld": ".rw",
+  "callingCodes": [
+   "+250"
+  ],
+  "areaKm2": 25418,
+  "officialLanguages": [
+   "rw",
+   "en",
+   "fr"
+  ],
+  "borders": [
+   "burundi",
+   "dr-congo",
+   "tanzania",
+   "uganda"
+  ],
+  "centroid": [
+   29.919,
+   -1.993
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saudi-arabia",
+  "iso": {
+   "alpha2": "SA",
+   "alpha3": "SAU",
+   "numeric": "682",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "saudi-arabia--riyadh",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SAR"
+  ],
+  "tld": ".sa",
+  "callingCodes": [
+   "+966"
+  ],
+  "areaKm2": 1926007,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "united-arab-emirates",
+   "iraq",
+   "jordan",
+   "kuwait",
+   "oman",
+   "qatar",
+   "yemen"
+  ],
+  "centroid": [
+   44.663,
+   24.086
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "solomon-islands",
+  "iso": {
+   "alpha2": "SB",
+   "alpha3": "SLB",
+   "numeric": "090",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "054",
+  "capitals": [
+   {
+    "id": "solomon-islands--honiara",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SBD"
+  ],
+  "tld": ".sb",
+  "callingCodes": [
+   "+677"
+  ],
+  "areaKm2": 27312,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   159.626,
+   -8.911
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "seychelles",
+  "iso": {
+   "alpha2": "SC",
+   "alpha3": "SYC",
+   "numeric": "690",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "seychelles--victoria",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SCR"
+  ],
+  "tld": ".sc",
+  "callingCodes": [
+   "+248"
+  ],
+  "areaKm2": 438,
+  "officialLanguages": [
+   "fr",
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   52.108,
+   -6.497
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sudan",
+  "iso": {
+   "alpha2": "SD",
+   "alpha3": "SDN",
+   "numeric": "729",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "sudan--khartoum",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SDG"
+  ],
+  "tld": ".sd",
+  "callingCodes": [
+   "+249"
+  ],
+  "areaKm2": 1861994,
+  "officialLanguages": [
+   "ar",
+   "en"
+  ],
+  "borders": [
+   "central-african-republic",
+   "egypt",
+   "eritrea",
+   "ethiopia",
+   "libya",
+   "south-sudan",
+   "chad"
+  ],
+  "centroid": [
+   29.903,
+   15.958
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sweden",
+  "iso": {
+   "alpha2": "SE",
+   "alpha3": "SWE",
+   "numeric": "752",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "sweden--stockholm",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SEK"
+  ],
+  "tld": ".se",
+  "callingCodes": [
+   "+46"
+  ],
+  "areaKm2": 443499,
+  "officialLanguages": [
+   "sv"
+  ],
+  "borders": [
+   "finland",
+   "norway"
+  ],
+  "centroid": [
+   16.277,
+   62.381
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "singapore",
+  "iso": {
+   "alpha2": "SG",
+   "alpha3": "SGP",
+   "numeric": "702",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "singapore--singapore",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SGD"
+  ],
+  "tld": ".sg",
+  "callingCodes": [
+   "+65"
+  ],
+  "areaKm2": 513,
+  "officialLanguages": [
+   "en",
+   "ms",
+   "ta",
+   "zh"
+  ],
+  "borders": [],
+  "centroid": [
+   103.813,
+   1.359
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-helena",
+  "iso": {
+   "alpha2": "SH",
+   "alpha3": "SHN",
+   "numeric": "654",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "saint-helena--jamestown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SHP"
+  ],
+  "tld": ".sh",
+  "callingCodes": [
+   "+290"
+  ],
+  "areaKm2": 367,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -10.035,
+   -23.461
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "slovenia",
+  "iso": {
+   "alpha2": "SI",
+   "alpha3": "SVN",
+   "numeric": "705",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "slovenia--ljubljana",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".si",
+  "callingCodes": [
+   "+386"
+  ],
+  "areaKm2": 20277,
+  "officialLanguages": [
+   "sl"
+  ],
+  "borders": [
+   "austria",
+   "croatia",
+   "hungary",
+   "italy"
+  ],
+  "centroid": [
+   14.804,
+   46.116
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "svalbard-and-jan-mayen",
+  "iso": {
+   "alpha2": "SJ",
+   "alpha3": "SJM",
+   "numeric": "744",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "norway",
+  "continent": "europe",
+  "subregion": "154",
+  "capitals": [
+   {
+    "id": "svalbard-and-jan-mayen--longyearbyen",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "NOK"
+  ],
+  "tld": ".sj",
+  "callingCodes": [
+   "+4779"
+  ],
+  "areaKm2": 62014,
+  "officialLanguages": [
+   "no"
+  ],
+  "borders": [],
+  "centroid": [
+   17.994,
+   78.773
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "slovakia",
+  "iso": {
+   "alpha2": "SK",
+   "alpha3": "SVK",
+   "numeric": "703",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "slovakia--bratislava",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".sk",
+  "callingCodes": [
+   "+421"
+  ],
+  "areaKm2": 48308,
+  "officialLanguages": [
+   "sk"
+  ],
+  "borders": [
+   "austria",
+   "czechia",
+   "hungary",
+   "poland",
+   "ukraine"
+  ],
+  "centroid": [
+   19.47,
+   48.711
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sierra-leone",
+  "iso": {
+   "alpha2": "SL",
+   "alpha3": "SLE",
+   "numeric": "694",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "sierra-leone--freetown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SLE"
+  ],
+  "tld": ".sl",
+  "callingCodes": [
+   "+232"
+  ],
+  "areaKm2": 71912,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "guinea",
+   "liberia"
+  ],
+  "centroid": [
+   -11.795,
+   8.562
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "san-marino",
+  "iso": {
+   "alpha2": "SM",
+   "alpha3": "SMR",
+   "numeric": "674",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "san-marino--san-marino",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".sm",
+  "callingCodes": [
+   "+378"
+  ],
+  "areaKm2": 60,
+  "officialLanguages": [
+   "it"
+  ],
+  "borders": [
+   "italy"
+  ],
+  "centroid": [
+   12.442,
+   43.936
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "senegal",
+  "iso": {
+   "alpha2": "SN",
+   "alpha3": "SEN",
+   "numeric": "686",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "senegal--dakar",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".sn",
+  "callingCodes": [
+   "+221"
+  ],
+  "areaKm2": 196942,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "gambia",
+   "guinea",
+   "guinea-bissau",
+   "mali",
+   "mauritania"
+  ],
+  "centroid": [
+   -14.467,
+   14.366
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "somalia",
+  "iso": {
+   "alpha2": "SO",
+   "alpha3": "SOM",
+   "numeric": "706",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "somalia--mogadishu",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SOS"
+  ],
+  "tld": ".so",
+  "callingCodes": [
+   "+252"
+  ],
+  "areaKm2": 641965,
+  "officialLanguages": [
+   "so",
+   "ar"
+  ],
+  "borders": [
+   "djibouti",
+   "ethiopia",
+   "kenya"
+  ],
+  "centroid": [
+   45.829,
+   6.047
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "suriname",
+  "iso": {
+   "alpha2": "SR",
+   "alpha3": "SUR",
+   "numeric": "740",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "suriname--paramaribo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SRD"
+  ],
+  "tld": ".sr",
+  "callingCodes": [
+   "+597"
+  ],
+  "areaKm2": 145764,
+  "officialLanguages": [
+   "nl"
+  ],
+  "borders": [
+   "brazil",
+   "french-guiana",
+   "guyana"
+  ],
+  "centroid": [
+   -55.911,
+   4.131
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "south-sudan",
+  "iso": {
+   "alpha2": "SS",
+   "alpha3": "SSD",
+   "numeric": "728",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "south-sudan--juba",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SSP"
+  ],
+  "tld": ".ss",
+  "callingCodes": [
+   "+211"
+  ],
+  "areaKm2": 629533,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "dr-congo",
+   "central-african-republic",
+   "ethiopia",
+   "kenya",
+   "sudan",
+   "uganda"
+  ],
+  "centroid": [
+   30.305,
+   7.284
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sao-tome-and-principe",
+  "iso": {
+   "alpha2": "ST",
+   "alpha3": "STP",
+   "numeric": "678",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "sao-tome-and-principe--sao-tome",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "STN"
+  ],
+  "tld": ".st",
+  "callingCodes": [
+   "+239"
+  ],
+  "areaKm2": 1042,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [],
+  "centroid": [
+   6.726,
+   0.444
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "el-salvador",
+  "iso": {
+   "alpha2": "SV",
+   "alpha3": "SLV",
+   "numeric": "222",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "013",
+  "capitals": [
+   {
+    "id": "el-salvador--san-salvador",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".sv",
+  "callingCodes": [
+   "+503"
+  ],
+  "areaKm2": 20616,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "guatemala",
+   "honduras"
+  ],
+  "centroid": [
+   -88.87,
+   13.736
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "sint-maarten",
+  "iso": {
+   "alpha2": "SX",
+   "alpha3": "SXM",
+   "numeric": "534",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "autonomous",
+  "administeredBy": "netherlands",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "sint-maarten--philipsburg",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCG"
+  ],
+  "tld": ".sx",
+  "callingCodes": [
+   "+1721"
+  ],
+  "areaKm2": 23,
+  "officialLanguages": [
+   "nl",
+   "en"
+  ],
+  "borders": [
+   "saint-martin"
+  ],
+  "centroid": [
+   -63.07,
+   18.041
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "syria",
+  "iso": {
+   "alpha2": "SY",
+   "alpha3": "SYR",
+   "numeric": "760",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "syria--damascus",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "SYP"
+  ],
+  "tld": ".sy",
+  "callingCodes": [
+   "+963"
+  ],
+  "areaKm2": 185686,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "iraq",
+   "jordan",
+   "lebanon",
+   "turkiye"
+  ],
+  "centroid": [
+   38.488,
+   35.019
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "eswatini",
+  "iso": {
+   "alpha2": "SZ",
+   "alpha3": "SWZ",
+   "numeric": "748",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "018",
+  "capitals": [
+   {
+    "id": "eswatini--mbabane",
+    "role": "administrative"
+   },
+   {
+    "id": "eswatini--lobamba",
+    "role": "legislative"
+   }
+  ],
+  "currencies": [
+   "SZL"
+  ],
+  "tld": ".sz",
+  "callingCodes": [
+   "+268"
+  ],
+  "areaKm2": 17143,
+  "officialLanguages": [
+   "en",
+   "ss"
+  ],
+  "borders": [
+   "mozambique",
+   "south-africa"
+  ],
+  "centroid": [
+   31.48,
+   -26.561
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "turks-and-caicos-islands",
+  "iso": {
+   "alpha2": "TC",
+   "alpha3": "TCA",
+   "numeric": "796",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "turks-and-caicos-islands--cockburn-town",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".tc",
+  "callingCodes": [
+   "+1649"
+  ],
+  "areaKm2": 446,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -71.873,
+   21.78
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "chad",
+  "iso": {
+   "alpha2": "TD",
+   "alpha3": "TCD",
+   "numeric": "148",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "017",
+  "capitals": [
+   {
+    "id": "chad--ndjamena",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XAF"
+  ],
+  "tld": ".td",
+  "callingCodes": [
+   "+235"
+  ],
+  "areaKm2": 1270723,
+  "officialLanguages": [
+   "fr",
+   "ar"
+  ],
+  "borders": [
+   "central-african-republic",
+   "cameroon",
+   "libya",
+   "niger",
+   "nigeria",
+   "sudan"
+  ],
+  "centroid": [
+   18.636,
+   15.275
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "french-southern-lands",
+  "iso": {
+   "alpha2": "TF",
+   "alpha3": "ATF",
+   "numeric": "260",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": "france",
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".tf",
+  "callingCodes": [
+   "+262"
+  ],
+  "areaKm2": 7257,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   68.906,
+   -49.079
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "togo",
+  "iso": {
+   "alpha2": "TG",
+   "alpha3": "TGO",
+   "numeric": "768",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "011",
+  "capitals": [
+   {
+    "id": "togo--lome",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XOF"
+  ],
+  "tld": ".tg",
+  "callingCodes": [
+   "+228"
+  ],
+  "areaKm2": 57102,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [
+   "burkina-faso",
+   "benin",
+   "ghana"
+  ],
+  "centroid": [
+   0.964,
+   8.522
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "thailand",
+  "iso": {
+   "alpha2": "TH",
+   "alpha3": "THA",
+   "numeric": "764",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "thailand--bangkok",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "THB"
+  ],
+  "tld": ".th",
+  "callingCodes": [
+   "+66"
+  ],
+  "areaKm2": 516276,
+  "officialLanguages": [
+   "th"
+  ],
+  "borders": [
+   "cambodia",
+   "laos",
+   "myanmar",
+   "malaysia"
+  ],
+  "centroid": [
+   101.001,
+   15.079
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tajikistan",
+  "iso": {
+   "alpha2": "TJ",
+   "alpha3": "TJK",
+   "numeric": "762",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "143",
+  "capitals": [
+   {
+    "id": "tajikistan--dushanbe",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TJS"
+  ],
+  "tld": ".tj",
+  "callingCodes": [
+   "+992"
+  ],
+  "areaKm2": 142136,
+  "officialLanguages": [
+   "tg",
+   "ru"
+  ],
+  "borders": [
+   "afghanistan",
+   "china",
+   "kyrgyzstan",
+   "uzbekistan"
+  ],
+  "centroid": [
+   71.029,
+   38.536
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tokelau",
+  "iso": {
+   "alpha2": "TK",
+   "alpha3": "TKL",
+   "numeric": "772",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "new-zealand",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [],
+  "currencies": [
+   "NZD"
+  ],
+  "tld": ".tk",
+  "callingCodes": [
+   "+690"
+  ],
+  "areaKm2": null,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -171.818,
+   -8.97
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": false
+  }
+ },
+ {
+  "id": "timor-leste",
+  "iso": {
+   "alpha2": "TL",
+   "alpha3": "TLS",
+   "numeric": "626",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "timor-leste--dili",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".tl",
+  "callingCodes": [
+   "+670"
+  ],
+  "areaKm2": 15145,
+  "officialLanguages": [
+   "pt"
+  ],
+  "borders": [
+   "indonesia"
+  ],
+  "centroid": [
+   125.852,
+   -8.824
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "turkmenistan",
+  "iso": {
+   "alpha2": "TM",
+   "alpha3": "TKM",
+   "numeric": "795",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "143",
+  "capitals": [
+   {
+    "id": "turkmenistan--ashgabat",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TMT"
+  ],
+  "tld": ".tm",
+  "callingCodes": [
+   "+993"
+  ],
+  "areaKm2": 470451,
+  "officialLanguages": [
+   "tk",
+   "ru"
+  ],
+  "borders": [
+   "afghanistan",
+   "iran",
+   "kazakhstan",
+   "uzbekistan"
+  ],
+  "centroid": [
+   59.452,
+   39.126
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tunisia",
+  "iso": {
+   "alpha2": "TN",
+   "alpha3": "TUN",
+   "numeric": "788",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "015",
+  "capitals": [
+   {
+    "id": "tunisia--tunis",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TND"
+  ],
+  "tld": ".tn",
+  "callingCodes": [
+   "+216"
+  ],
+  "areaKm2": 156653,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "algeria",
+   "libya"
+  ],
+  "centroid": [
+   9.558,
+   34.089
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tonga",
+  "iso": {
+   "alpha2": "TO",
+   "alpha3": "TON",
+   "numeric": "776",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "tonga--nukualofa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TOP"
+  ],
+  "tld": ".to",
+  "callingCodes": [
+   "+676"
+  ],
+  "areaKm2": 605,
+  "officialLanguages": [
+   "en",
+   "to"
+  ],
+  "borders": [],
+  "centroid": [
+   -174.865,
+   -20.052
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "turkiye",
+  "iso": {
+   "alpha2": "TR",
+   "alpha3": "TUR",
+   "numeric": "792",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "turkiye--ankara",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TRY"
+  ],
+  "tld": ".tr",
+  "callingCodes": [
+   "+90"
+  ],
+  "areaKm2": 779426,
+  "officialLanguages": [
+   "tr"
+  ],
+  "borders": [
+   "armenia",
+   "azerbaijan",
+   "bulgaria",
+   "georgia",
+   "greece",
+   "iraq",
+   "iran",
+   "syria"
+  ],
+  "centroid": [
+   35.171,
+   39.136
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "trinidad-and-tobago",
+  "iso": {
+   "alpha2": "TT",
+   "alpha3": "TTO",
+   "numeric": "780",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "trinidad-and-tobago--port-of-spain",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TTD"
+  ],
+  "tld": ".tt",
+  "callingCodes": [
+   "+1868"
+  ],
+  "areaKm2": 5144,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.259,
+   10.469
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tuvalu",
+  "iso": {
+   "alpha2": "TV",
+   "alpha3": "TUV",
+   "numeric": "798",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "tuvalu--funafuti",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "AUD"
+  ],
+  "tld": ".tv",
+  "callingCodes": [
+   "+688"
+  ],
+  "areaKm2": 23,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   178.516,
+   -7.758
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "taiwan",
+  "iso": {
+   "alpha2": "TW",
+   "alpha3": "TWN",
+   "numeric": "158",
+   "official": true
+  },
+  "category": "limited_recognition",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "030",
+  "capitals": [
+   {
+    "id": "taiwan--taipei",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TWD"
+  ],
+  "tld": ".tw",
+  "callingCodes": [
+   "+886"
+  ],
+  "areaKm2": 36281,
+  "officialLanguages": [
+   "zh"
+  ],
+  "borders": [],
+  "centroid": [
+   120.947,
+   23.749
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "tanzania",
+  "iso": {
+   "alpha2": "TZ",
+   "alpha3": "TZA",
+   "numeric": "834",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "tanzania--dodoma",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "TZS"
+  ],
+  "tld": ".tz",
+  "callingCodes": [
+   "+255"
+  ],
+  "areaKm2": 945557,
+  "officialLanguages": [
+   "sw",
+   "en"
+  ],
+  "borders": [
+   "burundi",
+   "dr-congo",
+   "kenya",
+   "malawi",
+   "mozambique",
+   "rwanda",
+   "uganda",
+   "zambia"
+  ],
+  "centroid": [
+   34.802,
+   -6.268
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "ukraine",
+  "iso": {
+   "alpha2": "UA",
+   "alpha3": "UKR",
+   "numeric": "804",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "151",
+  "capitals": [
+   {
+    "id": "ukraine--kyiv",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "UAH"
+  ],
+  "tld": ".ua",
+  "callingCodes": [
+   "+380"
+  ],
+  "areaKm2": 570179,
+  "officialLanguages": [
+   "uk"
+  ],
+  "borders": [
+   "belarus",
+   "hungary",
+   "moldova",
+   "poland",
+   "romania",
+   "russia",
+   "slovakia"
+  ],
+  "centroid": [
+   31.318,
+   49.197
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "uganda",
+  "iso": {
+   "alpha2": "UG",
+   "alpha3": "UGA",
+   "numeric": "800",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "uganda--kampala",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "UGX"
+  ],
+  "tld": ".ug",
+  "callingCodes": [
+   "+256"
+  ],
+  "areaKm2": 242936,
+  "officialLanguages": [
+   "en",
+   "sw"
+  ],
+  "borders": [
+   "dr-congo",
+   "kenya",
+   "rwanda",
+   "south-sudan",
+   "tanzania"
+  ],
+  "centroid": [
+   32.367,
+   1.275
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "us-minor-outlying-islands",
+  "iso": {
+   "alpha2": "UM",
+   "alpha3": "UMI",
+   "numeric": "581",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "uninhabited",
+  "administeredBy": "united-states",
+  "continent": "oceania",
+  "subregion": "057",
+  "capitals": [],
+  "currencies": [
+   "USD"
+  ],
+  "tld": null,
+  "callingCodes": [
+   "+1"
+  ],
+  "areaKm2": 28,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -158.66,
+   15.772
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": false,
+   "capital": false
+  }
+ },
+ {
+  "id": "united-states",
+  "iso": {
+   "alpha2": "US",
+   "alpha3": "USA",
+   "numeric": "840",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "021",
+  "capitals": [
+   {
+    "id": "united-states--washington-dc",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".us",
+  "callingCodes": [
+   "+1"
+  ],
+  "areaKm2": 9447852,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "canada",
+   "mexico"
+  ],
+  "centroid": [
+   -103.653,
+   44.758
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "uruguay",
+  "iso": {
+   "alpha2": "UY",
+   "alpha3": "URY",
+   "numeric": "858",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "uruguay--montevideo",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "UYU"
+  ],
+  "tld": ".uy",
+  "callingCodes": [
+   "+598"
+  ],
+  "areaKm2": 177440,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "argentina",
+   "brazil"
+  ],
+  "centroid": [
+   -56.024,
+   -32.79
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "uzbekistan",
+  "iso": {
+   "alpha2": "UZ",
+   "alpha3": "UZB",
+   "numeric": "860",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "143",
+  "capitals": [
+   {
+    "id": "uzbekistan--tashkent",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "UZS"
+  ],
+  "tld": ".uz",
+  "callingCodes": [
+   "+998"
+  ],
+  "areaKm2": 447179,
+  "officialLanguages": [
+   "uz",
+   "ru"
+  ],
+  "borders": [
+   "afghanistan",
+   "kyrgyzstan",
+   "kazakhstan",
+   "tajikistan",
+   "turkmenistan"
+  ],
+  "centroid": [
+   63.303,
+   41.776
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "vatican-city",
+  "iso": {
+   "alpha2": "VA",
+   "alpha3": "VAT",
+   "numeric": "336",
+   "official": true
+  },
+  "category": "observer",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "vatican-city--vatican-city",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".va",
+  "callingCodes": [
+   "+379"
+  ],
+  "areaKm2": null,
+  "officialLanguages": [
+   "it",
+   "la"
+  ],
+  "borders": [
+   "italy"
+  ],
+  "centroid": [
+   12.453,
+   41.903
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "saint-vincent-and-the-grenadines",
+  "iso": {
+   "alpha2": "VC",
+   "alpha3": "VCT",
+   "numeric": "670",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "saint-vincent-and-the-grenadines--kingstown",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XCD"
+  ],
+  "tld": ".vc",
+  "callingCodes": [
+   "+1784"
+  ],
+  "areaKm2": 369,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -61.203,
+   13.216
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "venezuela",
+  "iso": {
+   "alpha2": "VE",
+   "alpha3": "VEN",
+   "numeric": "862",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "americas",
+  "subregion": "005",
+  "capitals": [
+   {
+    "id": "venezuela--caracas",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "VES"
+  ],
+  "tld": ".ve",
+  "callingCodes": [
+   "+58"
+  ],
+  "areaKm2": 916572,
+  "officialLanguages": [
+   "es"
+  ],
+  "borders": [
+   "brazil",
+   "colombia",
+   "guyana"
+  ],
+  "centroid": [
+   -66.158,
+   7.126
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "british-virgin-islands",
+  "iso": {
+   "alpha2": "VG",
+   "alpha3": "VGB",
+   "numeric": "092",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-kingdom",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "british-virgin-islands--road-town",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".vg",
+  "callingCodes": [
+   "+1284"
+  ],
+  "areaKm2": 145,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -64.503,
+   18.51
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "us-virgin-islands",
+  "iso": {
+   "alpha2": "VI",
+   "alpha3": "VIR",
+   "numeric": "850",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "united-states",
+  "continent": "americas",
+  "subregion": "029",
+  "capitals": [
+   {
+    "id": "us-virgin-islands--charlotte-amalie",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "USD"
+  ],
+  "tld": ".vi",
+  "callingCodes": [
+   "+1340"
+  ],
+  "areaKm2": 356,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -64.798,
+   17.98
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "vietnam",
+  "iso": {
+   "alpha2": "VN",
+   "alpha3": "VNM",
+   "numeric": "704",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "035",
+  "capitals": [
+   {
+    "id": "vietnam--hanoi",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "VND"
+  ],
+  "tld": ".vn",
+  "callingCodes": [
+   "+84"
+  ],
+  "areaKm2": 329987,
+  "officialLanguages": [
+   "vi"
+  ],
+  "borders": [
+   "china",
+   "cambodia",
+   "laos"
+  ],
+  "centroid": [
+   106.348,
+   16.54
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "vanuatu",
+  "iso": {
+   "alpha2": "VU",
+   "alpha3": "VUT",
+   "numeric": "548",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "054",
+  "capitals": [
+   {
+    "id": "vanuatu--port-vila",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "VUV"
+  ],
+  "tld": ".vu",
+  "callingCodes": [
+   "+678"
+  ],
+  "areaKm2": 12339,
+  "officialLanguages": [
+   "bi",
+   "en",
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   167.69,
+   -16.191
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "wallis-and-futuna",
+  "iso": {
+   "alpha2": "WF",
+   "alpha3": "WLF",
+   "numeric": "876",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "overseas",
+  "administeredBy": "france",
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "wallis-and-futuna--mata-utu",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "XPF"
+  ],
+  "tld": ".wf",
+  "callingCodes": [
+   "+681"
+  ],
+  "areaKm2": 140,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   -177.055,
+   -13.739
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "samoa",
+  "iso": {
+   "alpha2": "WS",
+   "alpha3": "WSM",
+   "numeric": "882",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "oceania",
+  "subregion": "061",
+  "capitals": [
+   {
+    "id": "samoa--apia",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "WST"
+  ],
+  "tld": ".ws",
+  "callingCodes": [
+   "+685"
+  ],
+  "areaKm2": 2791,
+  "officialLanguages": [
+   "sm",
+   "en"
+  ],
+  "borders": [],
+  "centroid": [
+   -172.162,
+   -13.755
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "kosovo",
+  "iso": {
+   "alpha2": "XK",
+   "alpha3": "XKK",
+   "numeric": "983",
+   "official": false
+  },
+  "category": "limited_recognition",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "europe",
+  "subregion": "039",
+  "capitals": [
+   {
+    "id": "kosovo--pristina",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": null,
+  "callingCodes": [
+   "+383"
+  ],
+  "areaKm2": 10895,
+  "officialLanguages": [
+   "sq",
+   "sr"
+  ],
+  "borders": [
+   "albania",
+   "montenegro",
+   "north-macedonia",
+   "serbia"
+  ],
+  "centroid": [
+   20.874,
+   42.572
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "yemen",
+  "iso": {
+   "alpha2": "YE",
+   "alpha3": "YEM",
+   "numeric": "887",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "asia",
+  "subregion": "145",
+  "capitals": [
+   {
+    "id": "yemen--sanaa",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "YER"
+  ],
+  "tld": ".ye",
+  "callingCodes": [
+   "+967"
+  ],
+  "areaKm2": 454650,
+  "officialLanguages": [
+   "ar"
+  ],
+  "borders": [
+   "oman",
+   "saudi-arabia"
+  ],
+  "centroid": [
+   47.572,
+   15.913
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "mayotte",
+  "iso": {
+   "alpha2": "YT",
+   "alpha3": "MYT",
+   "numeric": "175",
+   "official": true
+  },
+  "category": "territory",
+  "territoryType": "integral_region",
+  "administeredBy": "france",
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "mayotte--mamoudzou",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "EUR"
+  ],
+  "tld": ".yt",
+  "callingCodes": [
+   "+262"
+  ],
+  "areaKm2": 396,
+  "officialLanguages": [
+   "fr"
+  ],
+  "borders": [],
+  "centroid": [
+   45.142,
+   -12.817
+  ],
+  "eligibility": {
+   "flag": false,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "south-africa",
+  "iso": {
+   "alpha2": "ZA",
+   "alpha3": "ZAF",
+   "numeric": "710",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "018",
+  "capitals": [
+   {
+    "id": "south-africa--pretoria",
+    "role": "administrative"
+   },
+   {
+    "id": "south-africa--cape-town",
+    "role": "legislative"
+   },
+   {
+    "id": "south-africa--bloemfontein",
+    "role": "judicial"
+   }
+  ],
+  "currencies": [
+   "ZAR"
+  ],
+  "tld": ".za",
+  "callingCodes": [
+   "+27"
+  ],
+  "areaKm2": 1221448,
+  "officialLanguages": [
+   "af",
+   "en",
+   "nr",
+   "st",
+   "ss",
+   "tn",
+   "ts",
+   "ve",
+   "xh",
+   "zu",
+   "nso"
+  ],
+  "borders": [
+   "botswana",
+   "lesotho",
+   "mozambique",
+   "namibia",
+   "eswatini",
+   "zimbabwe"
+  ],
+  "centroid": [
+   25.196,
+   -28.974
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "zambia",
+  "iso": {
+   "alpha2": "ZM",
+   "alpha3": "ZMB",
+   "numeric": "894",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "zambia--lusaka",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ZMW"
+  ],
+  "tld": ".zm",
+  "callingCodes": [
+   "+260"
+  ],
+  "areaKm2": 754731,
+  "officialLanguages": [
+   "en"
+  ],
+  "borders": [
+   "angola",
+   "dr-congo",
+   "malawi",
+   "mozambique",
+   "namibia",
+   "tanzania",
+   "zimbabwe"
+  ],
+  "centroid": [
+   27.808,
+   -13.457
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ },
+ {
+  "id": "zimbabwe",
+  "iso": {
+   "alpha2": "ZW",
+   "alpha3": "ZWE",
+   "numeric": "716",
+   "official": true
+  },
+  "category": "sovereign",
+  "territoryType": null,
+  "administeredBy": null,
+  "continent": "africa",
+  "subregion": "014",
+  "capitals": [
+   {
+    "id": "zimbabwe--harare",
+    "role": "capital"
+   }
+  ],
+  "currencies": [
+   "ZWG",
+   "USD"
+  ],
+  "tld": ".zw",
+  "callingCodes": [
+   "+263"
+  ],
+  "areaKm2": 390528,
+  "officialLanguages": [
+   "en",
+   "sn",
+   "nd"
+  ],
+  "borders": [
+   "botswana",
+   "mozambique",
+   "south-africa",
+   "zambia"
+  ],
+  "centroid": [
+   29.851,
+   -18.995
+  ],
+  "eligibility": {
+   "flag": true,
+   "silhouette": true,
+   "capital": true
+  }
+ }
+]

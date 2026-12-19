@@ -1,0 +1,51 @@
+---
+// Root: redirects to the saved locale or the browser's.
+import { LOCALES, LOCALE_LABEL, PATH_PREFIX, DEFAULT_LOCALE } from '@/i18n';
+import { routes } from '@/i18n/routes';
+const prefixes = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World Quiz</title>
+    <link rel="canonical" href={new URL(routes.home(DEFAULT_LOCALE), Astro.site).href} />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(prefixes[l]!, Astro.site).href} />
+    ))}
+    <script is:inline define:vars={{ prefixes }}>
+      var target = prefixes.en;
+      try {
+        var s = JSON.parse(localStorage.getItem('wq:v1:settings') || '{}');
+        if (s.locale && prefixes[s.locale]) target = prefixes[s.locale];
+        else {
+          var langs = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i]).toLowerCase();
+            if (l.indexOf('pt') === 0) {
+              target = prefixes['pt-BR'];
+              break;
+            }
+            if (l.indexOf('en') === 0) {
+              target = prefixes.en;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+      location.replace(target);
+    </script>
+  </head>
+  <body style="font-family:system-ui;padding:2rem">
+    <p>
+      World Quiz:
+      {LOCALES.map((l) => (
+        <a style="margin-left:1rem" href={prefixes[l]} hreflang={l}>
+          {LOCALE_LABEL[l]} ({PATH_PREFIX[l]})
+        </a>
+      ))}
+    </p>
+  </body>
+</html>

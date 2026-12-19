@@ -1,0 +1,179 @@
+---
+import { flagUrl, getEntity, silhouetteUrl } from '@/data/dataset';
+import { localeData } from '@/data/static';
+import { formatNumber, t, type Locale } from '@/i18n';
+import { routes } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+const { locale, id } = Astro.props;
+const m = t(locale);
+const loc = localeData(locale);
+const e = getEntity(id);
+const n = loc.entities[id]!;
+const link = (otherId: string) => {
+  const o = loc.entities[otherId]!;
+  return { href: routes.country(locale, o.slug), name: o.name };
+};
+const status =
+  e.category === 'territory' && e.territoryType
+    ? m.territoryTypes[e.territoryType]
+    : m.categories[e.category];
+const sil = `url("${silhouetteUrl(id)}")`;
+const capitals = e.capitals.map((c) => ({ name: n.capitals[c.id]?.name ?? '', role: c.role }));
+const multiCapital = capitals.length > 1;
+const borders = e.borders.map(link).sort((a, b) => a.name.localeCompare(b.name, locale));
+const accepted = n.aliases.filter((a) => a !== n.officialName && a !== n.name);
+
+const dash = m.details.none;
+---
+
+<article class="pt-6 sm:pt-10 grid gap-8">
+  <nav>
+    <a
+      href={routes.countries(locale)}
+      class="text-sm text-muted hover:text-ink underline-offset-4 hover:underline"
+    >
+      ← {m.countries.back}
+    </a>
+  </nav>
+
+  <header class="grid gap-2">
+    <p class="text-sm text-muted">{status}</p>
+    <h1 class="text-4xl sm:text-6xl font-extrabold leading-[1.05]">{n.name}</h1>
+    {n.officialName !== n.name && <p class="text-lg text-muted">{n.officialName}</p>}
+  </header>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <figure class="plate aspect-[4/3] flex items-center justify-center">
+      <img
+        src={flagUrl(id)}
+        alt={m.details.flagAlt(n.name)}
+        class="relative z-10 max-h-[70%] max-w-[78%] rounded-md shadow-[0_0_0_1px_var(--color-line)]"
+      />
+    </figure>
+    <figure class="plate aspect-[4/3] flex items-center justify-center">
+      <div
+        role="img"
+        aria-label={m.details.silhouetteAlt(n.name)}
+        class="silhouette relative z-10 w-[80%] h-[80%] text-ink"
+        style={`mask-image:${sil};-webkit-mask-image:${sil}`}
+      ></div>
+    </figure>
+  </div>
+
+  {n.note && (
+    <aside class="rounded-2xl bg-ocean-soft px-5 py-4 max-w-prose">
+      <p>{n.note}</p>
+    </aside>
+  )}
+
+  <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <dt class="text-sm text-muted">{multiCapital ? m.details.capitals : m.details.capital}</dt>
+      <dd class="text-lg">
+        {capitals.length === 0 && m.details.noCapital}
+        {capitals.map((c) => (
+          <span class="block">
+            {c.name}
+            {(multiCapital || c.role !== 'capital') && (
+              <span class="text-sm text-muted"> ({m.capitalRoles[c.role]})</span>
+            )}
+          </span>
+        ))}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">{m.details.continent}</dt>
+      <dd class="text-lg">
+        {m.regions[e.continent]}
+        {e.subregion && <span class="block text-sm text-muted">{loc.subregions[e.subregion]}</span>}
+      </dd>
+    </div>
+    {e.administeredBy && (
+      <div>
+        <dt class="text-sm text-muted">{m.details.administeredBy}</dt>
+        <dd class="text-lg">
+          <a
+            class="underline underline-offset-4 decoration-line hover:decoration-ink"
+            href={link(e.administeredBy).href}
+          >
+            {link(e.administeredBy).name}
+          </a>
+        </dd>
+      </div>
+    )}
+    <div>
+      <dt class="text-sm text-muted">
+        {e.currencies.length > 1 ? m.details.currencies : m.details.currency}
+      </dt>
+      <dd class="text-lg">
+        {e.currencies.length === 0 && dash}
+        {e.currencies.map((c) => (
+          <span class="block">
+            {loc.currencies[c]?.name ?? c} <span class="text-sm text-muted tabular">({c})</span>
+          </span>
+        ))}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">{m.details.languages}</dt>
+      <dd class="text-lg">
+        {e.officialLanguages.length
+          ? e.officialLanguages.map((l) => loc.languages[l] ?? l).join(', ')
+          : dash}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">{m.details.area}</dt>
+      <dd class="text-lg tabular">
+        {e.areaKm2 ? `${formatNumber(locale, e.areaKm2)} km²` : dash}
+        {e.areaKm2 && <span class="text-sm text-muted"> ({m.details.areaApprox})</span>}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">
+        {m.details.alpha2} / {m.details.alpha3} / {m.details.numeric}
+      </dt>
+      <dd class="text-lg tabular">
+        {e.iso.alpha2} / {e.iso.alpha3 ?? dash} / {e.iso.numeric ?? dash}
+        {!e.iso.official && (
+          <span class="block text-sm text-muted">{m.details.unofficialCode}</span>
+        )}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">{m.details.tld}</dt>
+      <dd class="text-lg">{e.tld ?? dash}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-muted">{m.details.callingCode}</dt>
+      <dd class="text-lg tabular">{e.callingCodes.length ? e.callingCodes.join(', ') : dash}</dd>
+    </div>
+    <div class="sm:col-span-2 lg:col-span-3">
+      <dt class="text-sm text-muted">{m.details.borders}</dt>
+      <dd class="text-lg">
+        {borders.length === 0 && m.details.noBorders}
+        {borders.map((b, i) => (
+          <>
+            <a
+              class="underline underline-offset-4 decoration-line hover:decoration-ink"
+              href={b.href}
+            >
+              {b.name}
+            </a>
+            {i < borders.length - 1 && ', '}
+          </>
+        ))}
+      </dd>
+    </div>
+    {accepted.length > 0 && (
+      <div class="sm:col-span-2 lg:col-span-3">
+        <dt class="text-sm text-muted">{m.details.alsoAccepted}</dt>
+        <dd class="text-base text-muted">{accepted.join(', ')}</dd>
+      </div>
+    )}
+  </dl>
+</article>

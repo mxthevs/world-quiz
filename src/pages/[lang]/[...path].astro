@@ -1,0 +1,113 @@
+---
+// Localized pages besides the home page: country list, details and history.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CountryDetails from '@/components/CountryDetails.astro';
+import CountryBrowser, { type BrowserItem } from '@/features/countries/CountryBrowser';
+import HistoryApp from '@/features/history/HistoryApp';
+import { ENTITIES, flagUrl } from '@/data/dataset';
+import { localeData } from '@/data/static';
+import { normalizeAnswer } from '@/domain/normalize';
+import { LOCALES, PATH_PREFIX, SEGMENTS, t, type Locale } from '@/i18n';
+import { routes, withBase } from '@/i18n/routes';
+
+type Page = { kind: 'countries' } | { kind: 'history' } | { kind: 'country'; id: string };
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => {
+    const lang = PATH_PREFIX[locale];
+    const seg = SEGMENTS[locale];
+    const loc = localeData(locale);
+    return [
+      {
+        params: { lang, path: seg.countries },
+        props: { locale, page: { kind: 'countries' } as Page },
+      },
+      { params: { lang, path: seg.history }, props: { locale, page: { kind: 'history' } as Page } },
+      ...ENTITIES.map((e) => ({
+        params: { lang, path: `${seg.countries}/${loc.entities[e.id]!.slug}` },
+        props: { locale, page: { kind: 'country', id: e.id } as Page },
+      })),
+    ];
+  });
+}
+
+const { locale, page } = Astro.props as { locale: Locale; page: Page };
+const m = t(locale);
+const loc = localeData(locale);
+
+const alternates = Object.fromEntries(
+  LOCALES.map((l) => [
+    l,
+    page.kind === 'countries'
+      ? routes.countries(l)
+      : page.kind === 'history'
+        ? routes.history(l)
+        : routes.country(l, localeData(l).entities[page.id]!.slug),
+  ]),
+) as Record<Locale, string>;
+
+let items: BrowserItem[] = [];
+if (page.kind === 'countries') {
+  items = ENTITIES.map((e) => {
+    const n = loc.entities[e.id]!;
+    return {
+      id: e.id,
+      name: n.name,
+      href: routes.country(locale, n.slug),
+      flag: flagUrl(e.id),
+      continent: e.continent,
+      category: e.category,
+      search: [
+        ...new Set(
+          [n.name, n.officialName, ...n.aliases, e.iso.alpha2, e.iso.alpha3 ?? ''].map(
+            normalizeAnswer,
+          ),
+        ),
+      ].join('|'),
+    };
+  });
+}
+
+const entityName = page.kind === 'country' ? loc.entities[page.id]!.name : '';
+const title =
+  page.kind === 'countries'
+    ? m.countries.title
+    : page.kind === 'history'
+      ? m.history.title
+      : entityName;
+const active = page.kind === 'history' ? 'history' : 'countries';
+const ogImage =
+  page.kind === 'country' ? withBase(`/og/${PATH_PREFIX[locale]}/${page.id}.png`) : undefined;
+const description =
+  page.kind === 'countries'
+    ? m.countries.intro(ENTITIES.length)
+    : page.kind === 'country'
+      ? loc.entities[page.id]!.officialName
+      : undefined;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternates={alternates}
+  active={active}
+  ogImage={ogImage}
+>
+  {page.kind === 'countries' && (
+    <div class="pt-6 sm:pt-10 grid gap-6">
+      <header class="grid gap-2">
+        <h1 class="text-4xl sm:text-5xl font-extrabold">{m.countries.title}</h1>
+        <p class="text-muted max-w-prose">{m.countries.intro(ENTITIES.length)}</p>
+      </header>
+      <CountryBrowser client:load locale={locale} items={items} />
+    </div>
+  )}
+  {page.kind === 'history' && (
+    <div class="pt-6 sm:pt-10 grid gap-8">
+      <h1 class="text-4xl sm:text-5xl font-extrabold">{m.history.title}</h1>
+      <HistoryApp client:only="react" locale={locale} />
+    </div>
+  )}
+  {page.kind === 'country' && <CountryDetails locale={locale} id={page.id} />}
+</BaseLayout>
