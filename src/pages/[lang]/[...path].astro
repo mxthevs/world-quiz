@@ -6,7 +6,7 @@ import CountryBrowser, { type BrowserItem } from '@/features/countries/CountryBr
 import HistoryApp from '@/features/history/HistoryApp';
 import { ENTITIES, flagUrl, getEntity } from '@/data/dataset';
 import { localeData } from '@/data/static';
-import { normalizeAnswer } from '@/domain/normalize';
+import { compactAnswer } from '@/domain/normalize';
 import { LOCALES, PATH_PREFIX, SEGMENTS, t, type Locale } from '@/i18n';
 import { routes, withBase } from '@/i18n/routes';
 
@@ -60,7 +60,7 @@ if (page.kind === 'countries') {
       search: [
         ...new Set(
           [n.name, n.officialName, ...n.aliases, e.iso.alpha2, e.iso.alpha3 ?? ''].map(
-            normalizeAnswer,
+            compactAnswer,
           ),
         ),
       ].join('|'),

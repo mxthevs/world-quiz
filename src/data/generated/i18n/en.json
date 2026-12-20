@@ -48,7 +48,8 @@
    "name": "Antigua and Barbuda",
    "officialName": "Antigua and Barbuda",
    "aliases": [
-    "Antigua & Barbuda"
+    "Antigua & Barbuda",
+    "Antigua"
    ],
    "slug": "antigua-and-barbuda",
    "capitals": {
@@ -243,6 +244,7 @@
     "Bosnia & Herzegovina",
     "Bosnia",
     "Bosnia-Herzegovina",
+    "BiH",
     "Bosna i Hercegovina"
    ],
    "slug": "bosnia-and-herzegovina",
@@ -1088,7 +1090,9 @@
   "micronesia": {
    "name": "Micronesia",
    "officialName": "Federated States of Micronesia",
-   "aliases": [],
+   "aliases": [
+    "FSM"
+   ],
    "slug": "micronesia",
    "capitals": {
     "micronesia--palikir": {
@@ -1579,7 +1583,8 @@
    "officialName": "British Indian Ocean Territory",
    "aliases": [
     "Chagos Archipelago",
-    "Chagos Islands"
+    "Chagos Islands",
+    "BIOT"
    ],
    "slug": "british-indian-ocean-territory",
    "capitals": {},
@@ -1781,7 +1786,8 @@
    "aliases": [
     "St. Kitts & Nevis",
     "St Kitts and Nevis",
-    "Saint Christopher and Nevis"
+    "Saint Christopher and Nevis",
+    "Saint Kitts"
    ],
    "slug": "saint-kitts-and-nevis",
    "capitals": {
@@ -1810,7 +1816,9 @@
   "south-korea": {
    "name": "South Korea",
    "officialName": "Republic of Korea",
-   "aliases": [],
+   "aliases": [
+    "ROK"
+   ],
    "slug": "south-korea",
    "capitals": {
     "south-korea--seoul": {
@@ -2209,7 +2217,9 @@
    "name": "Northern Mariana Islands",
    "officialName": "Commonwealth of the Northern Mariana Islands",
    "aliases": [
-    "Northern Marianas"
+    "Northern Marianas",
+    "NMI",
+    "CNMI"
    ],
    "slug": "northern-mariana-islands",
    "capitals": {
@@ -2327,7 +2337,8 @@
      "name": "Mexico City",
      "aliases": [
       "Ciudad de México",
-      "CDMX"
+      "CDMX",
+      "Mexico"
      ]
     }
    },
@@ -2341,7 +2352,9 @@
    "capitals": {
     "malaysia--kuala-lumpur": {
      "name": "Kuala Lumpur",
-     "aliases": []
+     "aliases": [
+      "KL"
+     ]
     },
     "malaysia--putrajaya": {
      "name": "Putrajaya",
@@ -2531,6 +2544,7 @@
    "officialName": "New Zealand",
    "aliases": [
     "Aotearoa New Zealand",
+    "NZ",
     "Aotearoa"
    ],
    "slug": "new-zealand",
@@ -2605,7 +2619,9 @@
   "papua-new-guinea": {
    "name": "Papua New Guinea",
    "officialName": "Independent State of Papua New Guinea",
-   "aliases": [],
+   "aliases": [
+    "PNG"
+   ],
    "slug": "papua-new-guinea",
    "capitals": {
     "papua-new-guinea--port-moresby": {
@@ -2863,7 +2879,9 @@
   "saudi-arabia": {
    "name": "Saudi Arabia",
    "officialName": "Kingdom of Saudi Arabia",
-   "aliases": [],
+   "aliases": [
+    "KSA"
+   ],
    "slug": "saudi-arabia",
    "capitals": {
     "saudi-arabia--riyadh": {
@@ -3092,7 +3110,8 @@
    "name": "São Tomé and Príncipe",
    "officialName": "Democratic Republic of São Tomé and Príncipe",
    "aliases": [
-    "São Tomé & Príncipe"
+    "São Tomé & Príncipe",
+    "São Tomé"
    ],
    "slug": "sao-tome-and-principe",
    "capitals": {
@@ -3328,7 +3347,8 @@
    "name": "Trinidad and Tobago",
    "officialName": "Republic of Trinidad and Tobago",
    "aliases": [
-    "Trinidad & Tobago"
+    "Trinidad & Tobago",
+    "Trinidad"
    ],
    "slug": "trinidad-and-tobago",
    "capitals": {
@@ -3355,7 +3375,9 @@
   "taiwan": {
    "name": "Taiwan",
    "officialName": "Republic of China",
-   "aliases": [],
+   "aliases": [
+    "ROC"
+   ],
    "slug": "taiwan",
    "capitals": {
     "taiwan--taipei": {
@@ -3423,7 +3445,8 @@
    "aliases": [
     "US",
     "USA",
-    "United States of America"
+    "United States of America",
+    "America"
    ],
    "slug": "united-states",
    "capitals": {
@@ -3432,7 +3455,8 @@
      "aliases": [
       "Washington",
       "Washington DC",
-      "Washington D.C."
+      "Washington D.C.",
+      "DC"
      ]
     }
    },
@@ -3492,7 +3516,8 @@
    "aliases": [
     "St. Vincent & Grenadines",
     "Saint Vincent and Grenadines",
-    "St Vincent and the Grenadines"
+    "St Vincent and the Grenadines",
+    "Saint Vincent"
    ],
    "slug": "saint-vincent-and-the-grenadines",
    "capitals": {
@@ -3519,7 +3544,9 @@
   "british-virgin-islands": {
    "name": "British Virgin Islands",
    "officialName": "British Virgin Islands",
-   "aliases": [],
+   "aliases": [
+    "BVI"
+   ],
    "slug": "british-virgin-islands",
    "capitals": {
     "british-virgin-islands--road-town": {
@@ -3534,7 +3561,8 @@
    "officialName": "Virgin Islands of the United States",
    "aliases": [
     "U.S. Virgin Islands",
-    "US Virgin Islands"
+    "US Virgin Islands",
+    "USVI"
    ],
    "slug": "us-virgin-islands",
    "capitals": {

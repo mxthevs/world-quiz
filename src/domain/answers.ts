@@ -2,10 +2,10 @@
 // All answer validation in the game goes through this module.
 
 import type { Entity, EntityId, LocaleData } from '@/data/types';
-import { normalizeAnswer } from './normalize';
+import { compactAnswer, compactForms } from './normalize';
 import type { QuizMode } from './config';
 
-/** Set of accepted (normalized) answers for a question. */
+/** Set of accepted answers for a question, as compact keys (see `compactForms`). */
 export interface AnswerKey {
   entityId: EntityId;
   accepted: ReadonlySet<string>;
@@ -30,14 +30,15 @@ export function capitalNames(loc: LocaleData, entity: Entity): string[] {
 
 export function answerKey(mode: QuizMode, loc: LocaleData, entity: Entity): AnswerKey {
   const raw = mode === 'capital' ? capitalNames(loc, entity) : entityNames(loc, entity.id);
-  const accepted = new Set(raw.map(normalizeAnswer).filter(Boolean));
+  const accepted = new Set(raw.flatMap(compactForms));
   return { entityId: entity.id, accepted };
 }
 
 /**
  * Index of every possible name in an "answer space" (countries or capitals),
  * used to tell whether a correct answer is also the start of another possible
- * answer ("niger" → "nigeria", "us" → "usa").
+ * answer ("niger" → "nigeria", "us" → "usa"). Names are stored in every
+ * compact form, so an answer typed without spaces is checked the same way.
  */
 export class PrefixIndex {
   private readonly sorted: string[];
@@ -50,7 +51,7 @@ export class PrefixIndex {
     const all: string[] = [];
     for (const e of entities) {
       const raw = mode === 'capital' ? capitalNames(loc, e) : entityNames(loc, e.id);
-      for (const r of raw) all.push(normalizeAnswer(r));
+      for (const r of raw) all.push(...compactForms(r));
     }
     return new PrefixIndex(all);
   }
@@ -81,7 +82,7 @@ export type MatchResult =
 export const CONFIRM_CHAR = '.';
 
 export function matchAnswer(input: string, key: AnswerKey, index: PrefixIndex): MatchResult {
-  const n = normalizeAnswer(input);
+  const n = compactAnswer(input);
   if (!n || !key.accepted.has(n)) return 'none';
   // Normalization drops the period, so "niger." matches "niger"; the trailing
   // period is the player saying "yes, that one".

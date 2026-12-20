@@ -52,7 +52,9 @@
   "antigua-and-barbuda": {
    "name": "Antígua e Barbuda",
    "officialName": "Antígua e Barbuda",
-   "aliases": [],
+   "aliases": [
+    "Antígua"
+   ],
    "slug": "antigua-e-barbuda",
    "capitals": {
     "antigua-and-barbuda--saint-johns": {
@@ -255,6 +257,7 @@
     "Bósnia-Herzegovina",
     "Bósnia e Herzegóvina",
     "Bósnia-Herzegóvina",
+    "Bósnia",
     "Bosna i Hercegovina"
    ],
    "slug": "bosnia-e-herzegovina",
@@ -1885,7 +1888,8 @@
    "name": "São Cristóvão e Névis",
    "officialName": "Federação de São Cristóvão e Névis",
    "aliases": [
-    "São Cristóvão e Neves"
+    "São Cristóvão e Neves",
+    "São Cristóvão"
    ],
    "slug": "sao-cristovao-e-nevis",
    "capitals": {
@@ -2475,7 +2479,8 @@
      "name": "Cidade do México",
      "aliases": [
       "Ciudad de México",
-      "CDMX"
+      "CDMX",
+      "México"
      ]
     }
    },
@@ -2489,7 +2494,9 @@
    "capitals": {
     "malaysia--kuala-lumpur": {
      "name": "Kuala Lumpur",
-     "aliases": []
+     "aliases": [
+      "KL"
+     ]
     },
     "malaysia--putrajaya": {
      "name": "Putrajaya",
@@ -2685,6 +2692,7 @@
    "officialName": "Nova Zelândia",
    "aliases": [
     "Aotearoa da Nova Zelândia",
+    "NZ",
     "Aotearoa"
    ],
    "slug": "nova-zelandia",
@@ -2762,7 +2770,8 @@
    "name": "Papua-Nova Guiné",
    "officialName": "Estado Independente de Papua-Nova Guiné",
    "aliases": [
-    "Papua Nova Guiné"
+    "Papua Nova Guiné",
+    "PNG"
    ],
    "slug": "papua-nova-guine",
    "capitals": {
@@ -3279,7 +3288,9 @@
   "sao-tome-and-principe": {
    "name": "São Tomé e Príncipe",
    "officialName": "República Democrática de São Tomé e Príncipe",
-   "aliases": [],
+   "aliases": [
+    "São Tomé"
+   ],
    "slug": "sao-tome-e-principe",
    "capitals": {
     "sao-tome-and-principe--sao-tome": {
@@ -3526,7 +3537,9 @@
    "name": "Trinidad e Tobago",
    "officialName": "República de Trinidad e Tobago",
    "aliases": [
-    "Trindade e Tobago"
+    "Trindade e Tobago",
+    "Trinidad",
+    "Trindade"
    ],
    "slug": "trinidad-e-tobago",
    "capitals": {
@@ -3637,7 +3650,8 @@
      "name": "Washington, D.C.",
      "aliases": [
       "Washington",
-      "Washington DC"
+      "Washington DC",
+      "DC"
      ]
     }
    },
@@ -3698,7 +3712,8 @@
    "name": "São Vicente e Granadinas",
    "officialName": "São Vicente e Granadinas",
    "aliases": [
-    "São Vicente e as Granadinas"
+    "São Vicente e as Granadinas",
+    "São Vicente"
    ],
    "slug": "sao-vicente-e-granadinas",
    "capitals": {

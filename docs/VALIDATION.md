@@ -15,6 +15,20 @@ The typed text and every accepted name go through the same function. Two spellin
 | `&`, `and` and `e` between words are equal   | `Trinidad & Tobago` = `Trinidad and Tobago`         |
 | A leading article is ignored                 | `The Bahamas` = `Bahamas`                           |
 | Variants of "saint" are equal                | `Saint Lucia` = `St. Lucia`; `São Tomé` = `S. Tomé` |
+| Spaces are optional                          | `mexicocity` = `Mexico City`                        |
+
+### Answers without spaces
+
+Answers are compared by their compact key: the normalized text with its spaces removed (`compactAnswer`). Typed without spaces, an answer has no word boundaries left, so the word rules above (connector, leading article, saint) cannot be applied to it. Instead, every accepted name is expanded into each way of writing those words (`compactForms`):
+
+| Accepted name           | Also accepted without spaces                                          |
+| ----------------------- | --------------------------------------------------------------------- |
+| `Trinidad and Tobago`   | `trinidadandtobago`, `trinidadetobago`, `trinidad&tobago`             |
+| `Saint Kitts and Nevis` | `saintkittsandnevis`, `stkittsandnevis`, `saokittsenevis`, …          |
+| `The Hague`             | `thehague`, `hague` (the article only when the accepted name has one) |
+| `Côte d'Ivoire`         | `cotedivoire`                                                         |
+
+Partially spaced input (`trinidad andtobago`) works too. Only spaces go away: inner words stay, so `isleofman` is accepted but `isleman` is not. Capitals that differ only by a space (Basseterre and Basse-Terre, Georgetown and George Town) share a key, which only means either spelling is accepted for both.
 
 There is no typo tolerance. Pairs such as Niger/Nigeria, Austria/Australia and Dominica/Dominican Republic would make any tolerance dangerous with auto-submit.
 
@@ -26,6 +40,8 @@ In the chosen locale, the following are accepted:
 - the official name;
 - the CLDR variants;
 - the curated aliases, such as Holland, Burma, Swaziland and the pt-PT spellings (Irão, Quénia, Vietname);
+- common abbreviations, in the locale that uses them (DRC, NMI, PNG, UAE, KSA, BVI, NZ in English; RDC, EUA, PNG in Portuguese);
+- the first part of a two-part state, as quiz sites accept it (Antigua, Trinidad, Saint Kitts, Saint Vincent, São Tomé), confirmed like any ambiguous answer;
 - Latin-script endonyms (Deutschland, España, Suomi, Nippon).
 
 The name in another locale is not accepted: with the game in Portuguese, "Germany" does not count.
@@ -34,7 +50,7 @@ Every entity lists its accepted names on its details page, under "Also accepted 
 
 ## Capitals
 
-Every city listed for the entity is accepted. When the player answers an entity with more than one capital, the game shows all of them.
+Every city listed for the entity is accepted, with its curated aliases (CDMX, KL, DC, and the country name for a "City" capital: Mexico, Guatemala, Kuwait, Panama). When the player answers an entity with more than one capital, the game shows all of them.
 
 | Case              | Accepted                           | Role                                                         |
 | ----------------- | ---------------------------------- | ------------------------------------------------------------ |
@@ -67,7 +83,9 @@ With auto-submit, typing "Nigeria" while the question is Niger would accept the 
 
 Normalization drops the period, so `niger.` matches `niger`. Any accepted answer ending in `.` is accepted immediately, ambiguous or not (`U.S.` also counts).
 
-Examples: `niger` → `nigeria`, `guine` → `guine bissau`, `sudao` → `sudao do sul`, `us` → `usa`.
+Prefixes are checked on compact keys, so an answer typed without spaces is protected the same way. Examples: `niger` → `nigeria`, `guine` → `guinebissau`, `sudao` → `sudaodosul`, `us` → `usa`, `drc` → `drcongo`, `trinidad` → `trinidadandtobago`.
+
+Aliases are curated sparingly: an abbreviation is added only when it is widely used and does not collide with another entity (the dataset test rejects any compact key shared by two entities in the same locale). Ambiguous or loaded short forms (`SA`, `DR`, `Korea`, `Congo` for the DRC) and defunct names (`Zaire`) are left out.
 
 ## Shortcuts
 
