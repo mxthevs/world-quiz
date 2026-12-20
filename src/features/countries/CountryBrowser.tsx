@@ -80,9 +80,6 @@ export default function CountryBrowser({ locale, items }: Props) {
     return desc ? list.reverse() : list;
   }, [sorted, query, continent, category, desc]);
 
-  const selectCls =
-    'rounded-lg border border-line bg-paper px-3 py-2 text-base text-ink focus:border-ocean focus:outline-none';
-
   return (
     <div className="grid gap-6">
       <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto_auto_auto]">
@@ -92,7 +89,7 @@ export default function CountryBrowser({ locale, items }: Props) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="rounded-lg border border-line bg-paper px-3 py-2 text-base text-ink focus:border-ocean focus:outline-none"
+            className="field px-3 py-2 text-base"
             autoComplete="off"
             spellCheck={false}
           />
@@ -100,7 +97,7 @@ export default function CountryBrowser({ locale, items }: Props) {
         <label className="grid gap-1 text-sm text-muted">
           {m.countries.continent}
           <select
-            className={selectCls}
+            className="field px-3 py-2 text-base"
             value={continent}
             onChange={(e) => setContinent(e.target.value as typeof continent)}
           >
@@ -115,7 +112,7 @@ export default function CountryBrowser({ locale, items }: Props) {
         <label className="grid gap-1 text-sm text-muted">
           {m.countries.category}
           <select
-            className={selectCls}
+            className="field px-3 py-2 text-base"
             value={category}
             onChange={(e) => setCategory(e.target.value as CategoryFilter)}
           >
@@ -130,7 +127,7 @@ export default function CountryBrowser({ locale, items }: Props) {
         <label className="grid gap-1 text-sm text-muted">
           {m.countries.sort}
           <select
-            className={selectCls}
+            className="field px-3 py-2 text-base"
             value={desc ? 'desc' : 'asc'}
             onChange={(e) => setDesc(e.target.value === 'desc')}
           >
@@ -160,7 +157,7 @@ export default function CountryBrowser({ locale, items }: Props) {
                   width={32}
                   height={24}
                   loading="lazy"
-                  className="h-6 w-8 shrink-0 rounded-sm shadow-[0_0_0_1px_var(--color-line)]"
+                  className="h-6 w-8 shrink-0 rounded-sm ring-1 ring-line"
                 />
                 <span className="min-w-0 truncate">{i.name}</span>
                 {i.category !== 'sovereign' && (

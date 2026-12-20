@@ -49,10 +49,7 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
     return (
       <div className="grid justify-items-start gap-4 py-10">
         <p className="text-muted">{m.history.empty}</p>
-        <a
-          href={routes.home(locale)}
-          className="rounded-xl bg-ocean px-5 py-2.5 font-display font-bold text-paper"
-        >
+        <a href={routes.home(locale)} className="btn-primary px-6 py-3 text-lg">
           {m.nav.play}
         </a>
       </div>
@@ -102,7 +99,7 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
                         <img
                           src={flagUrl(id)}
                           alt=""
-                          className="h-[18px] w-6 rounded-sm shadow-[0_0_0_1px_var(--color-line)]"
+                          className="h-[18px] w-6 rounded-sm ring-1 ring-line"
                           loading="lazy"
                         />
                         <a

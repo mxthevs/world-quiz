@@ -115,15 +115,11 @@ export function ResultsView({
           ref={againRef}
           type="button"
           onClick={() => armed && onPlayAgain()}
-          className="rounded-xl bg-ocean px-6 py-3 font-display text-lg font-extrabold text-paper hover:opacity-90"
+          className="btn-primary px-6 py-3 text-lg"
         >
           {m.results.playAgain}
         </button>
-        <button
-          type="button"
-          onClick={onChangeSetup}
-          className="rounded-xl border-2 border-line px-5 py-3 font-bold hover:border-muted"
-        >
+        <button type="button" onClick={onChangeSetup} className="btn-secondary px-5 py-3">
           {m.results.changeSetup}
         </button>
       </div>
@@ -142,7 +138,7 @@ export function ResultsView({
                   <img
                     src={flagUrl(id)}
                     alt=""
-                    className="h-6 w-8 rounded-sm shadow-[0_0_0_1px_var(--color-line)]"
+                    className="h-6 w-8 rounded-sm ring-1 ring-line"
                     loading="lazy"
                   />
                   <a
