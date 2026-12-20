@@ -80,6 +80,13 @@ const links = [
 <script>
   const KEY = 'wq:v1:settings';
   const btn = document.getElementById('theme-toggle') as HTMLButtonElement | null;
+  const readSettings = (): Record<string, unknown> => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
   const sync = () => {
     if (!btn) return;
     const dark = document.documentElement.classList.contains('dark');
@@ -89,12 +96,20 @@ const links = [
   btn?.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      const s = readSettings();
       s.theme = dark ? 'dark' : 'light';
       localStorage.setItem(KEY, JSON.stringify(s));
     } catch {
       /* storage unavailable: the theme applies to this page only */
     }
+    sync();
+  });
+  // Without an explicit choice, follow the system preference live.
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', (e) => {
+    const { theme } = readSettings();
+    if (theme === 'dark' || theme === 'light') return;
+    document.documentElement.classList.toggle('dark', e.matches);
     sync();
   });
 </script>

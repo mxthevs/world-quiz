@@ -22,14 +22,15 @@ export type Theme = 'light' | 'dark';
 
 export interface Settings {
   locale: Locale | null;
-  theme: Theme;
+  /** Explicit choice from the theme toggle; `null` follows the system preference. */
+  theme: Theme | null;
   sound: boolean;
   lastConfig: GameConfig | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   locale: null,
-  theme: 'light',
+  theme: null,
   sound: false,
   lastConfig: null,
 };
@@ -70,7 +71,7 @@ export class Repository {
       ...DEFAULT_SETTINGS,
       ...s,
       lastConfig: isValidConfig(s.lastConfig) ? s.lastConfig : null,
-      theme: s.theme === 'dark' ? 'dark' : 'light',
+      theme: s.theme === 'dark' || s.theme === 'light' ? s.theme : null,
     };
   }
 

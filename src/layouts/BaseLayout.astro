@@ -49,11 +49,24 @@ const repoUrl = import.meta.env.PUBLIC_REPO_URL as string | undefined;
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <script is:inline>
-      // Apply the saved theme before paint, avoiding a light "flash".
-      try {
-        var s = JSON.parse(localStorage.getItem('wq:v1:settings') || '{}');
-        if (s.theme === 'dark') document.documentElement.classList.add('dark');
-      } catch (e) {}
+      // Apply the theme before paint, avoiding a light "flash": an explicit
+      // choice from the toggle wins, otherwise follow the system preference.
+      // The two reads are separate so that blocked storage (strict privacy
+      // modes) still gets the system preference.
+      (function () {
+        var theme = null;
+        try {
+          theme = JSON.parse(localStorage.getItem('wq:v1:settings') || '{}').theme;
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          try {
+            theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          } catch (e) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      })();
     </script>
     <script is:inline define:vars={{ locale }}>
       // Remember the last visited locale (used by the root redirect).

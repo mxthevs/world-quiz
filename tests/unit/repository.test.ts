@@ -92,9 +92,18 @@ describe('records', () => {
     const store = new MemoryAdapter();
     store.set('wq:v1:settings', { theme: 'neon', lastConfig: { mode: 'x' } });
     const repo = new Repository(store);
-    expect(repo.getSettings().theme).toBe('light');
+    expect(repo.getSettings().theme).toBeNull();
     expect(repo.getSettings().lastConfig).toBeNull();
     repo.updateSettings({ theme: 'dark', sound: true });
     expect(new Repository(store).getSettings()).toMatchObject({ theme: 'dark', sound: true });
+  });
+
+  it('saving other settings does not pin a theme over the system preference', () => {
+    const store = new MemoryAdapter();
+    const repo = new Repository(store);
+    repo.updateSettings({ sound: true });
+    expect(store.get<{ theme: unknown }>('wq:v1:settings')?.theme).toBeNull();
+    repo.updateSettings({ theme: 'light' });
+    expect(repo.getSettings().theme).toBe('light');
   });
 });

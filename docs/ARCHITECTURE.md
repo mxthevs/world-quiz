@@ -70,6 +70,8 @@ SetupView ──Start──▶ createGame + startGame ──▶ PlayView
 
 The `v1` prefix allows migrating the format later without losing data.
 
+The theme setting is `null` until the user presses the theme toggle; while it is `null`, the page follows `prefers-color-scheme`, both on load (an inline script in `BaseLayout.astro` applies it before paint) and when the system preference changes. Saving other settings never writes a theme.
+
 ## Routes
 
 | Route                                         | Page                                                                                           |
