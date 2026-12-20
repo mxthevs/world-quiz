@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Category, ContinentId } from '@/data/types';
 import { CONTINENTS } from '@/data/types';
-import { normalizeAnswer } from '@/domain/normalize';
+import { compactAnswer } from '@/domain/normalize';
 import { collator, t, type Locale } from '@/i18n';
 
 export interface BrowserItem {
@@ -11,7 +11,7 @@ export interface BrowserItem {
   flag: string;
   continent: ContinentId;
   category: Category;
-  /** Pre-normalized searchable text (names, official name and aliases). */
+  /** Searchable text (names, official name and aliases) as compact answer keys. */
   search: string;
 }
 
@@ -68,7 +68,7 @@ export default function CountryBrowser({ locale, items }: Props) {
   }, [items, locale]);
 
   const visible = useMemo(() => {
-    const q = normalizeAnswer(query);
+    const q = compactAnswer(query);
     const list = sorted.filter((i) => {
       return (
         (continent === 'all' || i.continent === continent) &&

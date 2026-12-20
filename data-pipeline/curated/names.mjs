@@ -19,7 +19,7 @@ export const NAMES_TABLE = `
 AD||Principality of Andorra|||Principado de Andorra||
 AE||United Arab Emirates|UAE;Emirates||Emirados Árabes Unidos|EAU;Emirados|
 AF||Islamic Republic of Afghanistan|||República Islâmica do Afeganistão||
-AG|Antigua and Barbuda|Antigua and Barbuda|Antigua & Barbuda||Antígua e Barbuda||
+AG|Antigua and Barbuda|Antigua and Barbuda|Antigua & Barbuda;Antigua||Antígua e Barbuda|Antígua|
 AI||Anguilla|||Anguila|Anguilla|
 AL||Republic of Albania|||República da Albânia||Shqipëria;Shqipëri
 AM||Republic of Armenia|||República da Armênia|Arménia;Armenia|
@@ -32,7 +32,7 @@ AU||Commonwealth of Australia|||Comunidade da Austrália||
 AW||Aruba|||Aruba||
 AX|Åland Islands|Åland Islands|Aland;Åland|Ilhas Åland|Ilhas Åland|Åland;Aland|Ahvenanmaa
 AZ||Republic of Azerbaijan|||República do Azerbaijão||Azərbaycan
-BA|Bosnia and Herzegovina|Bosnia and Herzegovina|Bosnia & Herzegovina;Bosnia-Herzegovina||Bósnia e Herzegovina|Bósnia-Herzegovina;Bósnia e Herzegóvina;Bósnia-Herzegóvina|Bosna i Hercegovina
+BA|Bosnia and Herzegovina|Bosnia and Herzegovina|Bosnia & Herzegovina;Bosnia-Herzegovina;BiH||Bósnia e Herzegovina|Bósnia-Herzegovina;Bósnia e Herzegóvina;Bósnia-Herzegóvina;Bósnia|Bosna i Hercegovina
 BB||Barbados|||Barbados||
 BD||People's Republic of Bangladesh|||República Popular do Bangladesh|Bangladexe|
 BE||Kingdom of Belgium|||Reino da Bélgica||België;Belgique;Belgien
@@ -88,7 +88,7 @@ ET||Federal Democratic Republic of Ethiopia|||República Democrática Federal da
 FI||Republic of Finland|||República da Finlândia||Suomi
 FJ||Republic of Fiji|||República de Fiji|Fidji|
 FK||Falkland Islands|Falklands;Malvinas;Islas Malvinas;Falkland Islands (Islas Malvinas)||Ilhas Malvinas (Falkland)|Malvinas;Ilhas Falkland;Falkland;Falklands|
-FM||Federated States of Micronesia|Micronesia||Estados Federados da Micronésia|Micronésia|
+FM||Federated States of Micronesia|Micronesia;FSM||Estados Federados da Micronésia|Micronésia|
 FO||Faroe Islands|Faroes;Faeroe Islands;Faroe||Ilhas Faroé|Faroé;Ilhas Feroé;Feroé;Ilhas Faroe|Føroyar
 FR||French Republic|||República Francesa||
 GA||Gabonese Republic|||República Gabonesa||
@@ -121,7 +121,7 @@ IE||Ireland|Republic of Ireland||Irlanda|República da Irlanda|Éire
 IL||State of Israel|||Estado de Israel||
 IM||Isle of Man|||Ilha de Man||
 IN||Republic of India|||República da Índia||Bharat
-IO||British Indian Ocean Territory|Chagos Islands;Chagos Archipelago||Território Britânico do Oceano Índico|Arquipélago de Chagos;Ilhas Chagos|
+IO||British Indian Ocean Territory|Chagos Islands;Chagos Archipelago;BIOT||Território Britânico do Oceano Índico|Arquipélago de Chagos;Ilhas Chagos|
 IQ||Republic of Iraq|||República do Iraque||
 IR||Islamic Republic of Iran|||República Islâmica do Irã|Irão|
 IS||Iceland|||Islândia||Ísland
@@ -135,9 +135,9 @@ KG||Kyrgyz Republic|Kyrgyz Republic;Kirghizia||República Quirguiz|Quirguízia|
 KH||Kingdom of Cambodia|||Reino do Camboja|Cambodja|
 KI||Republic of Kiribati||Kiribati|República de Kiribati|Quiribati|
 KM||Union of the Comoros|||União das Comores||
-KN|Saint Kitts and Nevis|Federation of Saint Kitts and Nevis|St. Kitts & Nevis;St Kitts and Nevis;Saint Christopher and Nevis||Federação de São Cristóvão e Névis|São Cristóvão e Neves|
+KN|Saint Kitts and Nevis|Federation of Saint Kitts and Nevis|St. Kitts & Nevis;St Kitts and Nevis;Saint Christopher and Nevis;Saint Kitts||Federação de São Cristóvão e Névis|São Cristóvão e Neves;São Cristóvão|
 KP|North Korea|Democratic People's Republic of Korea|DPRK||República Popular Democrática da Coreia|RPDC;Coréia do Norte|
-KR|South Korea|Republic of Korea|||República da Coreia|Coréia do Sul|
+KR|South Korea|Republic of Korea|ROK||República da Coreia|Coréia do Sul|
 KW||State of Kuwait|||Estado do Kuwait|Kuaite|
 KY||Cayman Islands|Caymans||Ilhas Cayman|Ilhas Caimão;Ilhas Caimã|
 KZ||Republic of Kazakhstan|||República do Cazaquistão||Qazaqstan
@@ -164,7 +164,7 @@ ML||Republic of Mali|||República do Mali||
 MM|Myanmar|Republic of the Union of Myanmar|Burma|Mianmar|República da União de Mianmar|Myanmar;Birmânia|
 MN||Mongolia|||Mongólia||
 MO|Macao|Macao Special Administrative Region of the People's Republic of China|Macau|Macau|Região Administrativa Especial de Macau da República Popular da China|Macao|
-MP||Commonwealth of the Northern Mariana Islands|Northern Marianas||Comunidade das Ilhas Marianas do Norte|Marianas do Norte|
+MP||Commonwealth of the Northern Mariana Islands|Northern Marianas;NMI;CNMI||Comunidade das Ilhas Marianas do Norte|Marianas do Norte|
 MQ||Martinique|||Martinica||
 MR||Islamic Republic of Mauritania|||República Islâmica da Mauritânia||
 MS||Montserrat|||Montserrat||
@@ -186,12 +186,12 @@ NO||Kingdom of Norway|||Reino da Noruega||Norge;Noreg
 NP||Federal Democratic Republic of Nepal|||República Democrática Federal do Nepal||
 NR||Republic of Nauru|||República de Nauru||
 NU||Niue|||Niue||
-NZ||New Zealand|||Nova Zelândia||Aotearoa
+NZ||New Zealand|NZ||Nova Zelândia|NZ|Aotearoa
 OM||Sultanate of Oman|||Sultanato de Omã|Omão|
 PA||Republic of Panama|||República do Panamá||
 PE||Republic of Peru|||República do Peru||Perú
 PF||French Polynesia|||Polinésia Francesa||Polynésie française
-PG||Independent State of Papua New Guinea|||Estado Independente de Papua-Nova Guiné|Papua Nova Guiné|
+PG||Independent State of Papua New Guinea|PNG||Estado Independente de Papua-Nova Guiné|Papua Nova Guiné;PNG|
 PH||Republic of the Philippines|||República das Filipinas||Pilipinas
 PK||Islamic Republic of Pakistan|||República Islâmica do Paquistão||
 PL||Republic of Poland|||República da Polônia|Polónia|Polska
@@ -208,7 +208,7 @@ RO||Romania|||Romênia|Roménia|România
 RS||Republic of Serbia|||República da Sérvia||Srbija
 RU||Russian Federation|||Federação Russa||
 RW||Republic of Rwanda|||República do Ruanda|Rwanda|
-SA||Kingdom of Saudi Arabia|||Reino da Arábia Saudita||
+SA||Kingdom of Saudi Arabia|KSA||Reino da Arábia Saudita||
 SB||Solomon Islands|||Ilhas Salomão||
 SC||Republic of Seychelles|||República das Seicheles|Seychelles|
 SD||Republic of the Sudan|||República do Sudão||
@@ -224,7 +224,7 @@ SN||Republic of Senegal|||República do Senegal||
 SO||Federal Republic of Somalia|||República Federal da Somália||
 SR||Republic of Suriname|Surinam||República do Suriname||
 SS||Republic of South Sudan|||República do Sudão do Sul||
-ST|São Tomé and Príncipe|Democratic Republic of São Tomé and Príncipe|São Tomé & Príncipe||República Democrática de São Tomé e Príncipe||
+ST|São Tomé and Príncipe|Democratic Republic of São Tomé and Príncipe|São Tomé & Príncipe;São Tomé||República Democrática de São Tomé e Príncipe|São Tomé|
 SV||Republic of El Salvador|||República de El Salvador||
 SX||Sint Maarten|||Sint Maarten||
 SY||Syrian Arab Republic|||República Árabe Síria||
@@ -241,21 +241,21 @@ TM||Turkmenistan|||Turcomenistão|Turquemenistão|
 TN||Republic of Tunisia|||República da Tunísia||
 TO||Kingdom of Tonga|||Reino de Tonga||
 TR|Türkiye|Republic of Türkiye|Turkey||República da Turquia||Türkiye
-TT|Trinidad and Tobago|Republic of Trinidad and Tobago|Trinidad & Tobago||República de Trinidad e Tobago|Trindade e Tobago|
+TT|Trinidad and Tobago|Republic of Trinidad and Tobago|Trinidad & Tobago;Trinidad||República de Trinidad e Tobago|Trindade e Tobago;Trinidad;Trindade|
 TV||Tuvalu|||Tuvalu||
-TW||Republic of China|||República da China|Formosa|
+TW||Republic of China|ROC||República da China|Formosa|
 TZ||United Republic of Tanzania|||República Unida da Tanzânia||
 UA||Ukraine|||Ucrânia||
 UG||Republic of Uganda|||República de Uganda||
 UM|United States Minor Outlying Islands|United States Minor Outlying Islands|U.S. Outlying Islands;US Minor Outlying Islands|Ilhas Menores Distantes dos Estados Unidos|Ilhas Menores Distantes dos Estados Unidos|Ilhas Menores Distantes dos EUA|
-US||United States of America|USA;US;United States of America||Estados Unidos da América|EUA;Estados Unidos da América|
+US||United States of America|USA;US;United States of America;America||Estados Unidos da América|EUA;Estados Unidos da América|
 UY||Oriental Republic of Uruguay|||República Oriental do Uruguai||
 UZ||Republic of Uzbekistan|||República do Uzbequistão||Oʻzbekiston
 VA|Vatican City|Vatican City State|Vatican;Holy See|Vaticano|Estado da Cidade do Vaticano|Cidade do Vaticano;Santa Sé|
-VC|Saint Vincent and the Grenadines|Saint Vincent and the Grenadines|St. Vincent & Grenadines;St Vincent and the Grenadines;Saint Vincent and Grenadines||São Vicente e Granadinas|São Vicente e as Granadinas|
+VC|Saint Vincent and the Grenadines|Saint Vincent and the Grenadines|St. Vincent & Grenadines;St Vincent and the Grenadines;Saint Vincent and Grenadines;Saint Vincent||São Vicente e Granadinas|São Vicente e as Granadinas;São Vicente|
 VE||Bolivarian Republic of Venezuela|||República Bolivariana da Venezuela||
-VG||British Virgin Islands|||Ilhas Virgens Britânicas||
-VI|United States Virgin Islands|Virgin Islands of the United States|U.S. Virgin Islands;US Virgin Islands||Ilhas Virgens dos Estados Unidos|Ilhas Virgens dos Estados Unidos;Ilhas Virgens dos EUA|
+VG||British Virgin Islands|BVI||Ilhas Virgens Britânicas||
+VI|United States Virgin Islands|Virgin Islands of the United States|U.S. Virgin Islands;US Virgin Islands;USVI||Ilhas Virgens dos Estados Unidos|Ilhas Virgens dos Estados Unidos;Ilhas Virgens dos EUA|
 VN||Socialist Republic of Viet Nam|Viet Nam||República Socialista do Vietnã|Vietname;Vietnam|Việt Nam
 VU||Republic of Vanuatu|||República de Vanuatu||
 WF|Wallis and Futuna|Territory of the Wallis and Futuna Islands|Wallis & Futuna||Território das Ilhas Wallis e Futuna||

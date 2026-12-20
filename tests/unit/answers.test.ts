@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PrefixIndex, answerKey, matchAnswer } from '@/domain/answers';
+import { PrefixIndex, answerKey, capitalNames, entityNames, matchAnswer } from '@/domain/answers';
 import { ENTITIES, getEntity } from '@/data/dataset';
 import en from '@/data/generated/i18n/en.json';
 import pt from '@/data/generated/i18n/pt-BR.json';
@@ -78,5 +78,92 @@ describe('capital validation', () => {
     expect(check(PT, 'capital', 'china', 'Beijing')).toBe('correct');
     expect(check(EN, 'capital', 'united-states', 'Washington DC')).toBe('correct');
     expect(check(EN, 'capital', 'ukraine', 'Kyiv')).toBe('correct');
+  });
+});
+
+describe('answers typed without spaces', () => {
+  it('accepts every multi-word name of every entity, in both locales and modes', () => {
+    const misses: string[] = [];
+    for (const [tag, loc] of [
+      ['en', EN],
+      ['pt-BR', PT],
+    ] as const) {
+      for (const mode of ['flag', 'capital'] as const) {
+        const index = PrefixIndex.forMode(mode, loc, ENTITIES);
+        for (const e of ENTITIES) {
+          const key = answerKey(mode, loc, e);
+          const names = mode === 'capital' ? capitalNames(loc, e) : entityNames(loc, e.id);
+          for (const name of names) {
+            const typed = name.replace(/[\s-]+/g, '');
+            if (matchAnswer(typed, key, index) === 'none') misses.push(`${tag} ${mode} ${name}`);
+          }
+        }
+      }
+    }
+    expect(misses).toEqual([]);
+  });
+  it('accepts compact countries and capitals', () => {
+    expect(check(EN, 'capital', 'mexico', 'mexicocity')).toBe('correct');
+    expect(check(PT, 'capital', 'mexico', 'cidadedomexico')).toBe('correct');
+    expect(check(EN, 'flag', 'new-zealand', 'newzealand')).toBe('correct');
+    expect(check(EN, 'flag', 'cote-divoire', 'cotedivoire')).toBe('correct');
+    expect(check(EN, 'flag', 'guinea-bissau', 'guineabissau')).toBe('correct');
+    expect(check(EN, 'capital', 'south-africa', 'capetown')).toBe('correct');
+  });
+  it('accepts every spelling of connectors, saints and articles', () => {
+    expect(check(EN, 'flag', 'trinidad-and-tobago', 'trinidadandtobago')).toBe('correct');
+    expect(check(EN, 'flag', 'trinidad-and-tobago', 'trinidad&tobago')).toBe('correct');
+    expect(check(PT, 'flag', 'trinidad-and-tobago', 'trindadeetobago')).toBe('correct');
+    expect(check(EN, 'flag', 'saint-lucia', 'saintlucia')).toBe('correct');
+    expect(check(EN, 'flag', 'saint-lucia', 'stlucia')).toBe('correct');
+    expect(check(EN, 'flag', 'saint-kitts-and-nevis', 'stkittsandnevis')).toBe('correct');
+    expect(check(PT, 'flag', 'sao-tome-and-principe', 'saotomeeprincipe')).toBe('correct');
+    expect(check(EN, 'capital', 'netherlands', 'thehague')).toBe('correct');
+    expect(check(EN, 'capital', 'united-states', 'washingtondc')).toBe('correct');
+  });
+  it('accepts partially spaced input', () => {
+    expect(check(EN, 'flag', 'united-arab-emirates', 'united arabemirates')).toBe('correct');
+    expect(check(EN, 'flag', 'trinidad-and-tobago', 'trinidad andtobago')).toBe('correct');
+  });
+  it('keeps prefix ambiguity when typed without spaces', () => {
+    expect(check(EN, 'flag', 'guinea', 'guinea')).toBe('correct-ambiguous');
+    expect(check(EN, 'flag', 'dr-congo', 'drc')).toBe('correct-ambiguous');
+    expect(check(EN, 'flag', 'dr-congo', 'drcongo')).toBe('correct');
+    expect(check(EN, 'flag', 'equatorial-guinea', 'guinea')).toBe('none');
+  });
+  it('does not accept a part of a compact name', () => {
+    expect(check(EN, 'flag', 'guinea-bissau', 'guinea')).toBe('none');
+    expect(check(EN, 'flag', 'saint-lucia', 'lucia')).toBe('none');
+    expect(check(EN, 'capital', 'mexico', 'mexicoc')).toBe('none');
+  });
+});
+
+describe('aliases', () => {
+  it('accepts common abbreviations', () => {
+    expect(check(EN, 'flag', 'northern-mariana-islands', 'NMI')).toBe('correct');
+    expect(check(EN, 'flag', 'northern-mariana-islands', 'CNMI')).toBe('correct');
+    expect(check(EN, 'flag', 'dr-congo', 'D.R.C.')).toBe('correct');
+    expect(check(EN, 'flag', 'papua-new-guinea', 'PNG')).toBe('correct');
+    expect(check(PT, 'flag', 'papua-new-guinea', 'PNG')).toBe('correct');
+    expect(check(EN, 'flag', 'new-zealand', 'NZ')).toBe('correct');
+    expect(check(EN, 'flag', 'saudi-arabia', 'KSA')).toBe('correct');
+    expect(check(EN, 'flag', 'british-virgin-islands', 'BVI')).toBe('correct');
+    expect(check(EN, 'flag', 'bosnia-and-herzegovina', 'BiH')).toBe('correct');
+    expect(check(EN, 'capital', 'malaysia', 'KL')).toBe('correct');
+    expect(check(EN, 'capital', 'united-states', 'DC')).toBe('correct');
+  });
+  it('accepts the first part of two-part island states, confirmed', () => {
+    expect(check(EN, 'flag', 'trinidad-and-tobago', 'Trinidad')).toBe('correct-ambiguous');
+    expect(check(EN, 'flag', 'antigua-and-barbuda', 'Antigua.')).toBe('correct');
+    expect(check(EN, 'flag', 'saint-kitts-and-nevis', 'St Kitts.')).toBe('correct');
+    expect(check(PT, 'flag', 'saint-vincent-and-the-grenadines', 'São Vicente.')).toBe('correct');
+    expect(check(PT, 'flag', 'sao-tome-and-principe', 'São Tomé.')).toBe('correct');
+  });
+  it('accepts the country name for its capital city', () => {
+    expect(check(EN, 'capital', 'mexico', 'Mexico')).toBe('correct-ambiguous');
+    expect(check(PT, 'capital', 'mexico', 'México.')).toBe('correct');
+  });
+  it('keeps abbreviations to their locale', () => {
+    expect(check(PT, 'flag', 'northern-mariana-islands', 'NMI')).toBe('none');
   });
 });

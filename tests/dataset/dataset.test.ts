@@ -6,7 +6,7 @@ import { ENTITIES } from '@/data/dataset';
 import en from '@/data/generated/i18n/en.json';
 import pt from '@/data/generated/i18n/pt-BR.json';
 import type { LocaleData } from '@/data/types';
-import { normalizeAnswer } from '@/domain/normalize';
+import { compactAnswer, compactForms, normalizeAnswer } from '@/domain/normalize';
 import { entityNames, capitalNames, PrefixIndex } from '@/domain/answers';
 import { eligibleEntities } from '@/domain/config';
 import { LOCALE_FLAG } from '@/i18n/locales';
@@ -89,11 +89,11 @@ describe.each(Object.entries(LOCALES))('idioma %s', (_, loc) => {
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
-  it('no accepted name belongs to two entities', () => {
+  it('no accepted name belongs to two entities, with or without spaces', () => {
     const owner = new Map<string, string>();
     const conflicts: string[] = [];
     for (const e of ENTITIES) {
-      for (const n of new Set(entityNames(loc, e.id).map(normalizeAnswer))) {
+      for (const n of new Set(entityNames(loc, e.id).flatMap(compactForms))) {
         const o = owner.get(n);
         if (o && o !== e.id) conflicts.push(`"${n}": ${o} × ${e.id}`);
         owner.set(n, e.id);
@@ -119,7 +119,7 @@ describe.each(Object.entries(LOCALES))('idioma %s', (_, loc) => {
   it('lists ambiguous prefixes (informational)', () => {
     const index = PrefixIndex.forMode('flag', loc, ENTITIES);
     const amb = ENTITIES.flatMap((e) => {
-      return [...new Set(entityNames(loc, e.id).map(normalizeAnswer))].filter((n) => {
+      return [...new Set(entityNames(loc, e.id).map(compactAnswer))].filter((n) => {
         return index.isStrictPrefix(n);
       });
     });

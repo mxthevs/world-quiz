@@ -179,8 +179,8 @@ MT|capital|Valletta||Valeta|Valletta
 MU|capital|Port Louis|||
 MV|capital|Malé|||
 MW|capital|Lilongwe|||
-MX|capital|Mexico City|Ciudad de México;CDMX|Cidade do México|Ciudad de México;CDMX
-MY|capital|Kuala Lumpur|||
+MX|capital|Mexico City|Ciudad de México;CDMX;Mexico|Cidade do México|Ciudad de México;CDMX;México
+MY|capital|Kuala Lumpur|KL||KL
 MY|administrative|Putrajaya|||
 MZ|capital|Maputo|||
 NA|capital|Windhoek|||
@@ -256,7 +256,7 @@ TW|capital|Taipei||Taipé|Taipei;Taibei
 TZ|capital|Dodoma|||
 UA|capital|Kyiv|Kiev|Kiev|Kyiv;Quieve
 UG|capital|Kampala||Campala|Kampala
-US|capital|Washington, D.C.|Washington;Washington DC;Washington D.C.|Washington, D.C.|Washington;Washington DC
+US|capital|Washington, D.C.|Washington;Washington DC;Washington D.C.;DC|Washington, D.C.|Washington;Washington DC;DC
 UY|capital|Montevideo||Montevidéu|Montevideo
 UZ|capital|Tashkent|Toshkent|Tashkent|Tasquente;Toshkent
 VA|capital|Vatican City|Vatican|Cidade do Vaticano|Vaticano
