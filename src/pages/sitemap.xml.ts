@@ -8,9 +8,14 @@ import { routes } from '@/i18n/routes';
 
 type Alternates = Record<Locale, string>;
 
-const escapeXml = (s: string) => {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const XML_ENTITIES: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&apos;',
 };
+const escapeXml = (s: string) => s.replace(/[&<>"']/g, (c) => XML_ENTITIES[c]!);
 
 function pages(): Alternates[] {
   const perLocale = (path: (l: Locale) => string) => {
