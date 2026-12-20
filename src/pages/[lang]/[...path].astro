@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import CountryDetails from '@/components/CountryDetails.astro';
 import CountryBrowser, { type BrowserItem } from '@/features/countries/CountryBrowser';
 import HistoryApp from '@/features/history/HistoryApp';
-import { ENTITIES, flagUrl } from '@/data/dataset';
+import { ENTITIES, flagUrl, getEntity } from '@/data/dataset';
 import { localeData } from '@/data/static';
 import { normalizeAnswer } from '@/domain/normalize';
 import { LOCALES, PATH_PREFIX, SEGMENTS, t, type Locale } from '@/i18n';
@@ -68,22 +68,42 @@ if (page.kind === 'countries') {
   });
 }
 
-const entityName = page.kind === 'country' ? loc.entities[page.id]!.name : '';
+const entity = page.kind === 'country' ? getEntity(page.id) : undefined;
+const names = page.kind === 'country' ? loc.entities[page.id]! : undefined;
 const title =
   page.kind === 'countries'
     ? m.countries.title
     : page.kind === 'history'
       ? m.history.title
-      : entityName;
+      : m.seo.countryTitle(names!.name);
 const active = page.kind === 'history' ? 'history' : 'countries';
 const ogImage =
   page.kind === 'country' ? withBase(`/og/${PATH_PREFIX[locale]}/${page.id}.png`) : undefined;
 const description =
   page.kind === 'countries'
     ? m.countries.intro(ENTITIES.length)
-    : page.kind === 'country'
-      ? loc.entities[page.id]!.officialName
+    : entity && names
+      ? m.seo.countryDescription({
+          name: names.name,
+          region:
+            (entity.subregion && loc.subregions[entity.subregion]) || m.regions[entity.continent],
+          capital: entity.capitals[0] && names.capitals[entity.capitals[0].id]?.name,
+        })
       : undefined;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const jsonLd =
+  page.kind === 'country' && names
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { name: m.app.name, item: abs(routes.home(locale)) },
+            { name: m.countries.title, item: abs(routes.countries(locale)) },
+            { name: names.name, item: abs(routes.country(locale, names.slug)) },
+          ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+        },
+      ]
+    : undefined;
 ---
 
 <BaseLayout
@@ -93,6 +113,9 @@ const description =
   alternates={alternates}
   active={active}
   ogImage={ogImage}
+  ogImageAlt={names && m.details.flagAlt(names.name)}
+  noindex={page.kind === 'history'}
+  jsonLd={jsonLd}
 >
   {page.kind === 'countries' && (
     <div class="pt-6 sm:pt-10 grid gap-6">
