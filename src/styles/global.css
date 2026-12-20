@@ -62,6 +62,33 @@
 }
 
 @layer components {
+  /*
+   * Shared controls, used by both Astro components and React islands. They
+   * set shape, color and states only: each use adds its own size (padding,
+   * text size), and utilities on the element override these.
+   */
+
+  /* Main call to action. */
+  .btn-primary {
+    @apply rounded-xl bg-ocean font-display font-extrabold text-paper hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* Outlined secondary action, same states as unselected options. */
+  .btn-secondary {
+    @apply rounded-xl border-2 border-line font-bold text-muted transition-colors hover:border-muted hover:text-ink;
+  }
+  /* Borderless action: header links, menu triggers, menu items, game controls. */
+  .btn-ghost {
+    @apply rounded-lg text-muted hover:bg-panel hover:text-ink;
+  }
+  /* Text inputs and selects. */
+  .field {
+    @apply rounded-lg border border-line bg-paper text-ink focus:border-ocean focus:outline-none;
+  }
+  /* Floating panel anchored to a trigger, framed like a field. */
+  .popover {
+    @apply rounded-xl border border-line bg-paper p-1;
+  }
+
   /* Map board: the stage for questions and detail images. */
   .plate {
     position: relative;

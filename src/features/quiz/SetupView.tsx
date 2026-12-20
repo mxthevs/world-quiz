@@ -169,7 +169,7 @@ export function SetupView({ m, config, onChange, onStart, best, ready }: Props) 
           <button
             type="submit"
             disabled={pool === 0 || !ready}
-            className="rounded-xl bg-ocean px-8 py-3.5 font-display text-xl font-extrabold text-paper hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-primary px-8 py-3.5 text-xl"
           >
             {m.setup.start}
           </button>

@@ -228,12 +228,12 @@ export function PlayView({
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="done"
-            className="min-w-0 flex-1 rounded-xl border-2 border-line bg-paper px-4 py-3 text-xl focus:border-ocean focus:outline-none sm:text-2xl"
+            className="field min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-xl sm:text-2xl"
           />
           <button
             type="button"
             onClick={skip}
-            className="flex shrink-0 items-center gap-2 rounded-xl border-2 border-line px-4 font-bold text-muted hover:border-muted hover:text-ink sm:px-5"
+            className="btn-secondary flex shrink-0 items-center gap-2 px-4 sm:px-5"
           >
             {m.game.skip} <kbd className="hidden sm:inline">Esc</kbd>
           </button>
@@ -254,23 +254,15 @@ export function PlayView({
         <button
           type="button"
           onClick={onToggleSound}
-          className="rounded-lg px-2 py-1 hover:bg-panel hover:text-ink"
+          className="btn-ghost px-2 py-1"
           aria-pressed={sound}
         >
           {sound ? m.nav.soundOn : m.nav.soundOff}
         </button>
-        <button
-          type="button"
-          onClick={onRestart}
-          className="ml-auto rounded-lg px-2 py-1 hover:bg-panel hover:text-ink"
-        >
+        <button type="button" onClick={onRestart} className="btn-ghost ml-auto px-2 py-1">
           {m.game.restart}
         </button>
-        <button
-          type="button"
-          onClick={onQuit}
-          className="rounded-lg px-2 py-1 hover:bg-panel hover:text-ink"
-        >
+        <button type="button" onClick={onQuit} className="btn-ghost px-2 py-1">
           {m.game.quit}
         </button>
       </div>

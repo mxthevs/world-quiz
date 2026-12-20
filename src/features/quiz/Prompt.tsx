@@ -27,7 +27,7 @@ export function Prompt({ mode, id, loc, m }: Props) {
 }
 
 const FLAG_CLASS =
-  'enter relative z-10 max-h-[78%] max-w-[82%] w-auto h-auto rounded-md shadow-[0_0_0_1px_var(--color-line)]';
+  'enter relative z-10 max-h-[78%] max-w-[82%] w-auto h-auto rounded-md ring-1 ring-line';
 
 /**
  * Shows the very <img> pre-decoded by the assets module, inserted before

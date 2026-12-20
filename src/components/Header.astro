@@ -32,10 +32,7 @@ const links = [
         <a
           href={l.href}
           aria-current={active === l.key ? 'page' : undefined}
-          class:list={[
-            'px-2 sm:px-2.5 py-1.5 rounded-lg hover:bg-panel',
-            active === l.key ? 'font-bold text-ink' : 'text-muted',
-          ]}
+          class:list={['btn-ghost px-2 sm:px-2.5 py-1.5', active === l.key && 'font-bold text-ink']}
         >
           {l.label}
         </a>
@@ -46,7 +43,7 @@ const links = [
       <button
         type="button"
         id="theme-toggle"
-        class="p-2 rounded-lg text-muted hover:bg-panel hover:text-ink"
+        class="btn-ghost p-2"
         data-label-dark={m.nav.themeToDark}
         data-label-light={m.nav.themeToLight}
         aria-label={m.nav.themeToDark}
