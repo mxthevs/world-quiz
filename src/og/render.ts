@@ -173,16 +173,28 @@ export async function renderEntityCard(opts: {
   );
 }
 
-export async function renderHomeCard(opts: { title: string; subtitle: string }): Promise<Buffer> {
+export async function renderHomeCard(opts: {
+  title: string;
+  subtitle: string;
+  flagFiles: readonly string[];
+}): Promise<Buffer> {
+  const flag = (file: string) => {
+    return h(
+      'img',
+      { width: 112, height: 84, borderRadius: 8, boxShadow: '0 0 0 2px #e4e4e7' },
+      undefined,
+      { src: svgDataUri(file), width: 112, height: 84 },
+    );
+  };
   return toPng(
     frame([
       wordmark(),
-      h('div', { display: 'flex', flexDirection: 'column', gap: 20 }, [
+      h('div', { display: 'flex', flexDirection: 'column', gap: 16 }, [
         h(
           'div',
           {
             fontFamily: 'Bricolage',
-            fontSize: 84,
+            fontSize: 72,
             fontWeight: 800,
             lineHeight: 1.02,
             letterSpacing: -2,
@@ -190,8 +202,9 @@ export async function renderHomeCard(opts: { title: string; subtitle: string }):
           },
           opts.title,
         ),
-        h('div', { fontSize: 32, color: MUTED, maxWidth: 900 }, opts.subtitle),
+        h('div', { fontSize: 30, color: MUTED, maxWidth: 1000 }, opts.subtitle),
       ]),
+      h('div', { display: 'flex', gap: 20 }, opts.flagFiles.map(flag)),
     ]),
   );
 }

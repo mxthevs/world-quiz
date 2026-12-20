@@ -1,7 +1,8 @@
 ---
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
-import { t, type Locale, LOCALES, PATH_PREFIX } from '@/i18n';
+import SeoHead from '@/components/SeoHead.astro';
+import { t, type Locale } from '@/i18n';
 import { withBase } from '@/i18n/routes';
 
 interface Props {
@@ -11,17 +12,19 @@ interface Props {
   /** Equivalent path of this page in each locale (for hreflang and the switcher). */
   alternates: Partial<Record<Locale, string>>;
   ogImage?: string;
+  ogImageAlt?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+  /** Structured data (JSON-LD). */
+  jsonLd?: readonly Record<string, unknown>[];
   active?: 'play' | 'countries' | 'history';
 }
 
-const { locale, title, description, alternates, ogImage, active } = Astro.props;
+const { locale, title, description, alternates, ogImage, ogImageAlt, noindex, jsonLd, active } =
+  Astro.props;
 const m = t(locale);
-const fullTitle = title ? `${title} | ${m.app.name}` : `${m.app.name}: ${m.app.tagline}`;
-const desc = description ?? m.app.description;
-const site = Astro.site ?? new URL('http://localhost:4321');
-const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title ? `${title} | ${m.app.name}` : m.seo.homeTitle;
 const repoUrl = import.meta.env.PUBLIC_REPO_URL as string | undefined;
-const og = new URL(ogImage ?? withBase(`/og/${PATH_PREFIX[locale]}.png`), site).href;
 ---
 
 <!doctype html>
@@ -29,22 +32,17 @@ const og = new URL(ogImage ?? withBase(`/og/${PATH_PREFIX[locale]}.png`), site).
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    {LOCALES.filter((l) => alternates[l]).map((l) => (
-      <link rel="alternate" hreflang={l} href={new URL(alternates[l]!, site).href} />
-    ))}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={m.app.name} />
-    <meta property="og:title" content={title ?? m.app.name} />
-    <meta property="og:description" content={desc} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={og} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={locale.replace('-', '_')} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <SeoHead
+      locale={locale}
+      title={fullTitle}
+      ogTitle={title ?? fullTitle}
+      description={description ?? m.app.description}
+      alternates={alternates}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />

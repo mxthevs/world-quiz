@@ -7,6 +7,15 @@ const ptBR: Messages = {
     description:
       'Quizzes rápidos de geografia: acerte países pela bandeira, pela silhueta e pela capital. Supere seus próprios recordes, sem precisar de conta.',
   },
+  seo: {
+    cardSubtitle: 'Bandeiras, silhuetas e capitais. Grátis e sem precisar de conta.',
+    homeTitle: 'World Quiz: adivinhe países pela bandeira, silhueta e capital',
+    countryTitle: (name: string) => `${name}: bandeira, capital e curiosidades`,
+    countryDescription: (f: { name: string; region: string; capital?: string }) => {
+      const capital = f.capital ? `a capital (${f.capital}), ` : '';
+      return `${f.name} (${f.region}): veja a bandeira, o formato, ${capital}os idiomas, a moeda e outros dados. Depois, teste seus conhecimentos em um quiz de geografia grátis.`;
+    },
+  },
   nav: {
     play: 'Jogar',
     countries: 'Países',

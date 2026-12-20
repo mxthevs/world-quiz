@@ -8,6 +8,17 @@ const en = {
     description:
       'Fast geography quizzes: guess countries by flag, silhouette and capital. Beat your own records — no account needed.',
   },
+  seo: {
+    /** Subtitle of the home preview image. */
+    cardSubtitle: 'Flags, silhouettes and capitals. Free, no account needed.',
+    homeTitle: 'World Quiz: Guess Countries by Flag, Silhouette and Capital',
+    countryTitle: (name: string) => `${name}: Flag, Capital and Facts`,
+    /** Meta description of a country page; `region` is the subregion or continent. */
+    countryDescription: (f: { name: string; region: string; capital?: string }) => {
+      const capital = f.capital ? `capital (${f.capital}), ` : '';
+      return `${f.name} (${f.region}): see its flag, shape, ${capital}languages, currency and more facts. Then test yourself in a free geography quiz.`;
+    },
+  },
   nav: {
     play: 'Play',
     countries: 'Countries',

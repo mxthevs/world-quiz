@@ -1,0 +1,79 @@
+---
+// Search and social metadata shared by every page: description, canonical,
+// hreflang alternates, Open Graph, Twitter card, robots and JSON-LD.
+import { DEFAULT_LOCALE, LOCALES, PATH_PREFIX, t, type Locale } from '@/i18n';
+import { withBase } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+  /** Full document title. */
+  title: string;
+  /** Title for social cards (defaults to `title`). */
+  ogTitle?: string;
+  description: string;
+  /** Path of the canonical URL (defaults to the current path). */
+  canonicalPath?: string;
+  /** Equivalent path of this page in each locale. */
+  alternates: Partial<Record<Locale, string>>;
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Keep the page out of search results (user-specific or error pages). */
+  noindex?: boolean;
+  /** Structured data objects, serialized as JSON-LD. */
+  jsonLd?: readonly Record<string, unknown>[];
+}
+
+const {
+  locale,
+  title,
+  ogTitle,
+  description,
+  canonicalPath,
+  alternates,
+  ogImage,
+  ogImageAlt,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+const m = t(locale);
+const site = Astro.site ?? new URL('http://localhost:4321');
+const abs = (path: string) => new URL(path, site).href;
+const canonical = abs(canonicalPath ?? Astro.url.pathname);
+const og = abs(ogImage ?? withBase(`/og/${PATH_PREFIX[locale]}.png`));
+const xDefault = alternates[DEFAULT_LOCALE];
+// Open Graph wants language_TERRITORY.
+const OG_LOCALE: Record<Locale, string> = { en: 'en_US', 'pt-BR': 'pt_BR' };
+const ogLocale = (l: Locale) => OG_LOCALE[l];
+// Escape "<" so a value can never close the script element.
+const serialize = (data: Record<string, unknown>) => {
+  return JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c');
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+{!noindex &&
+  LOCALES.filter((l) => alternates[l]).map((l) => (
+    <link rel="alternate" hreflang={l} href={abs(alternates[l]!)} />
+  ))}
+{!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={abs(xDefault)} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={m.app.name} />
+<meta property="og:title" content={ogTitle ?? title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt ?? m.app.tagline} />
+<meta property="og:locale" content={ogLocale(locale)} />
+{LOCALES.filter((l) => l !== locale && alternates[l]).map((l) => (
+  <meta property="og:locale:alternate" content={ogLocale(l)} />
+))}
+<meta name="twitter:card" content="summary_large_image" />
+{jsonLd.map((data) => (
+  <script type="application/ld+json" set:html={serialize(data)} />
+))}

@@ -72,14 +72,21 @@ The `v1` prefix allows migrating the format later without losing data.
 
 ## Routes
 
-| Route                                         | Page                                                   |
-| --------------------------------------------- | ------------------------------------------------------ |
-| `/`                                           | Redirects to the saved locale or the browser's         |
-| `/pt/`, `/en/`                                | Quiz                                                   |
-| `/pt/paises/`, `/en/countries/`               | List with search and filters (filters live in the URL) |
-| `/pt/paises/<slug>/`, `/en/countries/<slug>/` | Details, with its own preview image                    |
-| `/pt/historico/`, `/en/history/`              | Records, most skipped entities and recent games        |
-| `/og/<lang>/<id>.png`                         | Preview image (generated at build time)                |
+| Route                                         | Page                                                                                           |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/`                                           | Redirects to the saved locale or the browser's; carries the English home metadata for crawlers |
+| `/pt/`, `/en/`                                | Quiz                                                                                           |
+| `/pt/paises/`, `/en/countries/`               | List with search and filters (filters live in the URL)                                         |
+| `/pt/paises/<slug>/`, `/en/countries/<slug>/` | Details, with its own preview image                                                            |
+| `/pt/historico/`, `/en/history/`              | Records, most skipped entities and recent games                                                |
+| `/og/<lang>/<id>.png`                         | Preview image (generated at build time)                                                        |
+| `/sitemap.xml`, `/robots.txt`                 | Indexable pages with hreflang alternates; sitemap link                                         |
+
+## Search and social metadata
+
+`src/components/SeoHead.astro` writes the `<head>` metadata of every page: title, description, canonical URL, `hreflang` alternates (with `x-default` pointing to English), Open Graph and Twitter card tags, and JSON-LD (`WebSite` on the home, `BreadcrumbList` on country pages). Titles and descriptions are localized in the `seo` section of `src/i18n/messages/`. The history and 404 pages are `noindex` and stay out of the sitemap.
+
+Crawlers read `robots.txt` only at the root of a host, so on a project site (`https://<user>.github.io/<repo>/`) submit `sitemap.xml` in the search engines' webmaster tools instead.
 
 ## How to extend
 

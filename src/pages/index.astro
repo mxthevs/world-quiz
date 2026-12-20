@@ -1,8 +1,12 @@
 ---
 // Root: redirects to the saved locale or the browser's.
-import { LOCALES, LOCALE_LABEL, PATH_PREFIX, DEFAULT_LOCALE } from '@/i18n';
+// Crawlers and link previews do not run the redirect, so it carries the full
+// metadata of the default locale's home, which is its canonical URL.
+import SeoHead from '@/components/SeoHead.astro';
+import { LOCALES, LOCALE_LABEL, PATH_PREFIX, DEFAULT_LOCALE, t } from '@/i18n';
 import { routes } from '@/i18n/routes';
 const prefixes = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
+const m = t(DEFAULT_LOCALE);
 ---
 
 <!doctype html>
@@ -10,11 +14,13 @@ const prefixes = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>World Quiz</title>
-    <link rel="canonical" href={new URL(routes.home(DEFAULT_LOCALE), Astro.site).href} />
-    {LOCALES.map((l) => (
-      <link rel="alternate" hreflang={l} href={new URL(prefixes[l]!, Astro.site).href} />
-    ))}
+    <SeoHead
+      locale={DEFAULT_LOCALE}
+      title={m.seo.homeTitle}
+      description={m.app.description}
+      canonicalPath={routes.home(DEFAULT_LOCALE)}
+      alternates={prefixes}
+    />
     <script is:inline define:vars={{ prefixes }}>
       var target = prefixes.en;
       try {

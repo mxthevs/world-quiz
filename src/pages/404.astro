@@ -5,7 +5,7 @@ import { routes } from '@/i18n/routes';
 const alternates = Object.fromEntries(LOCALES.map((l) => [l, routes.home(l)]));
 ---
 
-<BaseLayout locale="en" title={t('en').notFound.title} alternates={alternates}>
+<BaseLayout locale="en" title={t('en').notFound.title} alternates={alternates} noindex>
   <div class="pt-16 grid gap-10">
     {LOCALES.map((l) => (
       <section lang={l} class="grid gap-3">
