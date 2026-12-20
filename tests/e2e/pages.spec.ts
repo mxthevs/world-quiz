@@ -64,6 +64,25 @@ test('dark theme persists across pages', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
+test('follows the system color scheme until the user picks a theme', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto('/en/');
+  const html = page.locator('html');
+  await expect(html).toHaveClass(/dark/);
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).not.toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveClass(/dark/);
+  // An explicit choice wins over the system preference, across pages.
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(html).not.toHaveClass(/dark/);
+  await page.goto('/en/countries/');
+  await expect(html).not.toHaveClass(/dark/);
+  await ctx.close();
+});
+
 for (const path of ['/pt/', '/en/countries/', '/pt/paises/brasil/', '/en/history/']) {
   test(`accessibility (axe) ${path}`, async ({ page }) => {
     await page.goto(path);
