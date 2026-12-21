@@ -115,10 +115,16 @@ class LocatorMap {
       this.view = view;
       this.engine = engine;
       engine.onViewChange((s) => this.onViewChange(s));
+      // The theme may have changed while the map loaded.
+      engine.setColors(readColors());
       this.watchTheme();
       this.setStatus('');
+      // A view picked while the map loaded is applied now.
+      const picked = this.variant;
+      this.variant = variant;
       this.root.dataset.view = variant;
       this.root.dataset.state = 'ready';
+      if (picked !== variant) void this.switchTo(picked);
     } catch {
       if (token !== this.loadToken) return;
       this.stage.replaceChildren();
@@ -149,6 +155,8 @@ class LocatorMap {
       return;
     }
     const token = ++this.loadToken;
+    // Cleared first, so a repeated failure is announced again.
+    this.setStatus('');
     try {
       const target = await this.targetFor(variant, this.view);
       if (token !== this.loadToken) return;

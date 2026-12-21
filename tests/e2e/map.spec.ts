@@ -215,3 +215,57 @@ test('the wheel scrolls the page unless Ctrl is held', async ({ page }) => {
   await page.keyboard.up('Control');
   await expect.poll(() => zoomOf(page)).toBeGreaterThan(1.2);
 });
+
+test('a view picked while the map loads is shown once it is ready', async ({ page }) => {
+  await page.route('**/maps/ukraine.json', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/en/countries/ukraine/');
+  const map = page.locator('[data-map]');
+  await map.scrollIntoViewIfNeeded();
+  await expect(map.getByText('Loading map…')).toBeVisible();
+  await page.getByText('As claimed by Ukraine').click();
+  await expect(map).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+  await expect(map).toHaveAttribute('data-view', 'claim');
+  await expect(map.getByRole('radio', { name: 'As claimed by Ukraine' })).toBeChecked();
+});
+
+test('a claim view that loads on a second try clears its error', async ({ page }) => {
+  await page.route('**/maps/ukraine.claim.json', (route) => route.abort(), { times: 1 });
+  const map = await openMap(page, '/en/countries/ukraine/');
+  const status = map.locator('[data-map-status]');
+  await page.getByText('As claimed by Ukraine').click();
+  await expect(status).toHaveText('This view could not be loaded.');
+  await page.getByText('As claimed by Ukraine').click();
+  await expect(map).toHaveAttribute('data-view', 'claim');
+  await expect(status).toHaveText('');
+});
+
+test('tiles that fail to load leave the rest of the map working', async ({ page }) => {
+  await page.route('**/maps/tiles/**', (route) => route.abort());
+  const map = await openMap(page, '/en/countries/ireland/');
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible();
+  await expect(map.getByText('The map could not be loaded.')).toHaveCount(0);
+});
+
+test('Ctrl + wheel stops at the same zoom-out limit as the buttons', async ({ page }) => {
+  await openMap(page, '/en/countries/norway/');
+  const stage = page.locator('[data-map-stage]');
+  await stage.focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.press('-');
+  const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  await expect(zoomOut).toBeDisabled({ timeout: 10_000 });
+  await page.waitForTimeout(500);
+  const limit = await zoomOf(page);
+
+  const box = (await stage.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.keyboard.down('Control');
+  for (let i = 0; i < 5; i++) await page.mouse.wheel(0, 400);
+  await page.keyboard.up('Control');
+  await page.waitForTimeout(800);
+  expect(await zoomOf(page)).toBeGreaterThan(limit * 0.95);
+  await expect(zoomOut).toBeDisabled();
+});

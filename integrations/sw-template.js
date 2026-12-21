@@ -85,7 +85,15 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => {
-          return caches.match(req, { ignoreSearch: true }).then((hit) => hit ?? Response.error());
+          return caches.match(req, { ignoreSearch: true }).then((hit) => {
+            if (hit) return hit;
+            // Offline, a tile never seen online is drawn empty (the pipeline writes no file for
+            // open-sea tiles, so map libraries treat a 404 as "nothing here").
+            if (url.pathname.startsWith(`${BASE}maps/tiles/`)) {
+              return new Response(null, { status: 404 });
+            }
+            return Response.error();
+          });
         }),
     );
     return;

@@ -13,6 +13,7 @@
 import type { Feature, FeatureCollection, LineString, Point } from 'geojson';
 import {
   Map as MapLibreMap,
+  type LngLat,
   setWorkerUrl,
   type ExpressionSpecification,
   type FilterSpecification,
@@ -236,50 +237,74 @@ class MapLibreEngine implements MapEngine {
   private readonly view: EntityView;
   private readonly reducedMotion: boolean;
   private startZoom = 0;
-  /** Zoom a button or key animation is heading to, so quick presses add up. */
-  private zoomTarget: number | null = null;
+  /** Where a button or key animation is heading, so quick presses add up. */
+  private pending: { center: LngLat; zoom: number } | null = null;
   private listeners: ((state: ViewState) => void)[] = [];
 
   constructor(map: MapLibreMap, options: MapOptions) {
     this.map = map;
     this.view = options.view;
     this.reducedMotion = options.reducedMotion;
-    const [, lat] = this.view.center;
-    const { min, max } = this.limits(lat);
-    const { clientWidth: w, clientHeight: h } = map.getContainer();
-    // spanKm is the width of a 4:3 view: in a wider frame, the height sets the scale.
-    const start = zoomFor(Math.min(w, (h * 4) / 3), this.view.spanKm, lat);
-    this.startZoom = Math.min(Math.max(start, min), max);
+    this.startZoom = this.fitStart();
     this.applyLimits();
     map.on('move', () => this.update());
     // The animation ended or a gesture took over: the next step starts from where the map is.
     map.on('moveend', () => {
-      this.zoomTarget = null;
+      this.pending = null;
     });
-    map.on('resize', () => this.update());
+    // A new frame size (phone rotated, window resized) needs a new starting zoom: the view keeps
+    // its zoom relative to the start, and reset fits the entity again.
+    map.on('resize', () => {
+      const start = this.fitStart();
+      const shift = start - this.startZoom;
+      this.startZoom = start;
+      this.pending = null;
+      this.applyLimits();
+      if (Math.abs(shift) > 1e-6) map.jumpTo({ zoom: map.getZoom() + shift });
+      else this.update();
+    });
+  }
+
+  private size() {
+    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+    return { w: Math.max(w, 1), h: Math.max(h, 1) };
+  }
+
+  /** Zoom that fits the starting view in the frame as it is now. */
+  private fitStart() {
+    const { w, h } = this.size();
+    const lat = this.view.center[1];
+    // spanKm is the width of a 4:3 view: in a wider frame, the height sets the scale.
+    const start = zoomFor(Math.min(w, (h * 4) / 3), this.view.spanKm, lat);
+    return Math.min(Math.max(start, this.minZoomAt(lat)), this.maxZoomAt(lat));
   }
 
   /**
-   * Zoom limits for a view centered at latitude `lat`: fully zoomed out, the whole globe fits the
-   * frame; fully zoomed in, the view is minSpanKm across. Both move with the center, because the
-   * zoom scale does (pxPerKmAtZ0).
+   * Fully zoomed out, the whole globe fits the frame, for a view centered at the equator. MapLibre
+   * lowers this minimum by itself away from the equator (on the globe, zoom follows the Mercator
+   * scale at the center), so the globe keeps its size on screen: it is given this value as is.
    */
-  private limits(lat: number) {
-    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
-    const side = Math.max(Math.min(w, h), 1);
+  private equatorMinZoom() {
+    const { w, h } = this.size();
     // The globe's diameter is 2^zoom · TILE_PX / π pixels at the equator.
-    // MapLibre's lowest zoom is -2: around the poles, the globe can be a little bigger.
-    const min = Math.max(
-      zoomFor((GLOBE_FILL * side * Math.PI) / TILE_PX, EARTH_KM / TILE_PX, lat),
-      MIN_ZOOM,
-    );
-    const max = Math.max(zoomFor(side, this.view.minSpanKm, lat), min);
-    return { min, max };
+    const z = zoomFor((GLOBE_FILL * Math.min(w, h) * Math.PI) / TILE_PX, EARTH_KM / TILE_PX, 0);
+    return Math.max(z, MIN_ZOOM);
   }
 
-  /** Follows the center's latitude, so the globe keeps its size on screen when zoomed out. */
+  /** The lowest zoom MapLibre allows for a view centered at latitude `lat`. */
+  private minZoomAt(lat: number) {
+    return this.equatorMinZoom() + Math.log2(TILE_PX / EARTH_KM / pxPerKmAtZ0(lat));
+  }
+
+  /** Fully zoomed in, the view is minSpanKm across; the zoom for that follows the latitude. */
+  private maxZoomAt(lat: number) {
+    const { w, h } = this.size();
+    return Math.max(zoomFor(Math.min(w, h), this.view.minSpanKm, lat), this.minZoomAt(lat));
+  }
+
   private applyLimits() {
-    const { min, max } = this.limits(this.map.getCenter().lat);
+    const min = this.equatorMinZoom();
+    const max = this.maxZoomAt(this.map.getCenter().lat);
     const map = this.map;
     if (Math.abs(map.getMinZoom() - min) < 1e-6 && Math.abs(map.getMaxZoom() - max) < 1e-6) return;
     // MapLibre refuses a minimum above the current maximum (and the reverse): order the updates.
@@ -303,7 +328,7 @@ class MapLibreEngine implements MapEngine {
     const state: ViewState = {
       zoom: 2 ** (z - this.startZoom),
       canZoomIn: z < this.map.getMaxZoom() - 1e-3,
-      canZoomOut: z > this.map.getMinZoom() + 1e-3,
+      canZoomOut: z > this.minZoomAt(this.map.getCenter().lat) + 1e-3,
     };
     for (const l of this.listeners) l(state);
   }
@@ -330,19 +355,30 @@ class MapLibreEngine implements MapEngine {
     ]);
   }
 
+  /** Animates to a camera, from where the running button or key animation is heading. */
+  private go(change: { center?: LngLat; zoom?: number }) {
+    const next = {
+      center: change.center ?? this.pending?.center ?? this.map.getCenter(),
+      zoom: change.zoom ?? this.pending?.zoom ?? this.map.getZoom(),
+    };
+    this.map.easeTo({ ...next, duration: this.reducedMotion ? 0 : ANIMATION_MS });
+    // After easeTo: interrupting the previous animation fires its moveend, which clears pending.
+    this.pending = next;
+  }
+
   zoomBy(factor: number) {
-    const from = this.zoomTarget ?? this.map.getZoom();
+    const lat = (this.pending?.center ?? this.map.getCenter()).lat;
+    const from = this.pending?.zoom ?? this.map.getZoom();
     const zoom = Math.min(
-      Math.max(from + Math.log2(factor), this.map.getMinZoom()),
-      this.map.getMaxZoom(),
+      Math.max(from + Math.log2(factor), this.minZoomAt(lat)),
+      this.maxZoomAt(lat),
     );
-    this.map.easeTo({ zoom, duration: this.reducedMotion ? 0 : ANIMATION_MS });
-    // After easeTo: interrupting the previous animation fires its moveend, which clears the target.
-    this.zoomTarget = zoom;
+    this.go({ zoom });
   }
 
   panBy(dx: number, dy: number) {
-    this.map.panBy([dx, dy], { duration: this.reducedMotion ? 0 : ANIMATION_MS });
+    const from = this.map.project(this.pending?.center ?? this.map.getCenter());
+    this.go({ center: this.map.unproject([from.x + dx, from.y + dy]) });
   }
 
   reset() {
@@ -447,7 +483,8 @@ export function createMapLibreEngine(options: MapOptions): Promise<MapEngine> {
       });
     });
     map.on('error', (e) => {
-      if (settled) return;
+      // A tile that fails (offline, a server hiccup) stays empty; the rest of the map still works.
+      if (settled || 'tile' in e) return;
       settled = true;
       map.remove();
       container.remove();
