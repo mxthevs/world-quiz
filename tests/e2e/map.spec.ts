@@ -46,19 +46,21 @@ test('map zooms with the buttons and the keyboard, and resets', async ({ page })
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await expect.poll(() => zoomOf(page)).toBeGreaterThan(1.5);
 
+  // Quick presses add up, even while the previous step is still animating.
   await stage.focus();
+  await page.keyboard.press('0');
+  await expect.poll(() => zoomOf(page)).toBeCloseTo(1, 1);
   await page.keyboard.press('+');
-  await expect.poll(() => zoomOf(page)).toBeGreaterThan(2.5);
+  await page.keyboard.press('+');
+  await page.keyboard.press('+');
+  await expect.poll(() => zoomOf(page)).toBeCloseTo(1.6 ** 3, 1);
   await page.keyboard.press('0');
   await expect.poll(() => zoomOf(page)).toBeCloseTo(1, 1);
 
-  // Zooming out ends at the whole globe.
+  // Zooming out ends at the whole globe: the presses add up and stop at the limit.
+  for (let i = 0; i < 10; i++) await page.keyboard.press('-');
   const zoomOut = page.getByRole('button', { name: 'Zoom out' });
-  for (let i = 0; i < 12 && (await zoomOut.getAttribute('aria-disabled')) !== 'true'; i++) {
-    await zoomOut.click();
-    await page.waitForTimeout(300);
-  }
-  await expect(zoomOut).toBeDisabled();
+  await expect(zoomOut).toBeDisabled({ timeout: 10_000 });
   expect(await zoomOf(page)).toBeLessThan(0.3);
 });
 

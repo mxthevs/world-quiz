@@ -236,6 +236,8 @@ class MapLibreEngine implements MapEngine {
   private readonly view: EntityView;
   private readonly reducedMotion: boolean;
   private startZoom = 0;
+  /** Zoom a button or key animation is heading to, so quick presses add up. */
+  private zoomTarget: number | null = null;
   private listeners: ((state: ViewState) => void)[] = [];
 
   constructor(map: MapLibreMap, options: MapOptions) {
@@ -250,6 +252,10 @@ class MapLibreEngine implements MapEngine {
     this.startZoom = Math.min(Math.max(start, min), max);
     this.applyLimits();
     map.on('move', () => this.update());
+    // The animation ended or a gesture took over: the next step starts from where the map is.
+    map.on('moveend', () => {
+      this.zoomTarget = null;
+    });
     map.on('resize', () => this.update());
   }
 
@@ -324,12 +330,15 @@ class MapLibreEngine implements MapEngine {
     ]);
   }
 
-  private ease(zoom: number) {
-    this.map.easeTo({ zoom, duration: this.reducedMotion ? 0 : ANIMATION_MS });
-  }
-
   zoomBy(factor: number) {
-    this.ease(this.map.getZoom() + Math.log2(factor));
+    const from = this.zoomTarget ?? this.map.getZoom();
+    const zoom = Math.min(
+      Math.max(from + Math.log2(factor), this.map.getMinZoom()),
+      this.map.getMaxZoom(),
+    );
+    this.map.easeTo({ zoom, duration: this.reducedMotion ? 0 : ANIMATION_MS });
+    // After easeTo: interrupting the previous animation fires its moveend, which clears the target.
+    this.zoomTarget = zoom;
   }
 
   panBy(dx: number, dy: number) {
