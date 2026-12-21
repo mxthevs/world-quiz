@@ -70,7 +70,7 @@ describe('worker API', () => {
       now: NOW,
       releaseAt: Date.parse('2027-02-11T00:00:00Z'),
     });
-    const early = (await setup().call('/api/daily/2026-12-31/flag'))!;
+    const early = (await setup().call('/api/daily/2026-12-21/flag'))!;
     expect(await early.json()).toEqual({ error: 'not-found' });
   });
 

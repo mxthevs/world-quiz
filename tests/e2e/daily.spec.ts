@@ -40,8 +40,10 @@ async function startFlag(page: Page) {
 test('before launch the home page counts down and offers free play', async ({ page }) => {
   await at(page, Date.parse('2026-12-20T10:00:00Z'));
   await page.goto('/en/');
-  await expect(page.getByText('The first daily challenge opens on January 1, 2027.')).toBeVisible();
-  await expect(page.getByRole('timer')).toHaveText(/^11 d \d+:\d\d:\d\d$/);
+  await expect(
+    page.getByText('The first daily challenge opens on December 22, 2026.'),
+  ).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveText(/^1 d \d+:\d\d:\d\d$/);
   await page.getByRole('link', { name: /Free play Pick your own/ }).click();
   await expect(page).toHaveURL(/\/en\/play\/$/);
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
@@ -63,7 +65,7 @@ test('before hydration, the pages show the right state: no mode cards before lau
     await page.goto(path);
     await expect(page.getByText('Opens in', { exact: true })).toBeVisible();
     await expect(
-      page.getByText(/The first daily challenge opens on January 1, 2027/),
+      page.getByText(/The first daily challenge opens on December 22, 2026/),
     ).toBeVisible();
     await expect(page.getByRole('list', { name: 'Challenges for this day' })).toBeHidden();
     await expect(page.getByRole('region', { name: 'Calendar' })).toBeHidden();
@@ -179,7 +181,7 @@ test('future days are not playable, from the page or the API', async ({ page, re
   });
   expect(api.status()).toBe(404);
   expect(await api.json()).toMatchObject({ error: 'not-released' });
-  await page.goto('/en/daily/2026-12-31/flag/');
+  await page.goto('/en/daily/2026-12-21/flag/');
   await expect(page.getByText('There is no daily challenge for this date.')).toBeVisible();
 });
 

@@ -11,7 +11,7 @@ import { seedFromString } from './rng';
 export const DAILY_SIZE = 10;
 
 /** Launch date: the first daily challenge. Nothing earlier exists. */
-export const DAILY_EPOCH = '2027-01-01';
+export const DAILY_EPOCH = '2026-12-22';
 
 /** Every daily challenge draws from the same pool. */
 export const DAILY_POOL = { scope: 'countries', region: 'world' } as const;
