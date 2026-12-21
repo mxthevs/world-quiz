@@ -47,6 +47,47 @@ test('before launch the home page counts down and offers free play', async ({ pa
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
 });
 
+// The server HTML of the daily pages cannot know the date or the daily URL, so
+// it holds every variant and an inline script picks one before paint. These
+// tests block the islands' JavaScript to see exactly what shows before hydration.
+async function withoutHydration(page: Page) {
+  await page.route('**/_astro/*.js', (route) => route.abort());
+}
+
+test('before hydration, the pages show the right state: no mode cards before launch', async ({
+  page,
+}) => {
+  await withoutHydration(page);
+  await at(page, Date.parse('2026-12-21T12:00:00Z'));
+  for (const path of ['/en/', '/en/daily/']) {
+    await page.goto(path);
+    await expect(page.getByText('Opens in', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText(/The first daily challenge opens on January 1, 2027/),
+    ).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Challenges for this day' })).toBeHidden();
+    await expect(page.getByRole('region', { name: 'Calendar' })).toBeHidden();
+  }
+});
+
+test('before hydration, after launch: mode cards, and a challenge URL never shows the hub', async ({
+  page,
+}) => {
+  await withoutHydration(page);
+  await at(page, NOON);
+  await page.goto('/en/');
+  await expect(page.getByRole('list', { name: 'Challenges for this day' })).toBeVisible();
+  await expect(page.getByText('Opens in', { exact: true })).toBeHidden();
+
+  await page.goto('/en/daily/');
+  await expect(page.getByRole('region', { name: 'Calendar' })).toBeVisible();
+
+  await page.goto(`/en/daily/${DAY}/flag/`);
+  await expect(page.getByRole('heading', { name: 'Daily challenge' })).toBeHidden();
+  await expect(page.getByRole('list', { name: 'Challenges for this day' })).toBeHidden();
+  await expect(page.getByRole('region', { name: 'Calendar' })).toBeHidden();
+});
+
 test('a full daily run: official result, share text, home and calendar status', async ({
   page,
   context,

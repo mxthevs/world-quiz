@@ -47,6 +47,7 @@ import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
 import { dayStatuses, nextUnplayed } from './status';
 import { useDailyClock } from './useDailyClock';
+import { cx, variant } from './variant';
 
 type Route = { date: string | null; mode: string | null };
 
@@ -94,7 +95,16 @@ export default function DailyApp({ locale }: { locale: Locale }) {
       />
     );
   }
-  return <DailyHub locale={locale} requested={route?.date ?? null} onSelect={selectDay} />;
+  if (route) return <DailyHub locale={locale} requested={route.date} onSelect={selectDay} />;
+  // Before hydration the route is unknown: an inline script has already marked
+  // whether a challenge URL is open, so a shared challenge link shows a blank
+  // page until the challenge renders, not the hub.
+  return (
+    <>
+      <div className="when-challenge" aria-busy="true" />
+      <DailyHub locale={locale} requested={null} onSelect={selectDay} className="when-hub" />
+    </>
+  );
 }
 
 // --- Hub ------------------------------------------------------------------
@@ -103,10 +113,12 @@ function DailyHub({
   locale,
   requested,
   onSelect,
+  className,
 }: {
   locale: Locale;
   requested: string | null;
   onSelect: (date: string) => void;
+  className?: string;
 }) {
   const m = t(locale);
   const repo = repository();
@@ -129,8 +141,13 @@ function DailyHub({
         : m.daily.notFound
       : null;
 
+  // Null before hydration: both variants render and CSS shows the right one.
+  const phase = clock ? (latest === null ? 'pre' : 'live') : null;
+  const pre = variant(phase, 'pre');
+  const live = variant(phase, 'live');
+
   return (
-    <div className="grid gap-8 pt-6 sm:gap-10 sm:pt-10">
+    <div className={cx('grid gap-8 pt-6 sm:gap-10 sm:pt-10', className)}>
       <header className="grid gap-3">
         <h1 className="font-display text-4xl leading-[1.05] font-extrabold sm:text-5xl">
           {m.daily.title}
@@ -147,10 +164,13 @@ function DailyHub({
         )}
       </header>
 
-      {clock && latest === null ? (
-        <NextRelease m={m} locale={locale} clock={clock} />
-      ) : (
-        <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-start">
+      {pre.show && (
+        <div className={pre.className}>
+          <NextRelease m={m} locale={locale} clock={clock} launching />
+        </div>
+      )}
+      {live.show && (
+        <div className={cx('grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-start', live.className)}>
           <div className="grid gap-8">
             <DayCards m={m} locale={locale} date={selected} statuses={statuses} />
             {selected && latest && selected !== latest && (
@@ -166,7 +186,7 @@ function DailyHub({
               </a>
             )}
             <div className="border-t border-line pt-6">
-              <NextRelease m={m} locale={locale} clock={clock} />
+              <NextRelease m={m} locale={locale} clock={clock} launching={false} />
             </div>
           </div>
           <section

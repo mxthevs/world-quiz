@@ -11,12 +11,16 @@ interface Props {
   /** Null while the day is not known yet (server render, before hydration). */
   date: string | null;
   statuses: Record<QuizMode, DayStatus> | null;
+  className?: string;
 }
 
 /** The three challenges of a day, each a link with its status. */
-export function DayCards({ m, locale, date, statuses }: Props) {
+export function DayCards({ m, locale, date, statuses, className = '' }: Props) {
   return (
-    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3" aria-label={m.daily.modesLabel}>
+    <ul
+      className={`grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3 ${className}`}
+      aria-label={m.daily.modesLabel}
+    >
       {QUIZ_MODES.map((mode) => {
         const status = statuses?.[mode] ?? null;
         const done = status?.kind === 'done' ? status.result : null;

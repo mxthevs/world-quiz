@@ -8,6 +8,7 @@ import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
 import { type DayStatus, dayStatuses } from './status';
 import { useDailyClock } from './useDailyClock';
+import { cx, variant } from './variant';
 
 /** Home page: today's three challenges first, free play second. */
 export default function DailyHome({ locale }: { locale: Locale }) {
@@ -20,7 +21,10 @@ export default function DailyHome({ locale }: { locale: Locale }) {
     if (day) setStatuses(dayStatuses(repository(), day));
   }, [day]);
 
-  const launching = clock !== null && clock.latest === null;
+  // Null before hydration: both variants render and CSS shows the right one.
+  const phase = clock ? (clock.latest === null ? 'pre' : 'live') : null;
+  const pre = variant(phase, 'pre');
+  const live = variant(phase, 'live');
 
   return (
     <div className="grid gap-8 pt-6 sm:gap-10 sm:pt-10">
@@ -34,19 +38,31 @@ export default function DailyHome({ locale }: { locale: Locale }) {
         <p className="max-w-prose text-lg text-muted">{m.daily.intro}</p>
       </header>
 
-      {!launching && <DayCards m={m} locale={locale} date={day} statuses={statuses} />}
+      {live.show && (
+        <DayCards m={m} locale={locale} date={day} statuses={statuses} className={live.className} />
+      )}
 
-      <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
-        <NextRelease m={m} locale={locale} clock={clock} />
-        {!launching && (
+      {pre.show && (
+        <div className={cx('border-t border-line pt-6', pre.className)}>
+          <NextRelease m={m} locale={locale} clock={clock} launching />
+        </div>
+      )}
+      {live.show && (
+        <div
+          className={cx(
+            'flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6',
+            live.className,
+          )}
+        >
+          <NextRelease m={m} locale={locale} clock={clock} launching={false} />
           <a
             href={routes.daily(locale)}
             className="text-ocean underline underline-offset-4 hover:opacity-80"
           >
             {m.daily.calendar}
           </a>
-        )}
-      </div>
+        </div>
+      )}
 
       <FreePlayLink m={m} locale={locale} />
     </div>

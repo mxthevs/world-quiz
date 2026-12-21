@@ -1,0 +1,30 @@
+---
+// Runs before the daily islands are painted. Their server HTML holds every
+// variant (before or after launch; on the daily page, hub or challenge), and
+// this script marks the right one on <html> so CSS hides the others until React
+// hydrates (see the `when-*` rules in src/styles/global.css). Without it, the
+// page briefly showed content for the wrong state, such as the mode cards
+// before launch. Place it before the island.
+import { DAILY_EPOCH, dayStart } from '@/domain/daily';
+
+interface Props {
+  /** The daily page's own path (routes.daily(locale)): also marks hub or challenge. */
+  hubPath?: string;
+}
+
+const { hubPath = '' } = Astro.props;
+const launchAt = dayStart(DAILY_EPOCH);
+---
+
+<script is:inline define:vars={{ launchAt, hubPath }}>
+  (function () {
+    var root = document.documentElement;
+    // The device clock: the island corrects it with the server's once hydrated.
+    root.setAttribute('data-daily-launch', Date.now() >= launchAt ? 'live' : 'pre');
+    if (hubPath && location.pathname.indexOf(hubPath) === 0) {
+      // /<daily>/<date>/<mode>/ is a challenge; /<daily>/ and /<daily>/<date>/ are the hub.
+      var rest = location.pathname.slice(hubPath.length).split('/').filter(Boolean);
+      root.setAttribute('data-daily-view', rest.length >= 2 ? 'challenge' : 'hub');
+    }
+  })();
+</script>

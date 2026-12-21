@@ -7,6 +7,7 @@ import CountryBrowser, { type BrowserItem } from '@/features/countries/CountryBr
 import HistoryApp from '@/features/history/HistoryApp';
 import QuizApp from '@/features/quiz/QuizApp';
 import DailyApp from '@/features/daily/DailyApp';
+import DailyPrepaint from '@/components/DailyPrepaint.astro';
 import { ENTITIES, flagUrl, getEntity } from '@/data/dataset';
 import { localeData } from '@/data/static';
 import { compactAnswer } from '@/domain/normalize';
@@ -139,7 +140,12 @@ const jsonLd =
   jsonLd={jsonLd}
 >
   {page.kind === 'play' && <QuizApp client:load locale={locale} />}
-  {page.kind === 'daily' && <DailyApp client:load locale={locale} />}
+  {page.kind === 'daily' && (
+    <>
+      <DailyPrepaint hubPath={routes.daily(locale)} />
+      <DailyApp client:load locale={locale} />
+    </>
+  )}
   {page.kind === 'countries' && (
     <div class="pt-6 sm:pt-10 grid gap-6">
       <header class="grid gap-2">

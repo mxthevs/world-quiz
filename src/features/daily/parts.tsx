@@ -12,12 +12,15 @@ export function NextRelease({
   m,
   locale,
   clock,
+  launching,
 }: {
   m: Messages;
   locale: Locale;
+  /** Null before hydration: the digits stay blank. */
   clock: DailyClock | null;
+  /** Before the first daily challenge: counts down to the launch. */
+  launching: boolean;
 }) {
-  const launching = clock !== null && clock.latest === null;
   return (
     <div className="grid gap-1">
       <p className="text-sm text-muted">{launching ? m.daily.launchIn : m.daily.next}</p>
@@ -25,10 +28,9 @@ export function NextRelease({
         {clock ? <Countdown target={clock.nextAt} /> : <span aria-hidden="true">&nbsp;</span>}
       </p>
       <p className="min-h-5 text-sm text-muted">
-        {clock &&
-          (launching
-            ? m.daily.launch(formatDay(locale, DAILY_EPOCH, { dateStyle: 'long' }))
-            : m.daily.nextLocal(formatLocalTime(locale, clock.nextAt)))}
+        {launching
+          ? m.daily.launch(formatDay(locale, DAILY_EPOCH, { dateStyle: 'long' }))
+          : clock && m.daily.nextLocal(formatLocalTime(locale, clock.nextAt))}
       </p>
     </div>
   );
