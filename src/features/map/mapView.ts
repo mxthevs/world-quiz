@@ -332,10 +332,13 @@ export class MapView {
       m.style.opacity = String(1 - 0.85 * reveal(Number(m.dataset.size)));
     }
 
-    this.root.querySelector<HTMLButtonElement>('[data-map-zoom="in"]')!.disabled =
-      vw <= meta.minSpan * 1.0001;
-    this.root.querySelector<HTMLButtonElement>('[data-map-zoom="out"]')!.disabled =
-      vw >= this.maxSpan() * 0.9999;
+    // aria-disabled, not disabled: a disabled button would drop keyboard focus to the page.
+    this.root
+      .querySelector('[data-map-zoom="in"]')!
+      .setAttribute('aria-disabled', String(vw <= meta.minSpan * 1.0001));
+    this.root
+      .querySelector('[data-map-zoom="out"]')!
+      .setAttribute('aria-disabled', String(vw >= this.maxSpan() * 0.9999));
     this.root.dataset.zoom = zoom.toFixed(2);
   }
 
@@ -346,6 +349,7 @@ export class MapView {
   private bindControls() {
     for (const b of this.root.querySelectorAll<HTMLButtonElement>('[data-map-zoom]')) {
       b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') === 'true') return;
         const kind = b.dataset.mapZoom;
         if (kind === 'in') this.animateZoom(STEP);
         else if (kind === 'out') this.animateZoom(1 / STEP);
@@ -360,8 +364,8 @@ export class MapView {
         if (!input.checked) return;
         const name = input.value;
         if (this.note) this.note.textContent = this.variants[name]?.note ?? '';
-        // Same projection and frame: the view stays where it is.
-        void this.load(name, false);
+        // Same projection and frame: the view stays where it is (unless no map was shown yet).
+        void this.load(name, this.meta === null);
       });
     }
   }
@@ -477,7 +481,8 @@ export class MapView {
     });
 
     stage.addEventListener('keydown', (e) => {
-      if (!this.svg) return;
+      // Leave browser shortcuts alone (page zoom, history), only plain keys move the map.
+      if (!this.svg || e.altKey || e.ctrlKey || e.metaKey) return;
       const { w, h } = this.size();
       const handled = (() => {
         switch (e.key) {

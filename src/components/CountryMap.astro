@@ -101,7 +101,7 @@ const noteId = `map-note-${id}`;
     <div class="map-controls absolute right-3 bottom-3 grid gap-1">
       <button
         type="button"
-        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line disabled:opacity-40"
+        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line aria-disabled:opacity-40"
         data-map-zoom="in"
         aria-label={m.zoomIn}
         title={m.zoomIn}
@@ -110,7 +110,7 @@ const noteId = `map-note-${id}`;
       </button>
       <button
         type="button"
-        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line disabled:opacity-40"
+        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line aria-disabled:opacity-40"
         data-map-zoom="out"
         aria-label={m.zoomOut}
         title={m.zoomOut}

@@ -113,6 +113,47 @@ test('if the map cannot load, the page still works', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Brazil' })).toBeVisible();
 });
 
+test('after a failed first load, switching views shows the whole map', async ({ page }) => {
+  await page.route('**/maps/ukraine.svg', (route) => route.abort());
+  await page.goto('/en/countries/ukraine/');
+  const map = page.locator('[data-map]');
+  await map.scrollIntoViewIfNeeded();
+  await expect(map).toHaveAttribute('data-state', 'failed');
+
+  await page.getByText('As claimed by Ukraine').click();
+  await expect(map).toHaveAttribute('data-state', 'ready');
+  await expect(map).toHaveAttribute('data-zoom', '1.00');
+});
+
+test('zoom buttons keep focus at their limit', async ({ page }) => {
+  await openMap(page, '/en/countries/vatican-city/');
+  const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  await zoomIn.focus();
+  for (let i = 0; i < 20 && (await zoomIn.getAttribute('aria-disabled')) !== 'true'; i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(250);
+  }
+  await expect(zoomIn).toBeDisabled();
+  await expect(zoomIn).toBeFocused();
+});
+
+test('browser shortcuts pass through while the map has focus', async ({ page }) => {
+  const map = await openMap(page, '/en/countries/norway/');
+  const stage = page.locator('[data-map-stage]');
+  await stage.focus();
+  const blocked = await stage.evaluate((el) => {
+    return ['ArrowLeft', '+', '-', '0'].flatMap((key) => {
+      return [{ ctrlKey: true }, { metaKey: true }, { altKey: true }].map((mods) => {
+        const e = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...mods });
+        el.dispatchEvent(e);
+        return e.defaultPrevented;
+      });
+    });
+  });
+  expect(blocked.every((b) => !b)).toBe(true);
+  await expect(map).toHaveAttribute('data-zoom', '1.00');
+});
+
 test('the wheel scrolls the page unless Ctrl is held', async ({ page }) => {
   await openMap(page, '/en/countries/norway/');
   const box = (await page.locator('[data-map-stage]').boundingBox())!;
