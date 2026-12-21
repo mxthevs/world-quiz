@@ -136,11 +136,11 @@ Ten questions per mode per day, the same for everyone, released at 00:00 UTC fro
 | same, future day                         | 404 `{ error: 'not-released', now, releaseAt }` | `no-store`                            |
 | bad date or mode, before launch          | 404 `{ error: 'not-found' }`                    | `no-store`                            |
 
-With a `DAILY_KV` binding, the first response of a day is saved, which freezes it: later dataset edits or a secret rotation never change a day already served. Without a secret the API answers 503.
+With a `DAILY_KV` binding, the first response of a day is saved, which freezes it: later dataset edits or a secret rotation never change a day already served. The exception is a frozen day with an entity the dataset no longer has: the Worker recomputes it, since clients would reject it as outdated. Without a secret the API answers 503.
 
 **Client (`src/data/daily-api.ts`).** Plain `fetch`: `loadDaily` is memoized per page, checks that the response has 10 distinct ids known to the page (`outdated` asks for a reload after a dataset change), and retries once. Anything that is not the API's own JSON, such as Cloudflare's HTML error 1027 when the daily request budget is spent, is `unavailable`. `syncClock` reads `/api/today` once per page (cached for a few minutes per tab) and corrects the device clock; offline, the device clock is used.
 
-**Attempts.** The official attempt is the first one started: a reload resumes it with the clock still running (`wq:v1:daily-run`), and quitting saves it: unanswered questions score nothing and show as ⬛ in the share text. Later runs are practice: they go to history marked as such and never replace the official result. Daily runs never create records. A played day needs no request: its result stores the question order.
+**Attempts.** The official attempt is the first one started: a reload resumes it with the clock still running (`wq:v1:daily-run`), and quitting saves it: unanswered questions score nothing and show as ⬛ in the share text. Later runs are practice: they go to history marked as such and never replace the official result. Daily runs never create records. Clearing the history keeps daily results, so it cannot reset an official attempt. A played day needs no request: its result stores the question order.
 
 **Pages.** One static page per locale (`/en/daily/`) serves every daily URL through the rewrites in `public/_redirects`; `DailyApp` reads the date and mode from the URL after hydration and points the locale menu at the same day. `DailyHome` (the home page) shows today's three challenges. `NewChallengeBar.astro`, in every page's layout, shows a blue bar when 00:00 UTC passes while a page is open, confirmed against `/api/today`.
 

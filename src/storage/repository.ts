@@ -238,8 +238,12 @@ export class Repository {
     return { record, previousBest, isNewRecord: newRecord };
   }
 
+  /**
+   * Clears records, history and statistics. Settings and daily challenge
+   * results stay: an official daily attempt cannot be reset by clearing.
+   */
   clearAll(): void {
-    for (const k of Object.values(KEYS)) if (k !== KEYS.settings) this.store.remove(k);
+    for (const k of [KEYS.records, KEYS.history, KEYS.stats]) this.store.remove(k);
   }
 }
 

@@ -105,4 +105,18 @@ describe('worker API', () => {
     ))!;
     expect(((await later.json()) as { order: string[] }).order).toEqual(order);
   });
+
+  it('recomputes a frozen day whose entities left the dataset', async () => {
+    const kv = new MemoryKv();
+    const key = 'daily:v1:2027-02-10:flag';
+    const stale = ['no-such-country', ...ENTITIES.slice(0, DAILY_SIZE - 1).map((e) => e.id)];
+    kv.data.set(key, JSON.stringify(stale));
+    const res = (await setup({ DAILY_SECRET: SECRET, DAILY_KV: kv }).call(
+      '/api/daily/2027-02-10/flag',
+    ))!;
+    const order = ((await res.json()) as { order: string[] }).order;
+    const fresh = (await setup({ DAILY_SECRET: SECRET }).call('/api/daily/2027-02-10/flag'))!;
+    expect(order).toEqual(((await fresh.json()) as { order: string[] }).order);
+    expect(kv.data.get(key)).toBe(JSON.stringify(order));
+  });
 });

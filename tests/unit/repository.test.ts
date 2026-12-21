@@ -168,11 +168,15 @@ describe('daily challenges', () => {
     expect(result.outcomes.slice(2, 5)).toEqual(['skipped', 'correct', null]);
   });
 
-  it('clearing the history removes daily results', () => {
+  it('clearing the history keeps daily results, so a replay stays practice', () => {
     const repo = new Repository(new MemoryAdapter());
     const a = run(10);
     repo.saveGame(a, summarize(a), 'en');
+    const official = repo.getDailyResult(date, 'flag');
     repo.clearAll();
-    expect(repo.getDailyResults()).toEqual({});
+    expect(repo.getHistory()).toEqual([]);
+    expect(repo.getDailyResult(date, 'flag')).toEqual(official);
+    const b = run(10);
+    expect(repo.saveGame(b, summarize(b), 'en').daily?.official).toBe(false);
   });
 });
