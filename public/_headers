@@ -1,0 +1,7 @@
+# Cloudflare response headers for static assets (see docs/DEPLOY.md). Cloudflare reads this file
+# and does not serve it.
+
+# Map tiles (data-pipeline/build-maps.mjs): Cloudflare guesses no type for .pbf, and compresses
+# only known types.
+/maps/tiles/*
+  Content-Type: application/x-protobuf
