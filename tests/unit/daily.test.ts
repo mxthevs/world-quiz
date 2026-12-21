@@ -6,6 +6,7 @@ import {
   DAILY_EPOCH,
   DAILY_SIZE,
   addDays,
+  addMonths,
   dailyKey,
   dailyOrder,
   dayStart,
@@ -34,6 +35,14 @@ describe('daily dates', () => {
     expect(parseDailyKey('2027-1-01')).toBeNull();
     expect(parseDailyKey('today')).toBeNull();
     expect(parseDailyKey(undefined)).toBeNull();
+  });
+
+  it('adds months, clamping the day to the target month', () => {
+    expect(addMonths('2027-01-31', 1)).toBe('2027-02-28');
+    expect(addMonths('2028-01-31', 1)).toBe('2028-02-29');
+    expect(addMonths('2027-03-31', -1)).toBe('2027-02-28');
+    expect(addMonths('2027-12-15', 1)).toBe('2028-01-15');
+    expect(addMonths('2027-01-01', -1)).toBe('2026-12-01');
   });
 
   it('adds days across months and years', () => {

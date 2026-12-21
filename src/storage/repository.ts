@@ -58,7 +58,7 @@ export interface DailyResult {
   date: string;
   mode: QuizMode;
   order: EntityId[];
-  /** One entry per question; null where the run was quit before reaching it. */
+  /** One entry per question; null where the run was quit before reaching it (no points, not a skip). */
   outcomes: (Outcome | null)[];
   correct: number;
   skipped: number;
@@ -209,7 +209,7 @@ export class Repository {
           order: state.order,
           outcomes: state.order.map((_, i) => state.results[i]?.outcome ?? null),
           correct: summary.correct,
-          skipped: summary.total - summary.correct,
+          skipped: summary.skipped,
           total: summary.total,
           totalMs: summary.totalMs,
           completed: summary.completed,

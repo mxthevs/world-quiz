@@ -47,6 +47,16 @@ export function addDays(key: string, days: number): string {
   return dailyKey(dayStart(key) + days * DAY_MS);
 }
 
+/**
+ * Adds whole months to a key, keeping the day of the month where it exists
+ * and clamping it to the month's last day otherwise (Jan 31 + 1 → Feb 28).
+ */
+export function addMonths(key: string, months: number): string {
+  const [y, m, d] = key.split('-').map(Number) as [number, number, number];
+  const lastDay = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
+  return dailyKey(Date.UTC(y, m - 1 + months, Math.min(d, lastDay)));
+}
+
 /** True when the challenge of `key` exists: on or after launch and not in the future. */
 export function isReleased(key: string, nowMs: number): boolean {
   return parseDailyKey(key) !== null && key >= DAILY_EPOCH && dayStart(key) <= nowMs;

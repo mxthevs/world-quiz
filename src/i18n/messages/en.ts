@@ -172,7 +172,7 @@ const en = {
     quitConfirm: 'Quit this challenge? Quitting counts as your attempt.',
     practice: 'Practice again',
     practiceTitle: 'Practice run',
-    abandonedNote: 'Quitting counts as your attempt: unanswered questions count as skipped.',
+    abandonedNote: 'Quitting counts as your attempt: unanswered questions score nothing.',
     officialResult: 'Your official result',
     share: 'Share result',
     copied: 'Result copied to the clipboard.',

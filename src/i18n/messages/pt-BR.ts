@@ -247,7 +247,7 @@ const ptBR: Messages = {
     quitConfirm: 'Sair deste desafio? Sair conta como sua tentativa.',
     practice: 'Treinar de novo',
     practiceTitle: 'Rodada de treino',
-    abandonedNote: 'Sair conta como sua tentativa: as perguntas sem resposta contam como puladas.',
+    abandonedNote: 'Sair conta como sua tentativa: as perguntas sem resposta não valem pontos.',
     officialResult: 'Seu resultado oficial',
     share: 'Compartilhar resultado',
     copied: 'Resultado copiado para a área de transferência.',

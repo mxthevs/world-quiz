@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { QUIZ_MODES } from '@/domain/config';
-import { DAILY_EPOCH, addDays, dayStart } from '@/domain/daily';
+import { DAILY_EPOCH, addDays, addMonths, dayStart } from '@/domain/daily';
 import type { Locale, Messages } from '@/i18n';
 import { formatDay, formatMonth } from './dates';
 import type { DayStatus } from './status';
@@ -16,11 +16,6 @@ interface Props {
 }
 
 const monthOf = (key: string) => `${key.slice(0, 7)}-01`;
-const addMonths = (month: string, n: number) => {
-  const d = new Date(dayStart(month));
-  d.setUTCMonth(d.getUTCMonth() + n);
-  return d.toISOString().slice(0, 10);
-};
 const weekday = (key: string) => new Date(dayStart(key)).getUTCDay();
 
 /** Weeks of a month (Sunday first); null pads the days of other months. */

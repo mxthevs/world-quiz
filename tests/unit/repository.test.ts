@@ -156,15 +156,16 @@ describe('daily challenges', () => {
     expect(repo.getRecords()).toEqual({});
   });
 
-  it('a quit run is official; unanswered questions count as skipped', () => {
+  it('a quit run is official; its counts match the live results', () => {
     const repo = new Repository(new MemoryAdapter());
-    const a = run(2, true);
-    repo.saveGame(a, summarize(a), 'en');
+    const a = run(4, true); // correct, correct, skipped, correct, then quit
+    const live = summarize(a);
+    repo.saveGame(a, live, 'en');
     const result = repo.getDailyResult(date, 'flag')!;
     expect(result.completed).toBe(false);
-    expect(result.correct).toBe(2);
-    expect(result.skipped).toBe(8);
-    expect(result.outcomes.slice(1, 4)).toEqual(['correct', null, null]);
+    expect(result).toMatchObject({ correct: live.correct, skipped: live.skipped, total: 10 });
+    expect(result.skipped).toBe(1);
+    expect(result.outcomes.slice(2, 5)).toEqual(['skipped', 'correct', null]);
   });
 
   it('clearing the history removes daily results', () => {
