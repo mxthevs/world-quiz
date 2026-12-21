@@ -20,7 +20,7 @@ export async function startGame(
   mode: string,
   opts: { length?: string } = {},
 ) {
-  await page.goto(`/${lang}/`);
+  await page.goto(lang === 'pt' ? '/pt/jogar/' : '/en/play/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.getByRole('radio', { name: new RegExp(mode, 'i') }).check({ force: true });

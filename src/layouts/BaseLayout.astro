@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
+import NewChallengeBar from '@/components/NewChallengeBar.astro';
 import SeoHead from '@/components/SeoHead.astro';
 import { t, type Locale } from '@/i18n';
 import { withBase } from '@/i18n/routes';
@@ -17,7 +18,7 @@ interface Props {
   noindex?: boolean;
   /** Structured data (JSON-LD). */
   jsonLd?: readonly Record<string, unknown>[];
-  active?: 'play' | 'countries' | 'history';
+  active?: 'daily' | 'play' | 'countries' | 'history';
 }
 
 const { locale, title, description, alternates, ogImage, ogImageAlt, noindex, jsonLd, active } =
@@ -87,6 +88,7 @@ const repoUrl = import.meta.env.PUBLIC_REPO_URL as string | undefined;
     >
       {m.nav.skipToContent}
     </a>
+    <NewChallengeBar locale={locale} />
     <Header locale={locale} alternates={alternates} active={active} />
     <main id="main" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pb-16">
       <slot />

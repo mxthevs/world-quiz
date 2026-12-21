@@ -4,7 +4,7 @@
 
 **Play it at [mxthevs.dev/wq](https://mxthevs.dev/wq/).**
 
-Fast geography quizzes to learn to recognize every country in the world: by **flag**, by **silhouette** and by **capital**. No account and no backend: records and history stay in the browser. Works offline after the first visit.
+Fast geography quizzes to learn to recognize every country in the world: by **flag**, by **silhouette** and by **capital**. A new daily challenge for each mode every day at 00:00 UTC. No account: records and history stay in the browser. Works offline after the first visit.
 
 - 250 entities: 193 UN members, 2 observers (Vatican City, Palestine), 2 states with limited recognition (Kosovo, Taiwan) and 53 territories and dependencies.
 - English and Portuguese (pt-BR), with answer validation that tolerates diacritics, case, punctuation and alternative names.
@@ -26,7 +26,7 @@ pnpm run dev         # http://localhost:4321
 | --------------------- | ------------------------------------------------------------------- |
 | `pnpm run dev`        | Development server                                                  |
 | `pnpm run build`      | Builds the static site into `dist/`                                 |
-| `pnpm run preview`    | Serves `dist/` locally                                              |
+| `pnpm run preview`    | Serves `dist/` locally, with the daily API and rewrites             |
 | `pnpm run verify`     | Format check, lint, type check, unit tests and build (what CI runs) |
 | `pnpm run lint`       | ESLint                                                              |
 | `pnpm run format`     | Prettier                                                            |

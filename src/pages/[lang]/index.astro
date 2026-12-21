@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import QuizApp from '@/features/quiz/QuizApp';
+import DailyHome from '@/features/daily/DailyHome';
 import { LOCALES, PATH_PREFIX, localeFromPrefix, t } from '@/i18n';
 import { routes } from '@/i18n/routes';
 
@@ -22,6 +22,6 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout locale={locale} alternates={alternates} active="play" jsonLd={jsonLd}>
-  <QuizApp client:load locale={locale} />
+<BaseLayout locale={locale} alternates={alternates} active="daily" jsonLd={jsonLd}>
+  <DailyHome client:load locale={locale} />
 </BaseLayout>

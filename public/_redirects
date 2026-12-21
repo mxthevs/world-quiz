@@ -1,0 +1,5 @@
+# Cloudflare static assets: one built page serves every daily challenge URL
+# (/en/daily/2027-01-05/flag/ → /en/daily/ with status 200). Keep in sync with
+# SEGMENTS in src/i18n/locales.ts. Assumes the site is served at the domain root.
+/en/daily/* /en/daily/ 200
+/pt/diario/* /pt/diario/ 200

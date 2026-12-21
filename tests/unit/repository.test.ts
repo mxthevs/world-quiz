@@ -4,13 +4,16 @@ import { Repository } from '@/storage/repository';
 import { ENTITIES } from '@/data/dataset';
 import {
   answerCorrect,
+  abandonGame,
   createGame,
+  newGame,
   skipQuestion,
   startGame,
   summarize,
   type GameState,
 } from '@/domain/game';
 import { compareResults } from '@/domain/scoring';
+import { dailyConfig, dailyOrder } from '@/domain/daily';
 
 const cfg = { mode: 'flag', scope: 'countries', region: 'europe', length: 'quick' } as const;
 
@@ -105,5 +108,70 @@ describe('records', () => {
     expect(store.get<{ theme: unknown }>('wq:v1:settings')?.theme).toBeNull();
     repo.updateSettings({ theme: 'light' });
     expect(repo.getSettings().theme).toBe('light');
+  });
+});
+
+describe('daily challenges', () => {
+  const date = '2027-01-05';
+  const order = dailyOrder(ENTITIES, 'flag', 11);
+  const run = (answers: number, abandon = false) => {
+    let s = startGame(newGame(dailyConfig('flag'), 11, order, date), 0);
+    for (let i = 0; i < answers; i++)
+      s = i % 3 === 2 ? skipQuestion(s, i + 1) : answerCorrect(s, i + 1);
+    return abandon ? abandonGame(s, answers + 1) : s;
+  };
+
+  it('the first saved run is official; later runs are practice', () => {
+    const repo = new Repository(new MemoryAdapter());
+    repo.saveDailyRun({
+      date,
+      mode: 'flag',
+      order,
+      results: [],
+      startedAt: 0,
+      questionStartedAt: 0,
+    });
+    const a = run(10);
+    const first = repo.saveGame(a, summarize(a), 'en', 100);
+    expect(first.daily?.official).toBe(true);
+    expect(first.record.daily).toBe(date);
+    expect(first.record.practice).toBeUndefined();
+    expect(repo.getDailyRun()).toBeNull();
+    const result = repo.getDailyResult(date, 'flag')!;
+    expect(result).toMatchObject({ date, mode: 'flag', order, completed: true, total: 10 });
+    expect(result.outcomes.filter((o) => o === 'skipped')).toHaveLength(3);
+
+    const b = run(10);
+    const second = repo.saveGame(b, summarize(b), 'en', 200);
+    expect(second.daily?.official).toBe(false);
+    expect(second.daily?.result.playedAt).toBe(100);
+    expect(second.record.practice).toBe(true);
+    expect(repo.getHistory()).toHaveLength(2);
+  });
+
+  it('never creates records', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = run(10);
+    expect(repo.saveGame(a, summarize(a), 'en').isNewRecord).toBe(false);
+    expect(repo.getRecords()).toEqual({});
+  });
+
+  it('a quit run is official; unanswered questions count as skipped', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = run(2, true);
+    repo.saveGame(a, summarize(a), 'en');
+    const result = repo.getDailyResult(date, 'flag')!;
+    expect(result.completed).toBe(false);
+    expect(result.correct).toBe(2);
+    expect(result.skipped).toBe(8);
+    expect(result.outcomes.slice(1, 4)).toEqual(['correct', null, null]);
+  });
+
+  it('clearing the history removes daily results', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = run(10);
+    repo.saveGame(a, summarize(a), 'en');
+    repo.clearAll();
+    expect(repo.getDailyResults()).toEqual({});
   });
 });

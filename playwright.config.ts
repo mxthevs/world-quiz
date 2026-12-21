@@ -18,7 +18,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /responsive|smoke/ },
   ],
   webServer: {
-    command: 'pnpm exec astro preview --port 4322 --ignore-lock',
+    // Static files, _redirects rewrites and the daily API, like Cloudflare.
+    command: 'node tools/preview.mjs --port 4322',
     port: 4322,
     reuseExistingServer: !process.env.CI,
   },

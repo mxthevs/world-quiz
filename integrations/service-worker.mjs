@@ -15,6 +15,8 @@ function walk(dir, base = dir) {
 /** Precached files: app, fonts, data, flags, silhouettes and main pages. */
 function shouldPrecache(f) {
   if (f.startsWith('og/') || ['sw.js', 'sitemap.xml', 'robots.txt'].includes(f)) return false;
+  // Cloudflare reads _redirects and _headers as configuration and does not serve them.
+  if (['_redirects', '_headers'].includes(f)) return false;
   // GitHub Pages does not serve dotfiles (e.g. .nojekyll); a single 404 makes the whole
   // install fail, so the site would never work offline.
   if (f.split('/').some((part) => part.startsWith('.'))) return false;

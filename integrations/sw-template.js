@@ -32,6 +32,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/**
+ * Offline fallback for a page: the page itself, else its nearest cached parent.
+ * One static page serves every daily URL (/en/daily/2027-01-05/flag/ shows
+ * /en/daily/), so walking up finds it; the root redirect page comes last.
+ */
+async function offlinePage(url) {
+  const opts = { ignoreSearch: true, ignoreVary: true };
+  let path = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+  while (path.length > BASE.length) {
+    const hit = await caches.match(path, opts);
+    if (hit) return hit;
+    path = path.replace(/[^/]+\/$/, '');
+  }
+  return caches.match(BASE, opts);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -47,17 +63,17 @@ self.addEventListener('fetch', (event) => {
           caches.open(RUNTIME).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(async () => {
-          return (
-            (await caches.match(req, { ignoreSearch: true, ignoreVary: true })) ??
-            caches.match(BASE, { ignoreVary: true })
-          );
-        }),
+        .catch(() => offlinePage(url)),
     );
     return;
   }
 
-  // Assets: cache first.
+  // The server's clock: never cached (the daily challenge pages fall back to
+  // the device clock offline).
+  if (url.pathname === `${BASE}api/today`) return;
+
+  // Assets and daily question lists (immutable once released): cache first.
+  // Only OK responses are cached, so an unreleased day is asked again.
   event.respondWith(
     // ignoreVary: CORS requests (modules, fonts) send Origin and would not
     // match what was precached.

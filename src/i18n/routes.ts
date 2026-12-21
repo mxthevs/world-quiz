@@ -1,5 +1,6 @@
 // Internal URL building (honors the site's `base`).
 
+import type { QuizMode } from '@/domain/config';
 import type { Locale } from './locales';
 import { PATH_PREFIX, SEGMENTS } from './locales';
 
@@ -15,4 +16,24 @@ export const routes = {
     return withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].countries}/${slug}/`);
   },
   history: (l: Locale) => withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].history}/`),
+  play: (l: Locale) => withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].play}/`),
+  /** Daily challenges: the hub (today), one day, or one day's mode. */
+  daily: (l: Locale, date?: string, mode?: QuizMode) => {
+    const tail = date ? `${date}/${mode ? `${mode}/` : ''}` : '';
+    return withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].daily}/${tail}`);
+  },
 };
+
+/**
+ * Reads a daily URL path ("/en/daily/2027-01-05/flag/", base path included):
+ * the date and mode segments, still unvalidated. Null when it is not a daily path.
+ */
+export function parseDailyPath(
+  l: Locale,
+  pathname: string,
+): { date: string | null; mode: string | null } | null {
+  const root = routes.daily(l);
+  if (!pathname.startsWith(root)) return null;
+  const [date = null, mode = null] = pathname.slice(root.length).split('/').filter(Boolean);
+  return { date, mode };
+}

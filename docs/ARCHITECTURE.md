@@ -1,6 +1,6 @@
 # Architecture
 
-World Quiz is a static site (Astro) with an interactive React island for the game. There is no backend and no external calls at runtime: the dataset, flags and silhouettes ship with the site.
+World Quiz is a static site (Astro) with interactive React islands. The dataset, flags and silhouettes ship with the site. The only runtime call is the daily challenge API: one small Cloudflare Worker (`worker/`) that picks each day's questions (see [Daily challenge](#daily-challenge)).
 
 ## Layers
 
@@ -15,8 +15,9 @@ src/components/  static Astro components (header, country details)
 src/pages/       routes
 src/og/          preview image generation (build time)
 integrations/    service worker generated at build time
+worker/          Cloudflare Worker: the daily challenge API
 tests/           unit/, dataset/ (Vitest) and e2e/ (Playwright)
-tools/           project tooling (custom ESLint rules)
+tools/           project tooling (custom ESLint rules, local Cloudflare stand-in)
 ```
 
 Dependencies only flow downwards: `features` uses `domain`, `data`, `storage` and `i18n`; `domain` knows nothing about React or storage; no component reads the generated JSON directly.
@@ -31,13 +32,14 @@ Dependencies only flow downwards: `features` uses `domain`, `data`, `storage` an
 | `normalize.ts` | Answer normalization                                                                                            |
 | `answers.ts`   | Accepted answers per question and ambiguous-prefix detection                                                    |
 | `scoring.ts`   | Result comparison for records                                                                                   |
+| `daily.ts`     | Daily challenge rules: UTC date keys, release times, ranked question selection                                  |
 
-The clock is injected (`now`), so the engine is deterministic and tested without a browser. The question order is fixed at the start with a seed saved in the game: the same seed gives the same order. A future daily challenge only needs to derive the seed from the date (`seedFromString('2026-11-27')`).
+The clock is injected (`now`), so the engine is deterministic and tested without a browser. The question order is fixed at the start with a seed saved in the game: the same seed gives the same order. `createGame` is `gameOrder` (free play: the pool shuffled by the seed) plus `newGame` (a ready state for any order), so a daily challenge is just another `GameState` with a given order and `daily` set to its date.
 
 ### Game flow
 
 ```
-SetupView ──Start──▶ createGame + startGame ──▶ PlayView
+SetupView ──Start──▶ createGame + startGame ──▶ PlayView   (DailyApp: newGame with the day's order)
                                                 │  type → matchAnswer
                                                 │    correct            → answerCorrect
                                                 │    correct-ambiguous  → wait for a trailing "." or Enter
@@ -45,6 +47,8 @@ SetupView ──Start──▶ createGame + startGame ──▶ PlayView
                                                 ▼
                                   status = finished → Repository.saveGame → ResultsView
 ```
+
+`src/features/quiz/useQuizSession.ts` holds this phase machine (idle → playing → results), the locale names, the answer index and the sound setting. Free play (`QuizApp`) and daily challenges (`DailyApp`) both use it.
 
 ### Instant image display
 
@@ -61,12 +65,14 @@ SetupView ──Start──▶ createGame + startGame ──▶ PlayView
 
 `Repository` writes to `localStorage` through a `StorageAdapter`. Moving to a backend with accounts means implementing the same interface.
 
-| Key              | Content                                             |
-| ---------------- | --------------------------------------------------- |
-| `wq:v1:settings` | locale, theme, sound, last configuration            |
-| `wq:v1:records`  | best completed game per configuration key           |
-| `wq:v1:history`  | up to 500 games (completed and abandoned)           |
-| `wq:v1:stats`    | correct answers, skips and time per entity and mode |
+| Key               | Content                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| `wq:v1:settings`  | locale, theme, sound, last configuration                    |
+| `wq:v1:records`   | best completed game per configuration key                   |
+| `wq:v1:history`   | up to 500 games (completed and abandoned)                   |
+| `wq:v1:stats`     | correct answers, skips and time per entity and mode         |
+| `wq:v1:daily`     | official daily results by `date:mode` (about 220 KB a year) |
+| `wq:v1:daily-run` | the official daily run in progress, so a reload resumes it  |
 
 The `v1` prefix allows migrating the format later without losing data.
 
@@ -74,15 +80,19 @@ The theme setting is `null` until the user presses the theme toggle; while it is
 
 ## Routes
 
-| Route                                         | Page                                                                                           |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `/`                                           | Redirects to the saved locale or the browser's; carries the English home metadata for crawlers |
-| `/pt/`, `/en/`                                | Quiz                                                                                           |
-| `/pt/paises/`, `/en/countries/`               | List with search and filters (filters live in the URL)                                         |
-| `/pt/paises/<slug>/`, `/en/countries/<slug>/` | Details, with its own preview image                                                            |
-| `/pt/historico/`, `/en/history/`              | Records, most skipped entities and recent games                                                |
-| `/og/<lang>/<id>.png`                         | Preview image (generated at build time)                                                        |
-| `/sitemap.xml`, `/robots.txt`                 | Indexable pages with hreflang alternates; sitemap link                                         |
+| Route                                           | Page                                                                                           |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/`                                             | Redirects to the saved locale or the browser's; carries the English home metadata for crawlers |
+| `/pt/`, `/en/`                                  | Home: today's daily challenges, countdown, link to free play                                   |
+| `/pt/jogar/`, `/en/play/`                       | Free play (mode, scope, region and length; records)                                            |
+| `/pt/diario/`, `/en/daily/`                     | Daily challenges: a day's three challenges and the calendar                                    |
+| `/en/daily/<date>/`, `/en/daily/<date>/<mode>/` | One day, or one challenge (rewritten to `/en/daily/`, see below)                               |
+| `/api/today`, `/api/daily/<date>/<mode>`        | Daily challenge API (Worker)                                                                   |
+| `/pt/paises/`, `/en/countries/`                 | List with search and filters (filters live in the URL)                                         |
+| `/pt/paises/<slug>/`, `/en/countries/<slug>/`   | Details, with its own preview image                                                            |
+| `/pt/historico/`, `/en/history/`                | Records, most skipped entities and recent games                                                |
+| `/og/<lang>/<id>.png`                           | Preview image (generated at build time)                                                        |
+| `/sitemap.xml`, `/robots.txt`                   | Indexable pages with hreflang alternates; sitemap link                                         |
 
 ## Search and social metadata
 
@@ -107,4 +117,31 @@ Crawlers read `robots.txt` only at the root of a host, so on a project site (`ht
 
 ## Offline
 
-`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages and preview images are cached as they are visited.
+`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages and preview images are cached as they are visited. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
+
+Offline, a page that was never cached falls back to its nearest cached parent path, so every daily URL finds the daily page. Daily question lists (`/api/daily/*`) are cached like assets once loaded, so a day already opened replays offline; `/api/today` is never cached.
+
+## Daily challenge
+
+Ten questions per mode per day, the same for everyone, released at 00:00 UTC from the launch date (`DAILY_EPOCH`, 2027-01-01). The pool is the countries scope (197 entities per mode).
+
+**Selection (`src/domain/daily.ts`).** Each eligible id gets a score from the day's seed and the id alone (`seedFromString`), and the 10 lowest win. Unlike a shuffle of the whole pool, adding or removing an entity only changes the days where it ranks in the top 10.
+
+**API (`worker/index.ts`).** The seed is `HMAC-SHA256(DAILY_SECRET, "v1:<date>:<mode>")`, so future days cannot be computed in the browser, and the release is checked against the server clock.
+
+| Request                                  | Response                                        | Cache-Control                         |
+| ---------------------------------------- | ----------------------------------------------- | ------------------------------------- |
+| `GET /api/today`                         | `{ date, now, nextReleaseAt }`                  | `no-store`                            |
+| `GET /api/daily/<date>/<mode>`, released | `{ date, mode, order }`                         | `public, max-age=31536000, immutable` |
+| same, future day                         | 404 `{ error: 'not-released', now, releaseAt }` | `no-store`                            |
+| bad date or mode, before launch          | 404 `{ error: 'not-found' }`                    | `no-store`                            |
+
+With a `DAILY_KV` binding, the first response of a day is saved, which freezes it: later dataset edits or a secret rotation never change a day already served. Without a secret the API answers 503.
+
+**Client (`src/data/daily-api.ts`).** Plain `fetch`: `loadDaily` is memoized per page, checks that the response has 10 distinct ids known to the page (`outdated` asks for a reload after a dataset change), and retries once. Anything that is not the API's own JSON, such as Cloudflare's HTML error 1027 when the daily request budget is spent, is `unavailable`. `syncClock` reads `/api/today` once per page (cached for a few minutes per tab) and corrects the device clock; offline, the device clock is used.
+
+**Attempts.** The official attempt is the first one started: a reload resumes it with the clock still running (`wq:v1:daily-run`), and quitting saves it, with unanswered questions counted as skipped. Later runs are practice: they go to history marked as such and never replace the official result. Daily runs never create records. A played day needs no request: its result stores the question order.
+
+**Pages.** One static page per locale (`/en/daily/`) serves every daily URL through the rewrites in `public/_redirects`; `DailyApp` reads the date and mode from the URL after hydration and points the locale menu at the same day. `DailyHome` (the home page) shows today's three challenges. `NewChallengeBar.astro`, in every page's layout, shows a blue bar when 00:00 UTC passes while a page is open, confirmed against `/api/today`.
+
+**Local development.** `tools/local-cloudflare.mjs` stands in for Cloudflare in `pnpm run dev`, `pnpm run preview` and the end-to-end tests: it applies the `_redirects` rewrites and serves `/api/*` with the real Worker handler, a fixed development secret and in-memory KV. It also honors an `x-local-now` header (epoch ms) as the server clock, which `tests/e2e/daily.spec.ts` uses to play days before the launch. The deployed Worker has none of this.

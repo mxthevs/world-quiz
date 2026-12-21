@@ -1,5 +1,5 @@
 // Sitemap of the indexable pages, with hreflang alternates for each locale.
-// History is user-specific (noindex) and is left out.
+// History is user-specific (noindex) and is left out, and so are per-date daily URLs.
 import type { APIRoute } from 'astro';
 import { ENTITIES } from '@/data/dataset';
 import { localeData } from '@/data/static';
@@ -23,6 +23,9 @@ function pages(): Alternates[] {
   };
   return [
     perLocale(routes.home),
+    perLocale(routes.play),
+    // Only the daily page itself: every date shares its HTML and canonical URL.
+    perLocale((l) => routes.daily(l)),
     perLocale(routes.countries),
     ...ENTITIES.map((e) => perLocale((l) => routes.country(l, localeData(l).entities[e.id]!.slug))),
   ];

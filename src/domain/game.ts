@@ -22,6 +22,8 @@ export interface GameState {
   seed: number;
   /** Shuffled question order, fixed at the start. */
   order: EntityId[];
+  /** Date key ('YYYY-MM-DD') of a daily challenge; null in free play. */
+  daily: string | null;
   index: number;
   results: QuestionResult[];
   status: GameStatus;
@@ -30,21 +32,32 @@ export interface GameState {
   finishedAt: number | null;
 }
 
-export function createGame(
+/** Question order of a free-play game: the eligible pool, shuffled by the seed. */
+export function gameOrder(
   entities: readonly Entity[],
   config: GameConfig,
   seed: number,
-): GameState {
+): EntityId[] {
   const pool = eligibleEntities(entities, config).map((e) => e.id);
   // Sort before shuffling: the final order depends only on the seed, not on
   // the order of the data file.
   pool.sort();
-  let order = shuffle(pool, seed);
-  if (config.length === 'quick') order = order.slice(0, QUICK_GAME_SIZE);
+  const order = shuffle(pool, seed);
+  return config.length === 'quick' ? order.slice(0, QUICK_GAME_SIZE) : order;
+}
+
+/** A game ready to start, with a fixed question order. */
+export function newGame(
+  config: GameConfig,
+  seed: number,
+  order: EntityId[],
+  daily: string | null = null,
+): GameState {
   return {
     config,
     seed,
     order,
+    daily,
     index: 0,
     results: [],
     status: 'ready',
@@ -52,6 +65,14 @@ export function createGame(
     questionStartedAt: null,
     finishedAt: null,
   };
+}
+
+export function createGame(
+  entities: readonly Entity[],
+  config: GameConfig,
+  seed: number,
+): GameState {
+  return newGame(config, seed, gameOrder(entities, config, seed));
 }
 
 export function currentQuestion(s: GameState): EntityId | null {
@@ -73,6 +94,32 @@ function advance(s: GameState, outcome: Outcome, now: number): GameState {
     return { ...s, results, index, status: 'finished', questionStartedAt: null, finishedAt: now };
   }
   return { ...s, results, index, questionStartedAt: now };
+}
+
+/**
+ * Rebuilds a game in progress from saved results (a daily run reopened after a
+ * reload). `startedAt` and `questionStartedAt` are on the caller's clock.
+ */
+export function resumeGame(
+  ready: GameState,
+  results: readonly QuestionResult[],
+  startedAt: number,
+  questionStartedAt: number,
+): GameState {
+  if (ready.status !== 'ready') return ready;
+  const done = results.slice(0, ready.order.length);
+  if (done.some((r, i) => r.id !== ready.order[i])) return ready;
+  const index = done.length;
+  const finished = index >= ready.order.length;
+  return {
+    ...ready,
+    results: [...done],
+    index,
+    status: finished ? 'finished' : 'playing',
+    startedAt,
+    questionStartedAt: finished ? null : questionStartedAt,
+    finishedAt: finished ? questionStartedAt : null,
+  };
 }
 
 export const answerCorrect = (s: GameState, now: number) => advance(s, 'correct', now);
