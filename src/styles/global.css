@@ -279,7 +279,7 @@ html[data-daily-view='challenge'] .when-hub {
   fill: var(--color-ocean);
 }
 .map-target-border {
-  stroke: var(--color-ocean-soft);
+  stroke: var(--map-border);
   stroke-width: 1;
 }
 /* Small entities: glow and crisp edge, revealed as the entity grows on screen (--map-reveal, 0–1). */
@@ -287,7 +287,7 @@ html[data-daily-view='challenge'] .when-hub {
   opacity: var(--map-reveal, 0);
 }
 .map-halo {
-  stroke: color-mix(in srgb, var(--color-ocean) 35%, transparent);
+  stroke: color-mix(in srgb, var(--map-border) 75%, transparent);
   stroke-width: 8;
 }
 .map-edge {
