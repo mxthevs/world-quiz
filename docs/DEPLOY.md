@@ -6,6 +6,7 @@ The site and the daily challenge API run as one Cloudflare Worker with static as
 
 - **Static assets** (`dist/`, built with `BASE_PATH=/`): every page, script, image and the service worker. They are free, unlimited and do not count towards the Worker's request limit.
 - **`public/_redirects`** rewrites each daily URL to its locale's daily page (`/en/daily/2027-01-05/flag/` serves `/en/daily/` with status 200). Cloudflare reads the file and does not serve it.
+- **`public/_headers`** sets response headers: map tiles get `Content-Type: application/x-protobuf`, a type Cloudflare compresses (it has none for `.pbf`). Cloudflare reads the file and does not serve it.
 - **The Worker** (`worker/index.ts`) runs only for `/api/*` (`run_worker_first`). See [Daily challenge](ARCHITECTURE.md#daily-challenge).
 - Unknown paths get `dist/404.html` with status 404 (`not_found_handling`).
 

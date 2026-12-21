@@ -1,6 +1,7 @@
 // Generates the data of the locator globe on the details pages, from Natural Earth 1:10m (public
 // domain) and, for a few microstates, OpenStreetMap outlines (ODbL, see curated/osm/):
-//   - data-pipeline/generated/maps/tiles/<z>/<x>/<y>.pbf  world vector tiles (Mapbox Vector Tile):
+//   - data-pipeline/generated/maps/tiles/<z>/<x>/<y>.pbf  world vector tiles (Mapbox Vector Tile),
+//       every tile of zooms 0–6, empty for open sea:
 //       `land`     one polygon per map unit, with its entity code (`c`) when it has one
 //       `borders`  land borders, one feature per pair of neighbors with both codes (`a`, `b`),
 //                  without those of the OSM microstates
@@ -265,8 +266,11 @@ function writeTiles() {
           const tile = idx.getTile(z, x, y);
           if (tile?.features.length) layers[name] = tile;
         }
-        if (!Object.keys(layers).length) continue;
-        const data = fromGeojsonVt(layers, { version: 2, extent: TILE_EXTENT });
+        // Open sea: an empty file (a valid tile with no layers), so the server answers 200 with
+        // nothing instead of its HTML 404 page.
+        const data = Object.keys(layers).length
+          ? fromGeojsonVt(layers, { version: 2, extent: TILE_EXTENT })
+          : new Uint8Array(0);
         const dir = path.join(OUT_DIR, 'tiles', String(z), String(x));
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, `${y}.pbf`), data);

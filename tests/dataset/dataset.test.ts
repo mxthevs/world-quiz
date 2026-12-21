@@ -80,6 +80,19 @@ describe('assets', () => {
     expect([...files].sort()).toEqual([...expected].sort());
   });
 
+  it('every tile of zooms 0–6 exists, so open sea is not a 404', () => {
+    const tiles = path.join(root, 'public/maps/tiles');
+    for (let z = 0; z <= 6; z++) {
+      for (let x = 0; x < 2 ** z; x++) {
+        const ys = fs.readdirSync(path.join(tiles, String(z), String(x)));
+        expect(ys.length, `${z}/${x}`).toBe(2 ** z);
+      }
+    }
+    // Served as protobuf, a type Cloudflare compresses.
+    const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf8');
+    expect(headers).toMatch(/^\/maps\/tiles\/\*\n {2}Content-Type: application\/x-protobuf$/m);
+  });
+
   it('maps carry a valid starting view and zoom cap, and the entity is in the map data', () => {
     const maps = path.join(root, 'public/maps');
     // Every string value of every tile: vector tiles store a string value as 0x0a, length, bytes.
