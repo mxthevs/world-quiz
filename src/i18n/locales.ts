@@ -12,9 +12,12 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const PATH_PREFIX: Record<Locale, string> = { 'pt-BR': 'pt', en: 'en' };
 
 /** Localized URL segments. */
-export const SEGMENTS: Record<Locale, { countries: string; history: string }> = {
-  'pt-BR': { countries: 'paises', history: 'historico' },
-  en: { countries: 'countries', history: 'history' },
+export const SEGMENTS: Record<
+  Locale,
+  { countries: string; history: string; play: string; daily: string }
+> = {
+  'pt-BR': { countries: 'paises', history: 'historico', play: 'jogar', daily: 'diario' },
+  en: { countries: 'countries', history: 'history', play: 'play', daily: 'daily' },
 };
 
 /** Locale name in its own language (switcher). */

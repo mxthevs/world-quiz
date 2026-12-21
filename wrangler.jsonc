@@ -1,0 +1,20 @@
+// Cloudflare Worker deployment: the static site in dist/ plus the daily challenge API.
+// Deployed by the `deploy` job in .github/workflows/ci.yml; see docs/DEPLOY.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wq",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    // Built by `pnpm run build` with BASE_PATH=/ (the site is served at the domain root).
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only the API runs the Worker. Everything else is a static asset: free, unlimited, and
+    // still served when the free plan's daily request limit is reached (the API then gets 429).
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page",
+  },
+  // Freezes each day's questions on first request. DAILY_SECRET is a Worker secret, set in the
+  // dashboard or with `wrangler secret put DAILY_SECRET`; it is never stored in this repository.
+  "kv_namespaces": [{ "binding": "DAILY_KV", "id": "36e233f0e60e4cf28e62c503e9b91ce6" }],
+}

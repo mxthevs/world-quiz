@@ -83,7 +83,7 @@ test('follows the system color scheme until the user picks a theme', async ({ br
   await ctx.close();
 });
 
-for (const path of ['/pt/', '/en/countries/', '/pt/paises/brasil/', '/en/history/']) {
+for (const path of ['/pt/', '/en/play/', '/en/countries/', '/pt/paises/brasil/', '/en/history/']) {
   test(`accessibility (axe) ${path}`, async ({ page }) => {
     await page.goto(path);
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

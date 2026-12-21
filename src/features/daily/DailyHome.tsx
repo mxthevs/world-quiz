@@ -1,0 +1,54 @@
+import { useEffect, useState } from 'react';
+import type { QuizMode } from '@/domain/config';
+import { t, type Locale } from '@/i18n';
+import { routes } from '@/i18n/routes';
+import { repository } from '@/storage/repository';
+import { DayCards } from './DayCards';
+import { formatDay } from './dates';
+import { FreePlayLink, NextRelease } from './parts';
+import { type DayStatus, dayStatuses } from './status';
+import { useDailyClock } from './useDailyClock';
+
+/** Home page: today's three challenges first, free play second. */
+export default function DailyHome({ locale }: { locale: Locale }) {
+  const m = t(locale);
+  const clock = useDailyClock();
+  const day = clock?.latest ?? null;
+  const [statuses, setStatuses] = useState<Record<QuizMode, DayStatus> | null>(null);
+
+  useEffect(() => {
+    if (day) setStatuses(dayStatuses(repository(), day));
+  }, [day]);
+
+  const launching = clock !== null && clock.latest === null;
+
+  return (
+    <div className="grid gap-8 pt-6 sm:gap-10 sm:pt-10">
+      <header className="grid gap-3">
+        <p className="min-h-6 text-muted">
+          {day ? `${m.daily.today}, ${formatDay(locale, day, { dateStyle: 'long' })}` : ''}
+        </p>
+        <h1 className="max-w-[18ch] font-display text-4xl leading-[1.05] font-extrabold sm:text-6xl">
+          {m.daily.title}
+        </h1>
+        <p className="max-w-prose text-lg text-muted">{m.daily.intro}</p>
+      </header>
+
+      {!launching && <DayCards m={m} locale={locale} date={day} statuses={statuses} />}
+
+      <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-6">
+        <NextRelease m={m} locale={locale} clock={clock} />
+        {!launching && (
+          <a
+            href={routes.daily(locale)}
+            className="text-ocean underline underline-offset-4 hover:opacity-80"
+          >
+            {m.daily.calendar}
+          </a>
+        )}
+      </div>
+
+      <FreePlayLink m={m} locale={locale} />
+    </div>
+  );
+}

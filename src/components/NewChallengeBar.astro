@@ -1,0 +1,105 @@
+---
+// Blue bar announcing a new daily challenge when 00:00 UTC passes while a page
+// is open (a previous challenge, free play, any page). It overlays the header
+// instead of pushing the page down, so the answer field never moves mid-game,
+// and it never takes focus.
+import { t, type Locale } from '@/i18n';
+import { routes } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = t(locale);
+---
+
+<div role="status" data-new-challenge class="fixed inset-x-0 top-0 z-50">
+  <div hidden class="bg-ocean text-paper shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3">
+      <p class="font-bold mr-auto">{m.daily.newChallenge}</p>
+      <a
+        href={routes.daily(locale)}
+        class="rounded-lg px-2 py-1 font-bold underline underline-offset-4 hover:no-underline focus-visible:outline-paper"
+      >
+        {m.daily.playNow}
+      </a>
+      <button
+        type="button"
+        aria-label={m.daily.dismiss}
+        class="rounded-lg p-1.5 hover:bg-paper/15 focus-visible:outline-paper"
+      >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { DAILY_EPOCH, dailyKey } from '@/domain/daily';
+
+  const root = document.querySelector<HTMLElement>('[data-new-challenge]');
+  const bar = root?.firstElementChild as HTMLElement | null | undefined;
+  const loadedDay = dailyKey(Date.now());
+  const dismissedKey = (day: string) => `wq:new-challenge-dismissed:${day}`;
+  const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/today`;
+  let lastAsked = 0;
+
+  /** The server's day, or null when it cannot be reached (then the device clock decides). */
+  async function serverDay(): Promise<string | null> {
+    try {
+      const res = await fetch(api, { cache: 'no-store' });
+      if (!(res.headers.get('Content-Type') ?? '').includes('application/json')) return null;
+      const body = (await res.json()) as { date?: unknown };
+      return typeof body.date === 'string' ? body.date : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function dismissed(day: string): boolean {
+    try {
+      return sessionStorage.getItem(dismissedKey(day)) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  async function check() {
+    if (!bar || !bar.hidden) return;
+    const day = dailyKey(Date.now());
+    if (day === loadedDay || day < DAILY_EPOCH || dismissed(day)) return;
+    // Confirm with the server's clock, at most once a minute.
+    if (Date.now() - lastAsked < 60_000) return;
+    lastAsked = Date.now();
+    const confirmed = await serverDay();
+    if (confirmed !== null && (confirmed === loadedDay || confirmed < DAILY_EPOCH)) return;
+    bar.hidden = false;
+  }
+
+  bar?.querySelector('button')?.addEventListener('click', () => {
+    bar.hidden = true;
+    try {
+      sessionStorage.setItem(dismissedKey(dailyKey(Date.now())), '1');
+    } catch {
+      /* storage unavailable: dismissed for this page only */
+    }
+  });
+
+  setInterval(() => void check(), 15_000);
+  document.addEventListener('visibilitychange', () => void check());
+  addEventListener('focus', () => void check());
+  // Pages restored from the back/forward cache keep their old state.
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) void check();
+  });
+</script>

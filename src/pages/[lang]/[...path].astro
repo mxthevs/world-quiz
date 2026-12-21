@@ -1,16 +1,24 @@
 ---
-// Localized pages besides the home page: country list, details and history.
+// Localized pages besides the home page: free play, daily challenges, country
+// list, details and history.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CountryDetails from '@/components/CountryDetails.astro';
 import CountryBrowser, { type BrowserItem } from '@/features/countries/CountryBrowser';
 import HistoryApp from '@/features/history/HistoryApp';
+import QuizApp from '@/features/quiz/QuizApp';
+import DailyApp from '@/features/daily/DailyApp';
 import { ENTITIES, flagUrl, getEntity } from '@/data/dataset';
 import { localeData } from '@/data/static';
 import { compactAnswer } from '@/domain/normalize';
 import { LOCALES, PATH_PREFIX, SEGMENTS, t, type Locale } from '@/i18n';
 import { routes, withBase } from '@/i18n/routes';
 
-type Page = { kind: 'countries' } | { kind: 'history' } | { kind: 'country'; id: string };
+type Page =
+  | { kind: 'play' }
+  | { kind: 'daily' }
+  | { kind: 'countries' }
+  | { kind: 'history' }
+  | { kind: 'country'; id: string };
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => {
@@ -18,6 +26,9 @@ export function getStaticPaths() {
     const seg = SEGMENTS[locale];
     const loc = localeData(locale);
     return [
+      { params: { lang, path: seg.play }, props: { locale, page: { kind: 'play' } as Page } },
+      // One page serves every daily URL: Cloudflare rewrites /<lang>/<daily>/* to it.
+      { params: { lang, path: seg.daily }, props: { locale, page: { kind: 'daily' } as Page } },
       {
         params: { lang, path: seg.countries },
         props: { locale, page: { kind: 'countries' } as Page },
@@ -38,11 +49,15 @@ const loc = localeData(locale);
 const alternates = Object.fromEntries(
   LOCALES.map((l) => [
     l,
-    page.kind === 'countries'
-      ? routes.countries(l)
-      : page.kind === 'history'
-        ? routes.history(l)
-        : routes.country(l, localeData(l).entities[page.id]!.slug),
+    page.kind === 'play'
+      ? routes.play(l)
+      : page.kind === 'daily'
+        ? routes.daily(l)
+        : page.kind === 'countries'
+          ? routes.countries(l)
+          : page.kind === 'history'
+            ? routes.history(l)
+            : routes.country(l, localeData(l).entities[page.id]!.slug),
   ]),
 ) as Record<Locale, string>;
 
@@ -70,26 +85,32 @@ if (page.kind === 'countries') {
 
 const entity = page.kind === 'country' ? getEntity(page.id) : undefined;
 const names = page.kind === 'country' ? loc.entities[page.id]! : undefined;
-const title =
-  page.kind === 'countries'
-    ? m.countries.title
-    : page.kind === 'history'
-      ? m.history.title
-      : m.seo.countryTitle(names!.name);
-const active = page.kind === 'history' ? 'history' : 'countries';
+const title = {
+  play: m.seo.playTitle,
+  daily: m.seo.dailyTitle,
+  countries: m.countries.title,
+  history: m.history.title,
+  country: names && m.seo.countryTitle(names.name),
+}[page.kind];
+const active =
+  ({ play: 'play', daily: 'daily', history: 'history' } as const)[
+    page.kind as 'play' | 'daily' | 'history'
+  ] ?? 'countries';
 const ogImage =
   page.kind === 'country' ? withBase(`/og/${PATH_PREFIX[locale]}/${page.id}.png`) : undefined;
 const description =
   page.kind === 'countries'
     ? m.countries.intro(ENTITIES.length)
-    : entity && names
-      ? m.seo.countryDescription({
-          name: names.name,
-          region:
-            (entity.subregion && loc.subregions[entity.subregion]) || m.regions[entity.continent],
-          capital: entity.capitals[0] && names.capitals[entity.capitals[0].id]?.name,
-        })
-      : undefined;
+    : page.kind === 'daily'
+      ? m.seo.dailyDescription
+      : entity && names
+        ? m.seo.countryDescription({
+            name: names.name,
+            region:
+              (entity.subregion && loc.subregions[entity.subregion]) || m.regions[entity.continent],
+            capital: entity.capitals[0] && names.capitals[entity.capitals[0].id]?.name,
+          })
+        : undefined;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const jsonLd =
   page.kind === 'country' && names
@@ -117,6 +138,8 @@ const jsonLd =
   noindex={page.kind === 'history'}
   jsonLd={jsonLd}
 >
+  {page.kind === 'play' && <QuizApp client:load locale={locale} />}
+  {page.kind === 'daily' && <DailyApp client:load locale={locale} />}
   {page.kind === 'countries' && (
     <div class="pt-6 sm:pt-10 grid gap-6">
       <header class="grid gap-2">

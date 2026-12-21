@@ -71,35 +71,38 @@ jobs:
       - run: pnpm run build
         env:
           BASE_PATH: /
+      # Bundles the Worker the way the deploy job does (Wrangler's esbuild, the @/ alias, the
+      # dataset JSON, wrangler.jsonc and dist/), without an account or an upload.
+      - name: Bundle the Worker (no upload)
+        run: pnpm exec wrangler deploy --dry-run --outdir .wrangler/dry-run
+        env:
+          WRANGLER_SEND_METRICS: false
       - run: pnpm run test:e2e
         env:
           CI: true
 
-  # Publishes to GitHub Pages after every green push to main. Enable it by setting the repository
-  # variable PAGES_ENABLED=true (Settings → Secrets and variables → Actions → Variables) once Pages
-  # is configured with "GitHub Actions" as the source.
+  # Publishes the site and the daily challenge API to Cloudflare Workers after every green push to
+  # main. Enable it by setting the repository variable CLOUDFLARE_ENABLED=true and the secrets
+  # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Settings → Secrets and variables → Actions).
+  # The Worker itself is configured in wrangler.jsonc; see docs/DEPLOY.md.
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy to Cloudflare
     needs: [checks, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      pages: write
-      id-token: write
     concurrency:
-      group: pages
+      group: deploy
       cancel-in-progress: false
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: cloudflare
+      url: ${{ vars.SITE_URL }}
     env:
-      # Project site: https://<user>.github.io/<repo>/, or the owner's custom domain when the
-      # repository variable SITE_URL is set (e.g. https://example.dev).
-      # For a user site (<user>.github.io) set BASE_PATH=/
-      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
-      BASE_PATH: /${{ github.event.repository.name }}/
+      # The site is served at the domain root: the workers.dev URL or a custom domain.
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: /
       PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -111,9 +114,17 @@ jobs:
         with:
           cache: true
           require-lockfile: true
+      - name: Check SITE_URL is set
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error::Set the repository variable SITE_URL (e.g. https://wq.<subdomain>.workers.dev)."
+            exit 1
+          fi
       - run: pnpm run build
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      # Uses the Wrangler version from the lockfile (devDependencies).
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: pnpm
+          command: deploy

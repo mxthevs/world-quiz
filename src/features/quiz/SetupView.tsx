@@ -1,8 +1,7 @@
-import { useMemo, type ReactElement } from 'react';
+import { useMemo } from 'react';
 import { ENTITIES } from '@/data/dataset';
 import {
   type GameConfig,
-  type QuizMode,
   QUIZ_MODES,
   QUICK_GAME_SIZE,
   REGIONS,
@@ -11,6 +10,7 @@ import {
 } from '@/domain/config';
 import { formatDuration, type Messages } from '@/i18n';
 import type { GameRecord } from '@/storage/repository';
+import { ModeIcon } from '../shared/ModeIcon';
 import { Segmented } from '../shared/Segmented';
 
 interface Props {
@@ -21,50 +21,6 @@ interface Props {
   best: GameRecord | null;
   ready: boolean;
 }
-
-const MODE_ICON: Record<QuizMode, ReactElement> = {
-  flag: (
-    <svg viewBox="0 0 48 36" className="h-9 w-12" aria-hidden="true">
-      <rect
-        x="1"
-        y="1"
-        width="46"
-        height="34"
-        rx="3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <rect x="1" y="1" width="15.3" height="34" fill="currentColor" opacity=".9" />
-      <rect x="31.7" y="1" width="15.3" height="34" fill="currentColor" opacity=".35" />
-    </svg>
-  ),
-  silhouette: (
-    <svg viewBox="0 0 48 36" className="h-9 w-12" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M9 6l7-3 6 3 7-1 5 4 6 1 2 6-4 4 1 6-5 5-7-1-4 4-6-2-2-5-6-2-3-6 2-5z"
-      />
-    </svg>
-  ),
-  capital: (
-    <svg
-      viewBox="0 0 48 36"
-      className="h-9 w-12"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-    >
-      <path d="M24 33s-10-9.5-10-17a10 10 0 0 1 20 0c0 7.5-10 17-10 17z" />
-      <path
-        d="M24 10.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"
-        fill="currentColor"
-        stroke="none"
-      />
-    </svg>
-  ),
-};
 
 export function SetupView({ m, config, onChange, onStart, best, ready }: Props) {
   const pool = useMemo(() => eligibleEntities(ENTITIES, config).length, [config]);
@@ -115,7 +71,9 @@ export function SetupView({ m, config, onChange, onStart, best, ready }: Props) 
                     onChange={() => set('mode', mode)}
                     className="sr-only"
                   />
-                  <span className={active ? 'text-ocean' : ''}>{MODE_ICON[mode]}</span>
+                  <span className={active ? 'text-ocean' : ''}>
+                    <ModeIcon mode={mode} />
+                  </span>
                   <span>
                     <span className="block font-display text-lg font-bold text-ink sm:text-xl">
                       {m.modes[mode].name}

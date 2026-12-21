@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "node tools/preview.mjs",
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -66,7 +66,9 @@
     "topojson-simplify": "^3.0.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=26.15.0"

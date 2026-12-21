@@ -22,7 +22,7 @@ const flagClass = 'w-5 h-[15px] shrink-0 rounded-sm object-cover ring-1 ring-lin
     class="btn-ghost group flex items-center gap-1.5 px-2 py-1.5 aria-expanded:bg-panel aria-expanded:text-ink"
   >
     <img src={flagUrl(LOCALE_FLAG[locale])} alt="" width="20" height="15" class={flagClass} />
-    <span>{PATH_PREFIX[locale].toUpperCase()}</span>
+    <span class="max-sm:hidden">{PATH_PREFIX[locale].toUpperCase()}</span>
     <span class="sr-only">
       — {m.nav.language}: {LOCALE_LABEL[locale]}
     </span>

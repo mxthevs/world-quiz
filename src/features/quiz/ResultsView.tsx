@@ -4,8 +4,22 @@ import type { LocaleData } from '@/data/types';
 import type { GameState, GameSummary } from '@/domain/game';
 import { formatDuration, formatNumber, type Locale, type Messages } from '@/i18n';
 import { routes } from '@/i18n/routes';
-import type { SaveResult } from '@/storage/repository';
+import type { DailyResult, SaveResult } from '@/storage/repository';
+import { share, shareText } from '../daily/share';
 import { answerText } from './PlayView';
+
+/** Extra content of a daily challenge's results. */
+export interface DailyResultsProps {
+  /** The official result (this run's, or the earlier one when this run was practice). */
+  result: DailyResult;
+  /** This run was a replay. */
+  practice: boolean;
+  /** Absolute URL of the challenge, for the share text. */
+  url: string;
+  /** The next mode of the same day the player hasn't played, if any. */
+  next: { href: string; label: string } | null;
+  calendarHref: string;
+}
 
 interface Props {
   m: Messages;
@@ -13,9 +27,12 @@ interface Props {
   loc: LocaleData;
   game: GameState;
   summary: GameSummary;
-  save: SaveResult;
+  /** Absent when showing a stored daily result. */
+  save?: SaveResult;
   onPlayAgain: () => void;
-  onChangeSetup: () => void;
+  /** Free play only: back to the setup. */
+  onChangeSetup?: () => void;
+  daily?: DailyResultsProps;
 }
 
 export function ResultsView({
@@ -27,6 +44,7 @@ export function ResultsView({
   save,
   onPlayAgain,
   onChangeSetup,
+  daily,
 }: Props) {
   const againRef = useRef<HTMLButtonElement>(null);
   // A "late" Enter from the last answer must not restart the game.
@@ -37,7 +55,8 @@ export function ResultsView({
     return () => window.clearTimeout(t);
   }, []);
 
-  const prev = save.previousBest;
+  const prev = save?.previousBest ?? null;
+  const isNewRecord = save?.isNewRecord ?? false;
   const skippedIds = game.results.filter((r) => r.outcome === 'skipped').map((r) => r.id);
   const mode = game.config.mode;
 
@@ -53,16 +72,34 @@ export function ResultsView({
     if (dt < 0) comparison.push(m.results.faster(formatDuration(-dt)));
     if (dt > 0) comparison.push(m.results.slower(formatDuration(dt)));
   }
-  const best = save.isNewRecord ? save.record : prev;
+  const best = isNewRecord && save ? save.record : prev;
+  const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const onShare = async () => {
+    if (!daily) return;
+    const outcome = await share(shareText(m, locale, daily.result, daily.url));
+    setShareStatus(
+      outcome === 'copied' ? m.daily.copied : outcome === 'failed' ? m.daily.shareFailed : null,
+    );
+  };
+  const title = daily?.practice
+    ? m.daily.practiceTitle
+    : summary.completed
+      ? m.results.title
+      : m.results.abandonedTitle;
 
   return (
     <section className="grid gap-8" aria-labelledby="results-title">
       <header className="grid gap-2">
         <h1 id="results-title" className="text-3xl font-extrabold sm:text-4xl">
-          {summary.completed ? m.results.title : m.results.abandonedTitle}
+          {title}
         </h1>
-        {!summary.completed && <p className="text-muted">{m.results.abandonedNote}</p>}
-        {save.isNewRecord && (
+        {daily?.practice && <p className="text-muted">{m.daily.practiceNote}</p>}
+        {!summary.completed && (
+          <p className="text-muted">
+            {daily && !daily.practice ? m.daily.abandonedNote : m.results.abandonedNote}
+          </p>
+        )}
+        {isNewRecord && (
           <p className="font-display text-xl font-bold text-ok" role="status">
             {prev ? m.results.newRecord : m.results.firstRecord}
           </p>
@@ -96,12 +133,12 @@ export function ResultsView({
           <p className="tabular font-bold">
             {best.correct}/{best.total}, {formatDuration(best.totalMs)}
           </p>
-          {prev && !save.isNewRecord && comparison.length > 0 && (
+          {prev && !isNewRecord && comparison.length > 0 && (
             <p className="text-sm text-muted">
               {m.results.comparison}: {comparison.join(', ')}
             </p>
           )}
-          {prev && save.isNewRecord && comparison.length > 0 && (
+          {prev && isNewRecord && comparison.length > 0 && (
             <p className="text-sm text-ok">{comparison.join(', ')}</p>
           )}
           {prev && comparison.length === 0 && (
@@ -110,19 +147,74 @@ export function ResultsView({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          ref={againRef}
-          type="button"
-          onClick={() => armed && onPlayAgain()}
-          className="btn-primary px-6 py-3 text-lg"
-        >
-          {m.results.playAgain}
-        </button>
-        <button type="button" onClick={onChangeSetup} className="btn-secondary px-5 py-3">
-          {m.results.changeSetup}
-        </button>
-      </div>
+      {daily?.practice && (
+        <div className="grid gap-1 rounded-2xl border border-line p-4 sm:p-5">
+          <p className="text-sm text-muted">{m.daily.officialResult}</p>
+          <p className="tabular font-bold">
+            {daily.result.correct}/{daily.result.total}, {formatDuration(daily.result.totalMs)}
+          </p>
+        </div>
+      )}
+
+      {daily ? (
+        <div className="grid gap-3">
+          <div className="flex flex-wrap gap-3">
+            {daily.next ? (
+              <a href={daily.next.href} className="btn-primary px-6 py-3 text-lg">
+                {daily.next.label}
+              </a>
+            ) : (
+              <a href={daily.calendarHref} className="btn-primary px-6 py-3 text-lg">
+                {m.daily.calendar}
+              </a>
+            )}
+            <button
+              ref={againRef}
+              type="button"
+              onClick={() => armed && void onShare()}
+              className="btn-secondary px-5 py-3"
+            >
+              {m.daily.share}
+            </button>
+            <button
+              type="button"
+              onClick={() => armed && onPlayAgain()}
+              className="btn-secondary px-5 py-3"
+            >
+              {m.daily.practice}
+            </button>
+          </div>
+          <p className="min-h-6 text-sm text-muted" role="status">
+            {shareStatus}
+          </p>
+          {daily.next ? (
+            <a
+              href={daily.calendarHref}
+              className="justify-self-start text-sm text-muted underline underline-offset-4 hover:text-ink"
+            >
+              {m.daily.calendar}
+            </a>
+          ) : (
+            <p className="text-sm text-muted">{m.daily.allDone}</p>
+          )}
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-3">
+          <button
+            ref={againRef}
+            type="button"
+            onClick={() => armed && onPlayAgain()}
+            className="btn-primary px-6 py-3 text-lg"
+          >
+            {m.results.playAgain}
+          </button>
+          {onChangeSetup && (
+            <button type="button" onClick={onChangeSetup} className="btn-secondary px-5 py-3">
+              {m.results.changeSetup}
+            </button>
+          )}
+        </div>
+      )}
 
       <div>
         <h2 className="mb-3 text-xl font-bold">{m.results.review}</h2>

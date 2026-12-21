@@ -17,7 +17,8 @@ interface Props {
   onCorrect: () => void;
   onSkip: () => void;
   onQuit: () => void;
-  onRestart: () => void;
+  /** Absent for daily challenges, which cannot be restarted. */
+  onRestart?: () => void;
   onToggleSound: () => void;
 }
 
@@ -259,10 +260,16 @@ export function PlayView({
         >
           {sound ? m.nav.soundOn : m.nav.soundOff}
         </button>
-        <button type="button" onClick={onRestart} className="btn-ghost ml-auto px-2 py-1">
-          {m.game.restart}
-        </button>
-        <button type="button" onClick={onQuit} className="btn-ghost px-2 py-1">
+        {onRestart && (
+          <button type="button" onClick={onRestart} className="btn-ghost ml-auto px-2 py-1">
+            {m.game.restart}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onQuit}
+          className={`btn-ghost px-2 py-1 ${onRestart ? '' : 'ml-auto'}`}
+        >
           {m.game.quit}
         </button>
       </div>

@@ -5,6 +5,7 @@ import { QUIZ_MODES, parseConfigKey, type GameConfig } from '@/domain/config';
 import { formatDate, formatDuration, t, type Locale, type Messages } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository, type GameRecord, type Stats } from '@/storage/repository';
+import { formatDay } from '../daily/dates';
 
 function describe(m: Messages, c: GameConfig): string {
   return [m.scopes[c.scope], m.regions[c.region], m.lengths[c.length]].join(', ');
@@ -50,7 +51,7 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
       <div className="grid justify-items-start gap-4 py-10">
         <p className="text-muted">{m.history.empty}</p>
         <a href={routes.home(locale)} className="btn-primary px-6 py-3 text-lg">
-          {m.nav.play}
+          {m.nav.daily}
         </a>
       </div>
     );
@@ -140,7 +141,8 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
                   <td className="py-2 pr-4 whitespace-nowrap">{formatDate(locale, r.playedAt)}</td>
                   <td className="py-2 pr-4">{m.modes[r.config.mode].name}</td>
                   <td className="py-2 pr-4 text-muted">
-                    {describe(m, r.config)}
+                    {r.daily ? m.history.daily(formatDay(locale, r.daily)) : describe(m, r.config)}
+                    {r.practice && <span className="ml-2">({m.history.practice})</span>}
                     {!r.completed && (
                       <span className="ml-2 text-skip">({m.history.abandoned})</span>
                     )}
