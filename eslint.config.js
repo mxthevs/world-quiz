@@ -18,6 +18,8 @@ export default defineConfig(
     'data-pipeline/sources/',
     'playwright-report/',
     'test-results/',
+    // Wrangler's local state and `wrangler deploy --dry-run --outdir` bundles.
+    '.wrangler/',
   ]),
 
   js.configs.recommended,

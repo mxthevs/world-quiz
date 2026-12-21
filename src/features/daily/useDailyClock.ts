@@ -17,10 +17,12 @@ function read(): DailyClock {
 }
 
 /**
- * The current UTC day, corrected by the server's clock. Null until hydrated and
- * synced, so the first client render matches the server HTML. Rechecked every
- * second and when the tab comes back: background tabs are throttled and
- * laptops sleep.
+ * The current UTC day, corrected by the server's clock. Null only before
+ * hydration, so the first client render matches the server HTML. Right after
+ * hydration it reads the device clock (or a server offset cached by an earlier
+ * page of this tab), without waiting for the network, and corrects itself once
+ * /api/today answers. Rechecked every second and when the tab comes back:
+ * background tabs are throttled and laptops sleep.
  */
 export function useDailyClock(): DailyClock | null {
   const [clock, setClock] = useState<DailyClock | null>(null);
@@ -31,7 +33,10 @@ export function useDailyClock(): DailyClock | null {
       const next = read();
       setClock((c) => (c && c.today === next.today && c.nextAt === next.nextAt ? c : next));
     };
-    void syncClock().then(update);
+    // syncClock applies a cached offset synchronously, so update() already sees it.
+    const synced = syncClock();
+    update();
+    void synced.then(update);
     const off = onClockChange(update);
     const id = window.setInterval(update, 1000);
     document.addEventListener('visibilitychange', update);

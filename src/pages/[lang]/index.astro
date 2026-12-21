@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import DailyPrepaint from '@/components/DailyPrepaint.astro';
 import DailyHome from '@/features/daily/DailyHome';
 import { LOCALES, PATH_PREFIX, localeFromPrefix, t } from '@/i18n';
 import { routes } from '@/i18n/routes';
@@ -23,5 +24,6 @@ const jsonLd = [
 ---
 
 <BaseLayout locale={locale} alternates={alternates} active="daily" jsonLd={jsonLd}>
+  <DailyPrepaint />
   <DailyHome client:load locale={locale} />
 </BaseLayout>

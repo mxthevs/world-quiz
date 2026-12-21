@@ -203,3 +203,16 @@
     animation: none;
   }
 }
+
+/*
+ * Daily pages before hydration. Their server HTML cannot know whether the daily
+ * challenge has launched or which daily URL is open, so it holds every variant,
+ * and an inline script picks one before paint (src/components/DailyPrepaint.astro).
+ * After hydration React renders only the right variant, without these classes.
+ */
+html[data-daily-launch='pre'] .when-live,
+html[data-daily-launch='live'] .when-pre,
+html[data-daily-view='hub'] .when-challenge,
+html[data-daily-view='challenge'] .when-hub {
+  display: none;
+}
