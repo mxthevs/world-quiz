@@ -136,7 +136,7 @@ Ten questions per mode per day, the same for everyone, released at 00:00 UTC fro
 | same, future day                         | 404 `{ error: 'not-released', now, releaseAt }` | `no-store`                            |
 | bad date or mode, before launch          | 404 `{ error: 'not-found' }`                    | `no-store`                            |
 
-With a `DAILY_KV` binding, the first response of a day is saved, which freezes it: later dataset edits or a secret rotation never change a day already served. The exception is a frozen day with an entity the dataset no longer has: the Worker recomputes it, since clients would reject it as outdated. Without a secret the API answers 503.
+With a `DAILY_KV` binding, the first response of a day is saved, which freezes it: later dataset edits or a secret rotation never change a day already served. The exception is a frozen day with an entity the dataset no longer has, or that is no longer eligible for the mode: the Worker recomputes it, since clients check the same rule (`isPlayableOrder`) and would reject it as outdated. Without a secret the API answers 503.
 
 **Client (`src/data/daily-api.ts`).** Plain `fetch`: `loadDaily` is memoized per page, checks that the response has 10 distinct ids known to the page (`outdated` asks for a reload after a dataset change), and retries once. Anything that is not the API's own JSON, such as Cloudflare's HTML error 1027 when the daily request budget is spent, is `unavailable`. `syncClock` reads `/api/today` once per page (cached for a few minutes per tab) and corrects the device clock; offline, the device clock is used.
 

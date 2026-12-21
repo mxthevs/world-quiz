@@ -93,6 +93,25 @@ export function dailyOrder(entities: readonly Entity[], mode: QuizMode, seed: nu
     .map((x) => x.id);
 }
 
+/**
+ * True when `order` is a day the current dataset can play in `mode`: DAILY_SIZE
+ * distinct ids, each still in the daily pool and eligible for the mode. A day
+ * saved before a data change can fail this (an entity removed, or no longer
+ * eligible), and must then not be served or played.
+ */
+export function isPlayableOrder(
+  entities: readonly Entity[],
+  mode: QuizMode,
+  order: readonly unknown[],
+): order is EntityId[] {
+  const pool = new Set(eligibleEntities(entities, { mode, ...DAILY_POOL }).map((e) => e.id));
+  return (
+    order.length === DAILY_SIZE &&
+    new Set(order).size === DAILY_SIZE &&
+    order.every((id) => typeof id === 'string' && pool.has(id))
+  );
+}
+
 /** Ids of a day as `date:mode` (storage and request keys). */
 export function challengeId(date: string, mode: QuizMode): string {
   return `${date}:${mode}`;

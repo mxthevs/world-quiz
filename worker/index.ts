@@ -8,17 +8,18 @@
 // so future days cannot be computed without the secret, and the release is
 // checked against the server clock. The first response for a day is saved in
 // KV (when bound), which freezes it: later dataset edits or a secret rotation
-// never change a day that was already served, unless the dataset no longer has
-// one of its entities: then the day is recomputed so it stays playable.
+// never change a day that was already served, unless one of its entities left
+// the dataset or is no longer eligible for the mode: then the day is recomputed
+// so it stays playable.
 
 import { ENTITIES } from '../src/data/dataset';
 import type { EntityId } from '../src/data/types';
 import type { QuizMode } from '../src/domain/config';
 import {
-  DAILY_SIZE,
   challengeId,
   dailyKey,
   dailyOrder,
+  isPlayableOrder,
   dayStart,
   isDailyMode,
   isReleased,
@@ -86,17 +87,6 @@ export async function dailySeed(secret: string, date: string, mode: QuizMode): P
 
 const kvKey = (date: string, mode: QuizMode) => `daily:${VERSION}:${challengeId(date, mode)}`;
 
-const KNOWN_IDS: ReadonlySet<string> = new Set(ENTITIES.map((e) => e.id));
-
-/** A saved order the current dataset can still play: right size, every id known. */
-function isPlayableOrder(v: unknown): v is EntityId[] {
-  return (
-    Array.isArray(v) &&
-    v.length === DAILY_SIZE &&
-    v.every((x) => typeof x === 'string' && KNOWN_IDS.has(x))
-  );
-}
-
 async function dailyResponse(
   date: string,
   mode: QuizMode,
@@ -113,7 +103,7 @@ async function dailyResponse(
 
   const saved = env.DAILY_KV ? await env.DAILY_KV.get(kvKey(date, mode), 'json') : null;
   let order: EntityId[];
-  if (isPlayableOrder(saved)) {
+  if (Array.isArray(saved) && isPlayableOrder(ENTITIES, mode, saved)) {
     order = saved;
   } else {
     order = dailyOrder(ENTITIES, mode, await dailySeed(env.DAILY_SECRET, date, mode));

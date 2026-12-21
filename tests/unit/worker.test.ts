@@ -119,4 +119,16 @@ describe('worker API', () => {
     expect(order).toEqual(((await fresh.json()) as { order: string[] }).order);
     expect(kv.data.get(key)).toBe(JSON.stringify(order));
   });
+
+  it('recomputes a frozen day with an entity no longer eligible for the mode', async () => {
+    const kv = new MemoryKv();
+    const key = 'daily:v1:2027-02-10:flag';
+    // french-guiana exists in the dataset but is a territory without its own flag.
+    const stale = ['french-guiana', ...ENTITIES.slice(0, DAILY_SIZE - 1).map((e) => e.id)];
+    kv.data.set(key, JSON.stringify(stale));
+    const res = (await setup({ DAILY_SECRET: SECRET, DAILY_KV: kv }).call(
+      '/api/daily/2027-02-10/flag',
+    ))!;
+    expect(((await res.json()) as { order: string[] }).order).not.toContain('french-guiana');
+  });
 });

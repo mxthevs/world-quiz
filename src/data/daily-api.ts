@@ -6,9 +6,9 @@
 // cache (released days are immutable) and the service worker runtime cache.
 
 import type { EntityId } from './types';
-import { hasEntity } from './dataset';
+import { ENTITIES } from './dataset';
 import type { QuizMode } from '@/domain/config';
-import { DAILY_SIZE } from '@/domain/daily';
+import { DAILY_SIZE, isPlayableOrder } from '@/domain/daily';
 
 export interface DailyChallenge {
   date: string;
@@ -74,7 +74,7 @@ async function getJson(path: string, init?: RequestInit): Promise<unknown> {
   throw new DailyApiError('unavailable');
 }
 
-/** Validates a response: exactly DAILY_SIZE distinct ids, all known to this page. */
+/** Validates a response: DAILY_SIZE distinct ids, all playable in `mode` with this page's dataset. */
 export function parseChallenge(body: unknown, date: string, mode: QuizMode): DailyChallenge {
   if (!isObject(body) || body.date !== date || body.mode !== mode || !Array.isArray(body.order)) {
     throw new DailyApiError('unavailable');
@@ -87,8 +87,8 @@ export function parseChallenge(body: unknown, date: string, mode: QuizMode): Dai
   ) {
     throw new DailyApiError('unavailable');
   }
-  if (!order.every((id) => hasEntity(id))) throw new DailyApiError('outdated');
-  return { date, mode, order: order };
+  if (!isPlayableOrder(ENTITIES, mode, order)) throw new DailyApiError('outdated');
+  return { date, mode, order };
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

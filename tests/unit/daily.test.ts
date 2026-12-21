@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { parseChallenge } from '@/data/daily-api';
 import { ENTITIES } from '@/data/dataset';
 import type { Entity } from '@/data/types';
 import { eligibleEntities } from '@/domain/config';
@@ -7,6 +8,7 @@ import {
   DAILY_SIZE,
   addDays,
   addMonths,
+  isPlayableOrder,
   dailyKey,
   dailyOrder,
   dayStart,
@@ -125,5 +127,32 @@ describe('resuming a game', () => {
     const ready = newGame(cfg, 5, order, '2027-01-01');
     const bad = [{ id: 'nowhere', outcome: 'correct' as const, ms: 1 }];
     expect(resumeGame(ready, bad, 0, 0)).toBe(ready);
+  });
+});
+
+describe('playable daily orders', () => {
+  const order = dailyOrder(ENTITIES, 'flag', 42);
+  const swap = (id: string) => [id, ...order.slice(1)];
+
+  it('accepts a computed order', () => {
+    expect(isPlayableOrder(ENTITIES, 'flag', order)).toBe(true);
+    expect(
+      parseChallenge({ date: '2027-02-10', mode: 'flag', order }, '2027-02-10', 'flag'),
+    ).toEqual({ date: '2027-02-10', mode: 'flag', order });
+  });
+
+  it('rejects unknown, ineligible, out-of-pool and repeated ids', () => {
+    expect(isPlayableOrder(ENTITIES, 'flag', swap('no-such-country'))).toBe(false);
+    // A territory: in the dataset, outside the countries pool, and without a flag question.
+    expect(isPlayableOrder(ENTITIES, 'flag', swap('french-guiana'))).toBe(false);
+    expect(isPlayableOrder(ENTITIES, 'flag', swap(order[1]!))).toBe(false);
+    expect(isPlayableOrder(ENTITIES, 'flag', order.slice(1))).toBe(false);
+  });
+
+  it('the client treats an unplayable id as an outdated page', () => {
+    const body = { date: '2027-02-10', mode: 'flag', order: swap('french-guiana') };
+    expect(() => parseChallenge(body, '2027-02-10', 'flag')).toThrow(
+      expect.objectContaining({ kind: 'outdated' }),
+    );
   });
 });
