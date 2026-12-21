@@ -43,7 +43,7 @@ In **Settings → Secrets and variables → Actions**:
 
    Keep a copy in a password manager. Secrets persist across deploys. Until it is set, the API answers 503 for released days. Never commit it or pass it through CI.
 
-2. **Custom domain (optional).** With the domain on Cloudflare, add it in **wq → Settings → Domains & Routes → Add → Custom domain**, then update the `SITE_URL` variable and redeploy.
+2. **Custom domain (optional).** With the domain on Cloudflare, add it in **wq → Settings → Domains & Routes → Add → Custom domain**, then update the `SITE_URL` variable and redeploy: **Actions → CI → Run workflow** on `main` (variables are read at build time, so a change takes effect only with the next deploy).
 
 3. **Turn GitHub Pages off** once the Worker serves the site: delete the `PAGES_ENABLED` variable if it exists, and disable Pages in **Settings → Pages**.
 
