@@ -82,13 +82,14 @@ jobs:
           CI: true
 
   # Publishes the site and the daily challenge API to Cloudflare Workers after every green push to
-  # main. Enable it by setting the repository variable CLOUDFLARE_ENABLED=true and the secrets
+  # main, or when the workflow is run by hand on main (Actions → CI → Run workflow), e.g. after
+  # changing SITE_URL. Enable it by setting the repository variable CLOUDFLARE_ENABLED=true and the secrets
   # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Settings → Secrets and variables → Actions).
   # The Worker itself is configured in wrangler.jsonc; see docs/DEPLOY.md.
   deploy:
     name: Deploy to Cloudflare
     needs: [checks, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ENABLED == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
