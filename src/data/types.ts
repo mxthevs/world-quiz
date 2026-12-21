@@ -66,12 +66,10 @@ export interface Entity {
   officialLanguages: string[];
   borders: EntityId[];
   centroid: [number, number];
-  /** Locator map on the details page (public/maps/, see docs/DATASET.md, "Maps"). */
+  /** Locator globe on the details page (public/maps/, see docs/DATASET.md, "Maps"). */
   map: {
-    /** A second map shows the entity's own claim (`<id>.claim.svg`). */
+    /** The map can also show the entity's own claim (`<id>.claim.json`). */
     claim: boolean;
-    /** The map shows OpenStreetMap data and must credit it. */
-    openStreetMap: boolean;
   };
   eligibility: {
     flag: boolean;

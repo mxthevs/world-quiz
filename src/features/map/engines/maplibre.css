@@ -1,0 +1,12 @@
+/* MapLibre adapter (maplibre.ts): fit the site's design tokens. */
+.wq-maplibre {
+  position: absolute;
+  inset: 0;
+}
+/* The hint when a plain wheel or one finger scrolls over the map. */
+.wq-maplibre .maplibregl-cooperative-gesture-screen {
+  background: color-mix(in srgb, var(--color-paper) 75%, transparent);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.875rem;
+}

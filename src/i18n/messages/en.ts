@@ -243,8 +243,8 @@ const en = {
     reset: 'Reset view',
     /** Shown when the page scrolls over the map with the mouse wheel. */
     wheelHint: 'Use Ctrl + scroll (⌘ + scroll on a Mac) to zoom the map',
-    /** Shown on touch screens until the map is tapped. */
-    touchHint: 'Tap the map to move and zoom it',
+    /** Shown on touch screens when one finger scrolls over the map. */
+    touchHint: 'Use two fingers to move and zoom the map',
     keyboardHint: 'Arrow keys move the map, + and − zoom, 0 resets.',
     view: 'Boundaries',
     viewDefault: 'Default',

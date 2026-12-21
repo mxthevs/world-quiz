@@ -67,13 +67,12 @@ describe('assets', () => {
     }
   });
   it('every entity has a map, and a claim map exactly when it has a claim note', () => {
-    const files = new Set(fs.readdirSync(path.join(root, 'public/maps')));
-    const expected = new Set<string>();
+    const files = new Set(
+      fs.readdirSync(path.join(root, 'public/maps')).filter((f) => f.endsWith('.json')),
+    );
+    const expected = new Set<string>(['osm.json']);
     for (const e of ENTITIES) {
-      const variants = e.map.claim ? ['', '.claim'] : [''];
-      for (const v of variants) {
-        for (const level of ['', '.detail']) expected.add(`${e.id}${v}${level}.svg`);
-      }
+      for (const v of e.map.claim ? ['', '.claim'] : ['']) expected.add(`${e.id}${v}.json`);
       for (const loc of Object.values(LOCALES)) {
         expect(loc.entities[e.id]!.claimNote !== null, e.id).toBe(e.map.claim);
       }
@@ -81,49 +80,61 @@ describe('assets', () => {
     expect([...files].sort()).toEqual([...expected].sort());
   });
 
-  it('maps carry a valid frame, starting view, zoom cap and entity box', () => {
-    const attr = (svg: string, name: string) => svg.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
-    const rect = (svg: string, name: string) => (attr(svg, name) ?? '').split(' ').map(Number);
+  it('maps carry a valid starting view and zoom cap, and the entity is in the map data', () => {
+    const maps = path.join(root, 'public/maps');
+    // Every string value of every tile: vector tiles store a string value as 0x0a, length, bytes.
+    const tileBytes = fs
+      .readdirSync(path.join(maps, 'tiles'), { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.pbf'))
+      .map((f) => fs.readFileSync(path.join(maps, 'tiles', f)));
+    const inTiles = (code: string) => {
+      const needle = Buffer.from([0x0a, code.length, ...Buffer.from(code)]);
+      return tileBytes.some((b) => b.includes(needle));
+    };
+    const osm = JSON.parse(fs.readFileSync(path.join(maps, 'osm.json'), 'utf8')) as {
+      features: { properties: { c: string; role: string } }[];
+    };
     for (const e of ENTITIES) {
-      for (const v of e.map.claim ? ['', '.claim'] : ['']) {
-        const name = `${e.id}${v}`;
-        const svg = fs.readFileSync(path.join(root, 'public/maps', `${name}.svg`), 'utf8');
-        const [fx, fy, fw, fh] = rect(svg, 'data-frame') as [number, number, number, number];
-        const [vx, vy, vw, vh] = rect(svg, 'data-view') as [number, number, number, number];
-        const [tx0, ty0, tx1, ty1] = rect(svg, 'data-target') as [number, number, number, number];
-        const minSpan = Number(attr(svg, 'data-min-span'));
-        // The starting view lies in the frame and keeps the frame's 4:3 shape.
+      const view = JSON.parse(fs.readFileSync(path.join(maps, `${e.id}.json`), 'utf8')) as {
+        center: [number, number];
+        spanKm: number;
+        minSpanKm: number;
+        sizeKm: number;
+        osm: boolean;
+        markers: [number, number, number][];
+      };
+      const [lon, lat] = view.center;
+      expect(Math.abs(lon) <= 180 && Math.abs(lat) <= 90, e.id).toBe(true);
+      expect(view.minSpanKm > 0 && view.minSpanKm < view.spanKm, e.id).toBe(true);
+      expect(view.sizeKm > 0, e.id).toBe(true);
+      const code = e.iso.alpha2;
+      if (view.osm) {
         expect(
-          vx >= fx && vy >= fy && vx + vw <= fx + fw + 0.01 && vy + vh <= fy + fh + 0.01,
-          name,
+          osm.features.some((f) => f.properties.c === code && f.properties.role === 'outline'),
+          e.id,
         ).toBe(true);
-        expect(Math.abs(vw / vh - fw / fh) < 0.01, name).toBe(true);
-        // The entity is on the map, and the zoom cap is narrower than the start.
-        expect(tx1 > tx0 && ty1 > ty0 && tx0 >= fx - 1 && tx1 <= fx + fw + 1, name).toBe(true);
-        expect(minSpan > 0 && minSpan < vw, name).toBe(true);
-        expect(svg, name).toContain('class="map-target"');
-        // Detail files hold only a finer level for the client to insert.
-        const detail = fs.readFileSync(
-          path.join(root, 'public/maps', `${name}.detail.svg`),
-          'utf8',
-        );
-        expect(detail, name).toContain('<g class="map-level" data-level="1">');
+      } else {
+        expect(inTiles(code), e.id).toBe(true);
+      }
+      if (e.map.claim) {
+        const claim = JSON.parse(
+          fs.readFileSync(path.join(maps, `${e.id}.claim.json`), 'utf8'),
+        ) as { type: string; geometry: { type: string; coordinates: unknown[] } };
+        expect(claim.type, e.id).toBe('Feature');
+        expect(claim.geometry.type, e.id).toBe('MultiPolygon');
+        expect(claim.geometry.coordinates.length > 0, e.id).toBe(true);
       }
     }
   });
 
-  it('microstates with an OpenStreetMap outline credit OpenStreetMap', () => {
+  it('microstates use the OpenStreetMap outlines and a closer zoom cap', () => {
     for (const code of ['AD', 'GI', 'LI', 'MC', 'MO', 'SM', 'VA']) {
       const e = ENTITIES.find((x) => x.iso.alpha2 === code)!;
-      expect(e.map.openStreetMap, code).toBe(true);
-      const svg = fs.readFileSync(path.join(root, 'public/maps', `${e.id}.svg`), 'utf8');
-      expect(svg, code).toContain('data-osm=""');
-    }
-    // The smallest are not visible at the start: the map reveals them as they grow on screen.
-    for (const code of ['GI', 'MC', 'VA']) {
-      const e = ENTITIES.find((x) => x.iso.alpha2 === code)!;
-      const svg = fs.readFileSync(path.join(root, 'public/maps', `${e.id}.svg`), 'utf8');
-      expect(svg, code).toContain('data-small=""');
+      const view = JSON.parse(
+        fs.readFileSync(path.join(root, 'public/maps', `${e.id}.json`), 'utf8'),
+      ) as { osm: boolean; minSpanKm: number };
+      expect(view.osm, code).toBe(true);
+      expect(view.minSpanKm, code).toBeLessThan(5);
     }
   });
 

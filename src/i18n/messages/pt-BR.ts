@@ -188,7 +188,7 @@ const ptBR: Messages = {
     zoomOut: 'Afastar',
     reset: 'Voltar à visão inicial',
     wheelHint: 'Use Ctrl + rolagem (⌘ + rolagem no Mac) para dar zoom no mapa',
-    touchHint: 'Toque no mapa para movê-lo e dar zoom',
+    touchHint: 'Use dois dedos para mover e dar zoom no mapa',
     keyboardHint: 'As setas movem o mapa, + e − dão zoom, 0 volta à visão inicial.',
     view: 'Fronteiras',
     viewDefault: 'Padrão',

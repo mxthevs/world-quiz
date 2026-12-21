@@ -38,8 +38,7 @@
    42.541
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -86,8 +85,7 @@
    23.906
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -141,8 +139,7 @@
    33.82
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -186,8 +183,7 @@
    17.284
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -231,8 +227,7 @@
    18.23
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -281,8 +276,7 @@
    41.135
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -332,8 +326,7 @@
    40.286
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -382,8 +375,7 @@
    -12.27
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -418,8 +410,7 @@
    -84.942
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -470,8 +461,7 @@
    -34.682
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": false
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -516,8 +506,7 @@
    -14.255
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -570,8 +559,7 @@
    47.592
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -615,8 +603,7 @@
    -25.763
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -661,8 +648,7 @@
    12.517
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -706,8 +692,7 @@
    60.186
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -757,8 +742,7 @@
    40.287
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -808,8 +792,7 @@
    44.169
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -853,8 +836,7 @@
    13.181
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -901,8 +883,7 @@
    23.839
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -953,8 +934,7 @@
    50.637
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1006,8 +986,7 @@
    12.271
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1057,8 +1036,7 @@
    42.771
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1102,8 +1080,7 @@
    26.035
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1152,8 +1129,7 @@
    -3.357
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1206,8 +1182,7 @@
    9.635
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1251,8 +1226,7 @@
    17.906
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -1296,8 +1270,7 @@
    32.31
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1343,8 +1316,7 @@
    4.516
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1400,8 +1372,7 @@
    -16.681
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1445,8 +1416,7 @@
    12.662
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1501,8 +1471,7 @@
    -10.632
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1546,8 +1515,7 @@
    24.214
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1595,8 +1563,7 @@
    27.422
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1637,8 +1604,7 @@
    -54.419
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -1687,8 +1653,7 @@
    -22.167
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1739,8 +1704,7 @@
    53.52
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1788,8 +1752,7 @@
    17.206
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1836,8 +1799,7 @@
    60.427
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1881,8 +1843,7 @@
    -12.176
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1940,8 +1901,7 @@
    -2.868
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -1993,8 +1953,7 @@
    6.57
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2045,8 +2004,7 @@
    -0.838
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2099,8 +2057,7 @@
    46.8
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2154,8 +2111,7 @@
    7.625
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2199,8 +2155,7 @@
    -19.77
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2248,8 +2203,7 @@
    -36.08
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2301,8 +2255,7 @@
    5.683
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2362,8 +2315,7 @@
    36.688
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -2413,8 +2365,7 @@
    3.899
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2461,8 +2412,7 @@
    9.973
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2506,8 +2456,7 @@
    21.64
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2551,8 +2500,7 @@
    15.943
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2598,8 +2546,7 @@
    12.194
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2643,8 +2590,7 @@
    -10.493
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2690,8 +2636,7 @@
    35.055
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2740,8 +2685,7 @@
    49.737
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2795,8 +2739,7 @@
    51.05
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2845,8 +2788,7 @@
    11.75
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2892,8 +2834,7 @@
    55.959
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2937,8 +2878,7 @@
    15.436
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -2986,8 +2926,7 @@
    18.897
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3039,8 +2978,7 @@
    28.044
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3087,8 +3025,7 @@
    -1.427
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3135,8 +3072,7 @@
    58.672
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3185,8 +3121,7 @@
    26.457
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3234,8 +3169,7 @@
    24.215
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3285,8 +3219,7 @@
    15.357
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3340,8 +3273,7 @@
    40.19
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3392,8 +3324,7 @@
    8.615
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3442,8 +3373,7 @@
    64.252
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3490,8 +3420,7 @@
    -17.447
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3535,8 +3464,7 @@
    -51.735
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3580,8 +3508,7 @@
    7.027
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3625,8 +3552,7 @@
    62.072
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3679,8 +3605,7 @@
    46.506
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3728,8 +3653,7 @@
    -0.591
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3775,8 +3699,7 @@
    54.034
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3820,8 +3743,7 @@
    12.153
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3870,8 +3792,7 @@
    42.173
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -3918,8 +3839,7 @@
    3.922
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -3964,8 +3884,7 @@
    49.484
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4013,8 +3932,7 @@
    7.948
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4060,8 +3978,7 @@
    36.129
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4105,8 +4022,7 @@
    73.127
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4152,8 +4068,7 @@
    13.451
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4205,8 +4120,7 @@
    10.436
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4250,8 +4164,7 @@
    16.208
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -4303,8 +4216,7 @@
    1.707
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4353,8 +4265,7 @@
    39.024
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4393,8 +4304,7 @@
    -54.675
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4443,8 +4353,7 @@
    15.692
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4490,8 +4399,7 @@
    13.444
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4538,8 +4446,7 @@
    12.027
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4587,8 +4494,7 @@
    4.789
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4630,8 +4536,7 @@
    22.385
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4670,8 +4575,7 @@
    -53.089
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -4719,8 +4623,7 @@
    14.823
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4770,8 +4673,7 @@
    45.063
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4819,8 +4721,7 @@
    18.938
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4872,8 +4773,7 @@
    47.166
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4921,8 +4821,7 @@
    -2.272
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -4969,8 +4868,7 @@
    53.165
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5024,8 +4922,7 @@
    31.438
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5070,8 +4967,7 @@
    54.229
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5123,8 +5019,7 @@
    22.778
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -5163,8 +5058,7 @@
    -7.144
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5216,8 +5110,7 @@
    33.01
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5269,8 +5162,7 @@
    32.523
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5314,8 +5206,7 @@
    65
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5366,8 +5257,7 @@
    42.705
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5412,8 +5302,7 @@
    49.221
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5457,8 +5346,7 @@
    18.156
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5508,8 +5396,7 @@
    31.238
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5553,8 +5440,7 @@
    37.42
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -5605,8 +5491,7 @@
    0.55
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5656,8 +5541,7 @@
    41.474
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5705,8 +5589,7 @@
    12.715
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5750,8 +5633,7 @@
    0.64
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5796,8 +5678,7 @@
    -11.884
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5841,8 +5722,7 @@
    17.271
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5889,8 +5769,7 @@
    40.155
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5934,8 +5813,7 @@
    36.34
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -5982,8 +5860,7 @@
    29.339
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6027,8 +5904,7 @@
    19.427
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6079,8 +5955,7 @@
    48.361
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6130,8 +6005,7 @@
    18.488
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6179,8 +6053,7 @@
    33.919
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6224,8 +6097,7 @@
    13.903
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6272,8 +6144,7 @@
    47.138
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6322,8 +6193,7 @@
    7.614
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6371,8 +6241,7 @@
    6.451
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6420,8 +6289,7 @@
    -29.579
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6470,8 +6338,7 @@
    55.325
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6521,8 +6388,7 @@
    49.766
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6571,8 +6437,7 @@
    56.86
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6623,8 +6488,7 @@
    27.016
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6672,8 +6536,7 @@
    29.773
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -6719,8 +6582,7 @@
    43.74
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6767,8 +6629,7 @@
    47.187
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6821,8 +6682,7 @@
    42.785
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6870,8 +6730,7 @@
    18.078
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -6916,8 +6775,7 @@
    -19.318
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -6962,8 +6820,7 @@
    7.11
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7013,8 +6870,7 @@
    41.595
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7066,8 +6922,7 @@
    17.313
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7117,8 +6972,7 @@
    21.094
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7165,8 +7019,7 @@
    46.955
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7206,8 +7059,7 @@
    22.158
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7252,8 +7104,7 @@
    16.233
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7297,8 +7148,7 @@
    14.656
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7347,8 +7197,7 @@
    20.22
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7396,8 +7245,7 @@
    16.738
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7442,8 +7290,7 @@
    35.921
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7487,8 +7334,7 @@
    -20.187
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7532,8 +7378,7 @@
    3.823
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7582,8 +7427,7 @@
    -13.204
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7631,8 +7475,7 @@
    23.926
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7684,8 +7527,7 @@
    3.814
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7736,8 +7578,7 @@
    -17.192
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7788,8 +7629,7 @@
    -22.069
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7833,8 +7673,7 @@
    -21.305
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7886,8 +7725,7 @@
    17.411
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7931,8 +7769,7 @@
    -29.035
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -7981,8 +7818,7 @@
    9.592
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8029,8 +7865,7 @@
    12.843
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8081,8 +7916,7 @@
    52.262
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8132,8 +7966,7 @@
    63.981
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8180,8 +8013,7 @@
    28.257
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": false
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -8226,8 +8058,7 @@
    -0.521
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8271,8 +8102,7 @@
    -19.049
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8317,8 +8147,7 @@
    -41.719
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8366,8 +8195,7 @@
    20.582
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8415,8 +8243,7 @@
    8.517
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8466,8 +8293,7 @@
    -9.109
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8511,8 +8337,7 @@
    -15.158
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8558,8 +8383,7 @@
    -6.475
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8604,8 +8428,7 @@
    11.717
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8655,8 +8478,7 @@
    29.883
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": false
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -8708,8 +8530,7 @@
    52.109
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8753,8 +8574,7 @@
    46.93
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -8798,8 +8618,7 @@
    -24.414
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8845,8 +8664,7 @@
    18.224
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -8899,8 +8717,7 @@
    31.917
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": false
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -8946,8 +8763,7 @@
    39.604
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -8991,8 +8807,7 @@
    7.197
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9041,8 +8856,7 @@
    -23.208
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9088,8 +8902,7 @@
    25.312
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9133,8 +8946,7 @@
    -21.119
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -9184,8 +8996,7 @@
    45.849
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9238,8 +9049,7 @@
    44.212
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9298,8 +9108,7 @@
    66.036
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9350,8 +9159,7 @@
    -1.993
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9403,8 +9211,7 @@
    24.086
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9448,8 +9255,7 @@
    -8.911
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9494,8 +9300,7 @@
    -6.497
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9548,8 +9353,7 @@
    15.958
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9596,8 +9400,7 @@
    62.381
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9644,8 +9447,7 @@
    1.359
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9689,8 +9491,7 @@
    -23.461
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -9739,8 +9540,7 @@
    46.116
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9784,8 +9584,7 @@
    78.773
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -9835,8 +9634,7 @@
    48.711
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9883,8 +9681,7 @@
    8.562
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9930,8 +9727,7 @@
    43.936
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -9981,8 +9777,7 @@
    14.366
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10031,8 +9826,7 @@
    6.047
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10080,8 +9874,7 @@
    4.131
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10132,8 +9925,7 @@
    7.284
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10177,8 +9969,7 @@
    0.444
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10225,8 +10016,7 @@
    13.736
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10273,8 +10063,7 @@
    18.041
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10323,8 +10112,7 @@
    35.019
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10376,8 +10164,7 @@
    -26.561
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10421,8 +10208,7 @@
    21.78
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10474,8 +10260,7 @@
    15.275
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10514,8 +10299,7 @@
    -49.079
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10563,8 +10347,7 @@
    8.522
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10613,8 +10396,7 @@
    15.079
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10664,8 +10446,7 @@
    38.536
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10704,8 +10485,7 @@
    -8.97
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10751,8 +10531,7 @@
    -8.824
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10802,8 +10581,7 @@
    39.126
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10850,8 +10628,7 @@
    34.089
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10896,8 +10673,7 @@
    -20.052
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10950,8 +10726,7 @@
    39.136
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -10995,8 +10770,7 @@
    10.469
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11040,8 +10814,7 @@
    -7.758
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11085,8 +10858,7 @@
    23.749
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11140,8 +10912,7 @@
    -6.268
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11193,8 +10964,7 @@
    49.197
   ],
   "map": {
-   "claim": true,
-   "openStreetMap": true
+   "claim": true
   },
   "eligibility": {
    "flag": true,
@@ -11245,8 +11015,7 @@
    1.275
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11285,8 +11054,7 @@
    15.772
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -11333,8 +11101,7 @@
    44.758
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11381,8 +11148,7 @@
    -32.79
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11433,8 +11199,7 @@
    41.776
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11481,8 +11246,7 @@
    41.903
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11526,8 +11290,7 @@
    13.216
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11575,8 +11338,7 @@
    7.126
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11620,8 +11382,7 @@
    18.51
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11665,8 +11426,7 @@
    17.98
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11714,8 +11474,7 @@
    16.54
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": true
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11761,8 +11520,7 @@
    -16.191
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11806,8 +11564,7 @@
    -13.739
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -11852,8 +11609,7 @@
    -13.755
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11903,8 +11659,7 @@
    42.572
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11951,8 +11706,7 @@
    15.913
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -11996,8 +11750,7 @@
    -12.817
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": false,
@@ -12066,8 +11819,7 @@
    -28.974
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -12119,8 +11871,7 @@
    -13.457
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
@@ -12172,8 +11923,7 @@
    -18.995
   ],
   "map": {
-   "claim": false,
-   "openStreetMap": false
+   "claim": false
   },
   "eligibility": {
    "flag": true,
