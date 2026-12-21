@@ -123,7 +123,7 @@ Offline, a page that was never cached falls back to its nearest cached parent pa
 
 ## Daily challenge
 
-Ten questions per mode per day, the same for everyone, released at 00:00 UTC from the launch date (`DAILY_EPOCH`, 2027-01-01). The pool is the countries scope (197 entities per mode).
+Ten questions per mode per day, the same for everyone, released at 00:00 UTC from the launch date (`DAILY_EPOCH`, 2026-12-22). The pool is the countries scope (197 entities per mode).
 
 **Selection (`src/domain/daily.ts`).** Each eligible id gets a score from the day's seed and the id alone (`seedFromString`), and the 10 lowest win. Unlike a shuffle of the whole pool, adding or removing an entity only changes the days where it ranks in the top 10.
 

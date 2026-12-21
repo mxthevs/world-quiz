@@ -64,7 +64,8 @@ describe('daily dates', () => {
     expect(nextReleaseAt(at('2027-05-10T00:00:00Z'))).toBe(at('2027-05-11T00:00:00Z'));
     // Before launch, the next release is the launch itself.
     expect(nextReleaseAt(at('2026-12-01T10:00:00Z'))).toBe(dayStart(DAILY_EPOCH));
-    expect(latestDailyKey(at('2026-12-31T23:00:00Z'))).toBeNull();
+    expect(latestDailyKey(at('2026-12-21T23:59:59Z'))).toBeNull();
+    expect(latestDailyKey(at('2026-12-22T00:00:00Z'))).toBe('2026-12-22');
     expect(latestDailyKey(at('2027-01-01T00:00:00Z'))).toBe('2027-01-01');
   });
 });
