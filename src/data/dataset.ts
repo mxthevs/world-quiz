@@ -43,3 +43,12 @@ export function flagUrl(id: EntityId): string {
 export function silhouetteUrl(id: EntityId): string {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/silhouettes/${id}.svg`;
 }
+
+/** Locator map: the default boundaries, or the entity's own claim. */
+export type MapVariant = 'default' | 'claim';
+
+/** Map file; `detail` is the finer level loaded when zooming in. */
+export function mapUrl(id: EntityId, variant: MapVariant, detail = false): string {
+  const name = `${id}${variant === 'claim' ? '.claim' : ''}${detail ? '.detail' : ''}`;
+  return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/maps/${name}.svg`;
+}

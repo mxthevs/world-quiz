@@ -230,6 +230,28 @@ const en = {
     silhouetteAlt: (name: string) => `Shape of ${name}`,
     sources: 'Data sources',
   },
+  map: {
+    label: (name: string) => `Map showing where ${name} is`,
+    roleDescription: 'map',
+    loading: 'Loading map…',
+    unavailable: 'The map could not be loaded.',
+    noScript: 'The map needs JavaScript.',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    reset: 'Reset view',
+    /** Shown when the page scrolls over the map with the mouse wheel. */
+    wheelHint: 'Use Ctrl + scroll (⌘ + scroll on a Mac) to zoom the map',
+    /** Shown on touch screens until the map is tapped. */
+    touchHint: 'Tap the map to move and zoom it',
+    keyboardHint: 'Arrow keys move the map, + and − zoom, 0 resets.',
+    view: 'Boundaries',
+    viewDefault: 'Default',
+    viewClaim: (name: string) => `As claimed by ${name}`,
+    defaultNote: 'Boundaries as administered on the ground.',
+    credit: 'Map data',
+    naturalEarth: 'Natural Earth',
+    openStreetMap: '© OpenStreetMap contributors',
+  },
   categories: {
     sovereign: 'UN member state',
     observer: 'UN observer state',

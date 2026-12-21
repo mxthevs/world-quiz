@@ -66,6 +66,13 @@ export interface Entity {
   officialLanguages: string[];
   borders: EntityId[];
   centroid: [number, number];
+  /** Locator map on the details page (public/maps/, see docs/DATASET.md, "Maps"). */
+  map: {
+    /** A second map shows the entity's own claim (`<id>.claim.svg`). */
+    claim: boolean;
+    /** The map shows OpenStreetMap data and must credit it. */
+    openStreetMap: boolean;
+  };
   eligibility: {
     flag: boolean;
     silhouette: boolean;
@@ -80,6 +87,8 @@ export interface EntityLocale {
   slug: string;
   capitals: Record<string, { name: string; aliases: string[] }>;
   note: string | null;
+  /** What the claim map adds to the default one (null without a claim map). */
+  claimNote: string | null;
 }
 
 export interface LocaleData {

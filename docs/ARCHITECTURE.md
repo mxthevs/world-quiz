@@ -10,7 +10,7 @@ src/data/        generated dataset + typed access (the single entry point to the
 src/domain/      game rules in plain TypeScript, no React or DOM
 src/storage/     local persistence behind an interface (StorageAdapter)
 src/i18n/        locales, UI strings, localized routes, formatting
-src/features/    interactive components (quiz, country list, history)
+src/features/    interactive components (quiz, country list, history, map)
 src/components/  static Astro components (header, country details)
 src/pages/       routes
 src/og/          preview image generation (build time)
@@ -115,9 +115,20 @@ Crawlers read `robots.txt` only at the root of a host, so on a project site (`ht
 2. Define the accepted answers in `answerKey` (`src/domain/answers.ts`).
 3. Render the question in `Prompt.tsx` and add the strings to `messages/*`.
 
+## Locator map
+
+The details page (`src/components/CountryMap.astro`) shows a map generated at build time by the data pipeline (see [DATASET.md](DATASET.md#maps)): a pre-projected SVG with classes for the theme colors. `src/features/map/mapView.ts` is plain DOM code, no React and no map library:
+
+- **Loading:** the map is fetched when it nears the viewport, parsed as SVG and inserted inline, so the theme's CSS colors it. The finer level (`<id>.detail.svg`) is fetched once the view is three times closer than the start, and drawn inside its window while the starting level is clipped out there.
+- **Pan and zoom:** the view is a center and a width in SVG units, applied as the `viewBox`, so strokes keep their width (`vector-effect: non-scaling-stroke`). Mouse drag, Ctrl/⌘ + wheel (and trackpad pinch), double click, two-finger pinch, the +/−/reset buttons and the keyboard (arrows, +, −, 0 when the map has focus).
+- **Page scrolling first:** the plain wheel and a one-finger swipe scroll the page and show a hint. A click or tap on the map activates it (then the wheel zooms and one finger pans) until the user interacts elsewhere.
+- **Small entities:** a ring marker at the start; as the entity grows on screen, a glow and a crisp edge fade in (`--map-reveal`).
+- **Claim view:** where the dataset has one, a switch loads `<id>.claim.svg` in the same frame and keeps the current view.
+- **Failure:** if the map cannot load, the frame shows a message and the controls stay hidden; the rest of the page is static HTML and unaffected. If only the finer level fails, the starting level stays.
+
 ## Offline
 
-`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages and preview images are cached as they are visited. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
+`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages, their maps (`maps/`, about 25 MB in all) and preview images are cached as they are visited. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
 
 Offline, a page that was never cached falls back to its nearest cached parent path, so every daily URL finds the daily page. Daily question lists (`/api/daily/*`) are cached like assets once loaded, so a day already opened replays offline; `/api/today` is never cached.
 

@@ -34,10 +34,11 @@ pnpm run dev         # http://localhost:4321
 | `pnpm test`           | Unit and dataset tests (Vitest)                                     |
 | `pnpm run test:e2e`   | End-to-end tests (Playwright; build first)                          |
 | `pnpm run data:fetch` | Downloads the raw geographic sources (Natural Earth)                |
-| `pnpm run data`       | Regenerates silhouettes and the dataset from the sources            |
+| `pnpm run data`       | Regenerates silhouettes, maps and the dataset from the sources      |
+| `pnpm run data:osm`   | Refreshes the OpenStreetMap microstate outlines (rarely needed)     |
 | `pnpm run icons`      | Regenerates the app icons from `public/favicon.svg`                 |
 
-The generated dataset (`src/data/generated/`, `public/flags/`, `public/silhouettes/`) is committed. You only need to run the data pipeline to change or update the data.
+The generated dataset (`src/data/generated/`, `public/flags/`, `public/silhouettes/`, `public/maps/`) is committed. You only need to run the data pipeline to change or update the data.
 
 ## Contributing
 

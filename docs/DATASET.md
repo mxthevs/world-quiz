@@ -5,6 +5,7 @@ A single dataset feeds the quizzes, the country list and the details pages. It i
 - `src/data/generated/entities.json`: locale-independent data
 - `src/data/generated/i18n/<locale>.json`: names, aliases, slugs, capitals, notes
 - `public/flags/<id>.svg` and `public/silhouettes/<id>.svg`
+- `public/maps/<id>[.claim][.detail].svg` (locator maps, see [Maps](#maps))
 
 The types live in `src/data/types.ts`.
 
@@ -49,20 +50,21 @@ Entities for which the question makes no sense are left out of a mode:
 
 ## Fields and sources
 
-| Field                                   | Source                                                                    | License            |
-| --------------------------------------- | ------------------------------------------------------------------------- | ------------------ |
-| ISO alpha-2, alpha-3 and numeric codes  | Unicode CLDR (`codeMappings`)                                             | Unicode License v3 |
-| Short names (pt, en) and variants       | Unicode CLDR (`territories`)                                              | Unicode License v3 |
-| Official names, aliases, endonyms       | Curated (`curated/names.mjs`)                                             | MIT (this project) |
-| Continent and subregion (UN M49)        | Unicode CLDR (`territoryContainment`)                                     | Unicode License v3 |
-| Current currencies (ISO 4217) and names | Unicode CLDR (`currencyData`, `currencies`)                               | Unicode License v3 |
-| Official languages                      | countries-list, with additions                                            | MIT                |
-| Language names                          | Unicode CLDR (`languages`)                                                | Unicode License v3 |
-| Calling code                            | countries-list                                                            | MIT                |
-| Capitals                                | countries-list as a base, reviewed and completed (`curated/capitals.mjs`) | MIT                |
-| Internet domain                         | `.` + alpha-2, with IANA exceptions (`.uk`; null where not delegated)     | —                  |
-| Silhouette, area, borders, centroid     | Computed from Natural Earth 1:10m                                         | Public domain      |
-| Flags                                   | flag-icons                                                                | MIT                |
+| Field                                   | Source                                                                    | License             |
+| --------------------------------------- | ------------------------------------------------------------------------- | ------------------- |
+| ISO alpha-2, alpha-3 and numeric codes  | Unicode CLDR (`codeMappings`)                                             | Unicode License v3  |
+| Short names (pt, en) and variants       | Unicode CLDR (`territories`)                                              | Unicode License v3  |
+| Official names, aliases, endonyms       | Curated (`curated/names.mjs`)                                             | MIT (this project)  |
+| Continent and subregion (UN M49)        | Unicode CLDR (`territoryContainment`)                                     | Unicode License v3  |
+| Current currencies (ISO 4217) and names | Unicode CLDR (`currencyData`, `currencies`)                               | Unicode License v3  |
+| Official languages                      | countries-list, with additions                                            | MIT                 |
+| Language names                          | Unicode CLDR (`languages`)                                                | Unicode License v3  |
+| Calling code                            | countries-list                                                            | MIT                 |
+| Capitals                                | countries-list as a base, reviewed and completed (`curated/capitals.mjs`) | MIT                 |
+| Internet domain                         | `.` + alpha-2, with IANA exceptions (`.uk`; null where not delegated)     | —                   |
+| Silhouette, area, borders, centroid     | Computed from Natural Earth 1:10m                                         | Public domain       |
+| Maps                                    | Natural Earth 1:10m; OpenStreetMap for 7 microstates (see [Maps](#maps))  | Public domain; ODbL |
+| Flags                                   | flag-icons                                                                | MIT                 |
 
 The **area** is computed from the Natural Earth geometry on a sphere and shown as approximate. For Antarctica the value is replaced with 14.2 million km², because the Natural Earth outline excludes the ice shelves.
 
@@ -83,15 +85,35 @@ A value that does not exist or does not apply is always `null` (scalar fields) o
 
 Manual adjustments live in `curated/silhouettes.mjs`: Antarctica is centered on the South Pole, and the United States shows the 48 contiguous states and Alaska, without Hawaii.
 
+## Maps
+
+Each details page has a locator map. `data-pipeline/build-maps.mjs` (part of `pnpm run data:geo`) pre-projects it to SVG, so the browser only draws paths and needs no map library or tile service:
+
+1. **Same territory as the silhouettes.** The Natural Earth map units are grouped by `lib/map-units.mjs`, shared with `build-geo.mjs`.
+2. **Projection.** Azimuthal equal-area, centered on the entity and clipped to a cap around it (5° for microstates up to a hemisphere for Russia), fitted to a 1000×750 frame. Entities across the antimeridian (Fiji, Kiribati) or around a pole (Antarctica) need no special case. `curated/maps.mjs` (`MAP_OVERRIDES`) sets a center where the centroid is a poor one (Antarctica, the scattered US Minor Outlying Islands).
+3. **Starting view.** The entity with a margin, at least 200 km across, so a microstate starts with its surroundings in view. Parts too small to see at that view and away from the rest of the entity get a ring marker.
+4. **Two levels of detail.** `<id>.svg` is simplified for the starting view (0.6 px on an 800 px plate) and loads with the page; `<id>.detail.svg` is about five times finer, covers the area around the entity, and loads only when the view is three times closer than the start.
+5. **Zoom cap.** About 50 km across (the scale Natural Earth 1:10m holds up to), and 1.5 km for the OpenStreetMap microstates.
+6. **Clean lines.** Coastlines are not stroked: the fill against the sea is the edge, so fjords and archipelagos stay clean. Only land borders are drawn, as thin lines.
+
+The files hold classes and view metadata, no colors: the `.map-*` rules in `src/styles/global.css` style them for both themes, and `src/features/map/mapView.ts` adds pan and zoom.
+
+**Microstates.** Natural Earth draws Vatican City with 7 points. For the microstates in `OSM_OUTLINES` (Andorra, Gibraltar, Liechtenstein, Macau, Monaco, San Marino, Vatican City), `data-pipeline/fetch-osm.mjs` (`pnpm run data:osm`) extracts the OpenStreetMap outline, plus the land in a box around it for the coastal ones. The source is geo-maps v0.6.0 `countries-land-10m` (OpenStreetMap, 2018, clipped to the coastline), pinned by hash. That download is 168 MB, so the result is committed in `curated/osm/microstates.geojson`, run by hand, and reviewed like any curated change; CI does not download it. OpenStreetMap data is licensed under the ODbL: that file stays under the ODbL, and every map that shows it credits "© OpenStreetMap contributors" (`map.openStreetMap` in the dataset). On a neighbor's map, these outlines appear only in the finer level.
+
+**Claims.** By default the maps follow Natural Earth's de facto boundaries. Where an entity's own view of its territory differs, `CLAIM_VIEWS_TABLE` in `curated/maps.mjs` adds a second map, `<id>.claim.svg`, drawn from Natural Earth's point-of-view edition for that country, in the same frame, with a short note in each locale. The details page then offers a switch between the two. Natural Earth publishes 31 point-of-view editions; only those where the country's own territory changes are listed (Argentina, China, India, Japan, Morocco, Nepal, Pakistan, Palestine, Portugal, Ukraine). Taiwan's edition is left out on purpose: it draws the whole of China as the Republic of China.
+
+Note that in Natural Earth's default view Crimea is part of Russia. This applies to the silhouettes, areas and borders too; Ukraine's claim map shows it as Ukrainian.
+
 ## How to update
 
 ```bash
 pnpm run data:fetch  # downloads Natural Earth (data-pipeline/sources/, not tracked by git)
-pnpm run data        # silhouettes + dataset
+pnpm run data        # silhouettes + maps + dataset (the maps take a few minutes)
+pnpm run data:osm    # only to refresh the OpenStreetMap microstate outlines (168 MB download)
 pnpm test            # validates integrity
 ```
 
-The Natural Earth download is pinned to a commit and checked against a SHA-256 hash in `data-pipeline/fetch-sources.mjs`; the script fails if the file differs. To move to a newer Natural Earth release, change the commit there, run `pnpm run data:fetch`, copy the hash from the error into the script and regenerate with `pnpm run data`.
+The Natural Earth downloads (map units and the point-of-view editions in `CLAIM_VIEWS_TABLE`) are pinned to a commit and checked against a SHA-256 hash in `data-pipeline/fetch-sources.mjs`; the script fails if the file differs. To move to a newer Natural Earth release, change the commit there, run `pnpm run data:fetch`, copy the hash from the error into the script and regenerate with `pnpm run data`.
 
 To update names, currencies or codes from CLDR, update the `cldr-*` packages and run `pnpm run data:build`. Every manual fix goes into `data-pipeline/curated/`, never directly into the generated files.
 
@@ -102,6 +124,7 @@ The dataset tests (`tests/dataset/`) check:
 - counts per category;
 - uniqueness of IDs, codes and slugs;
 - border symmetry;
-- that the assets exist;
+- that the assets exist, including every map and claim map;
+- that each map has a valid frame, starting view, zoom cap and entity box, and that the OpenStreetMap microstates credit OpenStreetMap;
 - names and capitals in every locale;
 - that no accepted name belongs to two entities.

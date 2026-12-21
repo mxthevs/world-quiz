@@ -8,6 +8,8 @@ test-results/
 src/data/generated/
 data-pipeline/generated/
 data-pipeline/sources/
+# Extracted from OpenStreetMap by data-pipeline/fetch-osm.mjs (kept compact)
+data-pipeline/curated/osm/
 public/
 
 pnpm-lock.yaml

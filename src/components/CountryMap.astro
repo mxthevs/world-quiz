@@ -1,0 +1,188 @@
+---
+// Locator map of an entity: a pre-projected SVG (data-pipeline/build-maps.mjs) loaded when the map
+// nears the viewport, with pan and zoom (src/features/map/mapView.ts). If the map cannot load, the
+// frame shows a message and the rest of the page is unaffected.
+import { getEntity, mapUrl } from '@/data/dataset';
+import { localeData } from '@/data/static';
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+const { locale, id } = Astro.props;
+const m = t(locale).map;
+const e = getEntity(id);
+const n = localeData(locale).entities[id]!;
+
+const variants = {
+  default: {
+    url: mapUrl(id, 'default'),
+    detailUrl: mapUrl(id, 'default', true),
+    note: e.map.claim ? m.defaultNote : '',
+  },
+  ...(e.map.claim && {
+    claim: {
+      url: mapUrl(id, 'claim'),
+      detailUrl: mapUrl(id, 'claim', true),
+      note: n.claimNote ?? '',
+    },
+  }),
+};
+const texts = {
+  loading: m.loading,
+  unavailable: m.unavailable,
+  wheelHint: m.wheelHint,
+  touchHint: m.touchHint,
+};
+const hintId = `map-keys-${id}`;
+const noteId = `map-note-${id}`;
+---
+
+<section
+  class="grid gap-3"
+  data-map
+  data-variants={JSON.stringify(variants)}
+  data-texts={JSON.stringify(texts)}
+>
+  {e.map.claim && (
+    <fieldset class="min-w-0">
+      <legend class="mb-2 text-sm text-muted">{m.view}</legend>
+      <div class="flex flex-wrap gap-1.5">
+        {(['default', 'claim'] as const).map((v) => (
+          <label class="map-view-option relative cursor-pointer rounded-lg border px-3 py-2 text-sm transition-colors select-none has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ocean">
+            <input
+              type="radio"
+              name={`map-view-${id}`}
+              value={v}
+              checked={v === 'default'}
+              data-map-variant
+              aria-describedby={noteId}
+              class="sr-only"
+            />
+            {v === 'default' ? m.viewDefault : m.viewClaim(n.name)}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+
+  <figure class="plate plate-map relative aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
+    {/* eslint-disable astro/jsx-a11y/no-noninteractive-tabindex -- the stage is a keyboard-operated
+    control (arrows pan, + and − zoom, see mapView.ts), so it must be focusable */}
+    <div
+      class="map-stage absolute inset-0 rounded-[inherit] overflow-hidden"
+      data-map-stage
+      role="application"
+      aria-roledescription={m.roleDescription}
+      tabindex="0"
+      aria-label={m.label(n.name)}
+      aria-describedby={hintId}
+    ></div>
+    {/* eslint-enable astro/jsx-a11y/no-noninteractive-tabindex */}
+    <p
+      class="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-muted"
+      data-map-status
+      aria-live="polite"
+    >
+      {m.loading}
+    </p>
+    <noscript>
+      <p class="absolute inset-0 flex items-center justify-center bg-panel p-6 text-center text-sm text-muted">
+        {m.noScript}
+      </p>
+    </noscript>
+    <p
+      class="map-hint pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-lg bg-paper/90 px-3 py-1.5 text-center text-sm text-ink opacity-0 ring-1 ring-line"
+      data-map-hint
+      aria-hidden="true"
+    ></p>
+    <div class="map-controls absolute right-3 bottom-3 grid gap-1">
+      <button
+        type="button"
+        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line disabled:opacity-40"
+        data-map-zoom="in"
+        aria-label={m.zoomIn}
+        title={m.zoomIn}
+      >
+        +
+      </button>
+      <button
+        type="button"
+        class="btn-ghost grid size-9 place-items-center bg-paper/90 text-lg leading-none ring-1 ring-line disabled:opacity-40"
+        data-map-zoom="out"
+        aria-label={m.zoomOut}
+        title={m.zoomOut}
+      >
+        −
+      </button>
+      <button
+        type="button"
+        class="btn-ghost grid size-9 place-items-center bg-paper/90 ring-1 ring-line"
+        data-map-zoom="reset"
+        aria-label={m.reset}
+        title={m.reset}
+      >
+        <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true">
+          <path
+            d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </figure>
+  <p id={hintId} class="sr-only">
+    {m.keyboardHint}
+  </p>
+
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <p id={noteId} class="text-sm text-muted" data-map-note aria-live="polite">
+      {variants.default.note}
+    </p>
+    <p class="text-xs text-muted">
+      {`${m.credit}: `}
+      <a
+        class="underline underline-offset-4 decoration-line hover:decoration-ink"
+        href="https://www.naturalearthdata.com/"
+      >
+        {m.naturalEarth}
+      </a>
+      {e.map.openStreetMap && ' · '}
+      {e.map.openStreetMap && (
+        <a
+          class="underline underline-offset-4 decoration-line hover:decoration-ink"
+          href="https://www.openstreetmap.org/copyright"
+        >
+          {m.openStreetMap}
+        </a>
+      )}
+    </p>
+  </div>
+</section>
+
+<style>
+  .map-view-option {
+    border-color: var(--color-line);
+    color: var(--color-muted);
+  }
+  .map-view-option:hover {
+    border-color: var(--color-muted);
+    color: var(--color-ink);
+  }
+  .map-view-option:has(:checked) {
+    border-color: var(--color-ocean);
+    background: var(--color-ocean-soft);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  import { initMaps } from '@/features/map/mapView';
+  initMaps();
+</script>

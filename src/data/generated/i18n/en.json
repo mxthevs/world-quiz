@@ -11,7 +11,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "united-arab-emirates": {
    "name": "United Arab Emirates",
@@ -29,7 +30,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "afghanistan": {
    "name": "Afghanistan",
@@ -42,7 +44,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "antigua-and-barbuda": {
    "name": "Antigua and Barbuda",
@@ -61,7 +64,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "anguilla": {
    "name": "Anguilla",
@@ -76,7 +80,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "albania": {
    "name": "Albania",
@@ -94,7 +99,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "armenia": {
    "name": "Armenia",
@@ -109,7 +115,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "angola": {
    "name": "Angola",
@@ -122,7 +129,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "antarctica": {
    "name": "Antarctica",
@@ -130,7 +138,8 @@
    "aliases": [],
    "slug": "antarctica",
    "capitals": {},
-   "note": "Governed by the Antarctic Treaty System; territorial claims are suspended under the treaty."
+   "note": "Governed by the Antarctic Treaty System; territorial claims are suspended under the treaty.",
+   "claimNote": null
   },
   "argentina": {
    "name": "Argentina",
@@ -143,7 +152,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes the Falkland Islands, South Georgia and the South Sandwich Islands, which Argentina claims."
   },
   "american-samoa": {
    "name": "American Samoa",
@@ -156,7 +166,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "austria": {
    "name": "Austria",
@@ -173,7 +184,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "australia": {
    "name": "Australia",
@@ -186,7 +198,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "aruba": {
    "name": "Aruba",
@@ -199,7 +212,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "aland-islands": {
    "name": "Åland Islands",
@@ -218,7 +232,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "azerbaijan": {
    "name": "Azerbaijan",
@@ -235,7 +250,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bosnia-and-herzegovina": {
    "name": "Bosnia and Herzegovina",
@@ -254,7 +270,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "barbados": {
    "name": "Barbados",
@@ -267,7 +284,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bangladesh": {
    "name": "Bangladesh",
@@ -282,7 +300,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "belgium": {
    "name": "Belgium",
@@ -302,7 +321,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "burkina-faso": {
    "name": "Burkina Faso",
@@ -315,7 +335,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bulgaria": {
    "name": "Bulgaria",
@@ -328,7 +349,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bahrain": {
    "name": "Bahrain",
@@ -341,7 +363,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "burundi": {
    "name": "Burundi",
@@ -354,7 +377,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "benin": {
    "name": "Benin",
@@ -371,7 +395,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-barthelemy": {
    "name": "Saint Barthélemy",
@@ -390,7 +415,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bermuda": {
    "name": "Bermuda",
@@ -405,7 +431,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "brunei": {
    "name": "Brunei",
@@ -418,7 +445,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bolivia": {
    "name": "Bolivia",
@@ -435,7 +463,8 @@
      "aliases": []
     }
    },
-   "note": "Sucre is the constitutional capital; La Paz is the seat of government."
+   "note": "Sucre is the constitutional capital; La Paz is the seat of government.",
+   "claimNote": null
   },
   "caribbean-netherlands": {
    "name": "Caribbean Netherlands",
@@ -452,7 +481,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "brazil": {
    "name": "Brazil",
@@ -467,7 +497,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bahamas": {
    "name": "Bahamas",
@@ -482,7 +513,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bhutan": {
    "name": "Bhutan",
@@ -495,7 +527,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "bouvet-island": {
    "name": "Bouvet Island",
@@ -506,7 +539,8 @@
    ],
    "slug": "bouvet-island",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "botswana": {
    "name": "Botswana",
@@ -519,7 +553,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "belarus": {
    "name": "Belarus",
@@ -532,7 +567,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "belize": {
    "name": "Belize",
@@ -545,7 +581,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "canada": {
    "name": "Canada",
@@ -558,7 +595,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cocos-keeling-islands": {
    "name": "Cocos (Keeling) Islands",
@@ -574,7 +612,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "dr-congo": {
    "name": "Democratic Republic of the Congo",
@@ -595,7 +634,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "central-african-republic": {
    "name": "Central African Republic",
@@ -610,7 +650,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "congo": {
    "name": "Republic of the Congo",
@@ -629,7 +670,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "switzerland": {
    "name": "Switzerland",
@@ -649,7 +691,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cote-divoire": {
    "name": "Côte d'Ivoire",
@@ -669,7 +712,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cook-islands": {
    "name": "Cook Islands",
@@ -682,7 +726,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "chile": {
    "name": "Chile",
@@ -697,7 +742,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cameroon": {
    "name": "Cameroon",
@@ -712,7 +758,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "china": {
    "name": "China",
@@ -730,7 +777,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes Taiwan and Arunachal Pradesh, which China claims."
   },
   "colombia": {
    "name": "Colombia",
@@ -743,7 +791,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "costa-rica": {
    "name": "Costa Rica",
@@ -756,7 +805,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cuba": {
    "name": "Cuba",
@@ -771,7 +821,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cape-verde": {
    "name": "Cape Verde",
@@ -786,7 +837,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "curacao": {
    "name": "Curaçao",
@@ -799,7 +851,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "christmas-island": {
    "name": "Christmas Island",
@@ -812,7 +865,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cyprus": {
    "name": "Cyprus",
@@ -827,7 +881,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "czechia": {
    "name": "Czechia",
@@ -846,7 +901,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "germany": {
    "name": "Germany",
@@ -861,7 +917,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "djibouti": {
    "name": "Djibouti",
@@ -878,7 +935,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "denmark": {
    "name": "Denmark",
@@ -895,7 +953,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "dominica": {
    "name": "Dominica",
@@ -908,7 +967,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "dominican-republic": {
    "name": "Dominican Republic",
@@ -921,7 +981,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "algeria": {
    "name": "Algeria",
@@ -936,7 +997,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "ecuador": {
    "name": "Ecuador",
@@ -949,7 +1011,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "estonia": {
    "name": "Estonia",
@@ -964,7 +1027,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "egypt": {
    "name": "Egypt",
@@ -977,7 +1041,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "western-sahara": {
    "name": "Western Sahara",
@@ -994,7 +1059,8 @@
      ]
     }
    },
-   "note": "Non-self-governing territory according to the UN. Sovereignty is disputed between Morocco and the Sahrawi Arab Democratic Republic."
+   "note": "Non-self-governing territory according to the UN. Sovereignty is disputed between Morocco and the Sahrawi Arab Democratic Republic.",
+   "claimNote": null
   },
   "eritrea": {
    "name": "Eritrea",
@@ -1009,7 +1075,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "spain": {
    "name": "Spain",
@@ -1024,7 +1091,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "ethiopia": {
    "name": "Ethiopia",
@@ -1037,7 +1105,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "finland": {
    "name": "Finland",
@@ -1052,7 +1121,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "fiji": {
    "name": "Fiji",
@@ -1065,7 +1135,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "falkland-islands": {
    "name": "Falkland Islands",
@@ -1085,7 +1156,8 @@
      ]
     }
    },
-   "note": "British Overseas Territory; sovereignty is claimed by Argentina."
+   "note": "British Overseas Territory; sovereignty is claimed by Argentina.",
+   "claimNote": null
   },
   "micronesia": {
    "name": "Micronesia",
@@ -1100,7 +1172,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "faroe-islands": {
    "name": "Faroe Islands",
@@ -1120,7 +1193,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "france": {
    "name": "France",
@@ -1133,7 +1207,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "gabon": {
    "name": "Gabon",
@@ -1146,7 +1221,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "united-kingdom": {
    "name": "United Kingdom",
@@ -1163,7 +1239,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "grenada": {
    "name": "Grenada",
@@ -1179,7 +1256,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "georgia": {
    "name": "Georgia",
@@ -1194,7 +1272,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "french-guiana": {
    "name": "French Guiana",
@@ -1209,7 +1288,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guernsey": {
    "name": "Guernsey",
@@ -1225,7 +1305,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "ghana": {
    "name": "Ghana",
@@ -1238,7 +1319,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "gibraltar": {
    "name": "Gibraltar",
@@ -1251,7 +1333,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "greenland": {
    "name": "Greenland",
@@ -1269,7 +1352,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "gambia": {
    "name": "Gambia",
@@ -1284,7 +1368,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guinea": {
    "name": "Guinea",
@@ -1299,7 +1384,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guadeloupe": {
    "name": "Guadeloupe",
@@ -1312,7 +1398,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "equatorial-guinea": {
    "name": "Equatorial Guinea",
@@ -1331,7 +1418,8 @@
      "aliases": []
     }
    },
-   "note": "Ciudad de la Paz was declared the capital by presidential decree in January 2026; ministries are moving from Malabo gradually."
+   "note": "Ciudad de la Paz was declared the capital by presidential decree in January 2026; ministries are moving from Malabo gradually.",
+   "claimNote": null
   },
   "greece": {
    "name": "Greece",
@@ -1348,7 +1436,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "south-georgia": {
    "name": "South Georgia and the South Sandwich Islands",
@@ -1360,7 +1449,8 @@
    ],
    "slug": "south-georgia",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guatemala": {
    "name": "Guatemala",
@@ -1376,7 +1466,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guam": {
    "name": "Guam",
@@ -1394,7 +1485,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guinea-bissau": {
    "name": "Guinea-Bissau",
@@ -1407,7 +1499,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "guyana": {
    "name": "Guyana",
@@ -1420,7 +1513,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "hong-kong": {
    "name": "Hong Kong",
@@ -1430,7 +1524,8 @@
    ],
    "slug": "hong-kong",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "heard-and-mcdonald-islands": {
    "name": "Heard Island and McDonald Islands",
@@ -1442,7 +1537,8 @@
    ],
    "slug": "heard-and-mcdonald-islands",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "honduras": {
    "name": "Honduras",
@@ -1455,7 +1551,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "croatia": {
    "name": "Croatia",
@@ -1470,7 +1567,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "haiti": {
    "name": "Haiti",
@@ -1483,7 +1581,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "hungary": {
    "name": "Hungary",
@@ -1498,7 +1597,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "indonesia": {
    "name": "Indonesia",
@@ -1511,7 +1611,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "ireland": {
    "name": "Ireland",
@@ -1529,7 +1630,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "israel": {
    "name": "Israel",
@@ -1548,7 +1650,8 @@
      ]
     }
    },
-   "note": "Israel designates Jerusalem as its capital, a status not recognized by most countries; many embassies are in Tel Aviv."
+   "note": "Israel designates Jerusalem as its capital, a status not recognized by most countries; many embassies are in Tel Aviv.",
+   "claimNote": null
   },
   "isle-of-man": {
    "name": "Isle of Man",
@@ -1561,7 +1664,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "india": {
    "name": "India",
@@ -1576,7 +1680,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes all of the former state of Jammu and Kashmir, Aksai Chin and the Shaksgam Valley, which India claims."
   },
   "british-indian-ocean-territory": {
    "name": "British Indian Ocean Territory",
@@ -1588,7 +1693,8 @@
    ],
    "slug": "british-indian-ocean-territory",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "iraq": {
    "name": "Iraq",
@@ -1601,7 +1707,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "iran": {
    "name": "Iran",
@@ -1616,7 +1723,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "iceland": {
    "name": "Iceland",
@@ -1631,7 +1739,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "italy": {
    "name": "Italy",
@@ -1648,7 +1757,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "jersey": {
    "name": "Jersey",
@@ -1664,7 +1774,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "jamaica": {
    "name": "Jamaica",
@@ -1677,7 +1788,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "jordan": {
    "name": "Jordan",
@@ -1690,7 +1802,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "japan": {
    "name": "Japan",
@@ -1708,7 +1821,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes the southern Kuril Islands (Northern Territories), which Japan claims."
   },
   "kenya": {
    "name": "Kenya",
@@ -1721,7 +1835,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "kyrgyzstan": {
    "name": "Kyrgyzstan",
@@ -1737,7 +1852,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cambodia": {
    "name": "Cambodia",
@@ -1750,7 +1866,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "kiribati": {
    "name": "Kiribati",
@@ -1765,7 +1882,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "comoros": {
    "name": "Comoros",
@@ -1778,7 +1896,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-kitts-and-nevis": {
    "name": "Saint Kitts and Nevis",
@@ -1796,7 +1915,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "north-korea": {
    "name": "North Korea",
@@ -1811,7 +1931,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "south-korea": {
    "name": "South Korea",
@@ -1826,7 +1947,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "kuwait": {
    "name": "Kuwait",
@@ -1841,7 +1963,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "cayman-islands": {
    "name": "Cayman Islands",
@@ -1856,7 +1979,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "kazakhstan": {
    "name": "Kazakhstan",
@@ -1873,7 +1997,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "laos": {
    "name": "Laos",
@@ -1889,7 +2014,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "lebanon": {
    "name": "Lebanon",
@@ -1902,7 +2028,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-lucia": {
    "name": "Saint Lucia",
@@ -1918,7 +2045,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "liechtenstein": {
    "name": "Liechtenstein",
@@ -1931,7 +2059,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sri-lanka": {
    "name": "Sri Lanka",
@@ -1952,7 +2081,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "liberia": {
    "name": "Liberia",
@@ -1965,7 +2095,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "lesotho": {
    "name": "Lesotho",
@@ -1978,7 +2109,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "lithuania": {
    "name": "Lithuania",
@@ -1993,7 +2125,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "luxembourg": {
    "name": "Luxembourg",
@@ -2010,7 +2143,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "latvia": {
    "name": "Latvia",
@@ -2025,7 +2159,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "libya": {
    "name": "Libya",
@@ -2038,7 +2173,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "morocco": {
    "name": "Morocco",
@@ -2051,7 +2187,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes Western Sahara, which Morocco claims."
   },
   "monaco": {
    "name": "Monaco",
@@ -2064,7 +2201,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "moldova": {
    "name": "Moldova",
@@ -2079,7 +2217,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "montenegro": {
    "name": "Montenegro",
@@ -2094,7 +2233,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-martin": {
    "name": "Saint Martin",
@@ -2111,7 +2251,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "madagascar": {
    "name": "Madagascar",
@@ -2124,7 +2265,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "marshall-islands": {
    "name": "Marshall Islands",
@@ -2137,7 +2279,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "north-macedonia": {
    "name": "North Macedonia",
@@ -2153,7 +2296,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mali": {
    "name": "Mali",
@@ -2166,7 +2310,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "myanmar": {
    "name": "Myanmar",
@@ -2185,7 +2330,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mongolia": {
    "name": "Mongolia",
@@ -2200,7 +2346,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "macao": {
    "name": "Macao",
@@ -2211,7 +2358,8 @@
    ],
    "slug": "macao",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "northern-mariana-islands": {
    "name": "Northern Mariana Islands",
@@ -2228,7 +2376,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "martinique": {
    "name": "Martinique",
@@ -2241,7 +2390,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mauritania": {
    "name": "Mauritania",
@@ -2254,7 +2404,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "montserrat": {
    "name": "Montserrat",
@@ -2271,7 +2422,8 @@
      "aliases": []
     }
    },
-   "note": "Plymouth, the official capital, was abandoned after volcanic eruptions in 1995–97; the government operates from Brades."
+   "note": "Plymouth, the official capital, was abandoned after volcanic eruptions in 1995–97; the government operates from Brades.",
+   "claimNote": null
   },
   "malta": {
    "name": "Malta",
@@ -2284,7 +2436,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mauritius": {
    "name": "Mauritius",
@@ -2297,7 +2450,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "maldives": {
    "name": "Maldives",
@@ -2310,7 +2464,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "malawi": {
    "name": "Malawi",
@@ -2323,7 +2478,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mexico": {
    "name": "Mexico",
@@ -2342,7 +2498,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "malaysia": {
    "name": "Malaysia",
@@ -2361,7 +2518,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mozambique": {
    "name": "Mozambique",
@@ -2376,7 +2534,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "namibia": {
    "name": "Namibia",
@@ -2389,7 +2548,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "new-caledonia": {
    "name": "New Caledonia",
@@ -2404,7 +2564,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "niger": {
    "name": "Niger",
@@ -2417,7 +2578,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "norfolk-island": {
    "name": "Norfolk Island",
@@ -2430,7 +2592,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "nigeria": {
    "name": "Nigeria",
@@ -2443,7 +2606,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "nicaragua": {
    "name": "Nicaragua",
@@ -2456,7 +2620,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "netherlands": {
    "name": "Netherlands",
@@ -2480,7 +2645,8 @@
      ]
     }
    },
-   "note": "Amsterdam is the constitutional capital; the government sits in The Hague."
+   "note": "Amsterdam is the constitutional capital; the government sits in The Hague.",
+   "claimNote": null
   },
   "norway": {
    "name": "Norway",
@@ -2496,7 +2662,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "nepal": {
    "name": "Nepal",
@@ -2509,7 +2676,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes the Kalapani area, which Nepal claims."
   },
   "nauru": {
    "name": "Nauru",
@@ -2524,7 +2692,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "niue": {
    "name": "Niue",
@@ -2537,7 +2706,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "new-zealand": {
    "name": "New Zealand",
@@ -2554,7 +2724,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "oman": {
    "name": "Oman",
@@ -2569,7 +2740,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "panama": {
    "name": "Panama",
@@ -2584,7 +2756,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "peru": {
    "name": "Peru",
@@ -2599,7 +2772,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "french-polynesia": {
    "name": "French Polynesia",
@@ -2614,7 +2788,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "papua-new-guinea": {
    "name": "Papua New Guinea",
@@ -2629,7 +2804,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "philippines": {
    "name": "Philippines",
@@ -2644,7 +2820,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "pakistan": {
    "name": "Pakistan",
@@ -2657,7 +2834,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes Indian-administered Jammu and Kashmir and Ladakh, which Pakistan claims."
   },
   "poland": {
    "name": "Poland",
@@ -2674,7 +2852,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-pierre-and-miquelon": {
    "name": "Saint Pierre and Miquelon",
@@ -2693,7 +2872,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "pitcairn-islands": {
    "name": "Pitcairn Islands",
@@ -2708,7 +2888,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "puerto-rico": {
    "name": "Puerto Rico",
@@ -2721,7 +2902,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "palestine": {
    "name": "Palestine",
@@ -2743,7 +2925,8 @@
      "aliases": []
     }
    },
-   "note": "UN non-member observer state. East Jerusalem is the proclaimed capital; government institutions are based in Ramallah."
+   "note": "UN non-member observer state. East Jerusalem is the proclaimed capital; government institutions are based in Ramallah.",
+   "claimNote": "Includes East Jerusalem and other areas that Palestine claims."
   },
   "portugal": {
    "name": "Portugal",
@@ -2758,7 +2941,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes Olivenza, which Portugal claims."
   },
   "palau": {
    "name": "Palau",
@@ -2771,7 +2955,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "paraguay": {
    "name": "Paraguay",
@@ -2784,7 +2969,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "qatar": {
    "name": "Qatar",
@@ -2797,7 +2983,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "reunion": {
    "name": "Réunion",
@@ -2812,7 +2999,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "romania": {
    "name": "Romania",
@@ -2829,7 +3017,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "serbia": {
    "name": "Serbia",
@@ -2846,7 +3035,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "russia": {
    "name": "Russia",
@@ -2861,7 +3051,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "rwanda": {
    "name": "Rwanda",
@@ -2874,7 +3065,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saudi-arabia": {
    "name": "Saudi Arabia",
@@ -2889,7 +3081,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "solomon-islands": {
    "name": "Solomon Islands",
@@ -2902,7 +3095,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "seychelles": {
    "name": "Seychelles",
@@ -2915,7 +3109,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sudan": {
    "name": "Sudan",
@@ -2928,7 +3123,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sweden": {
    "name": "Sweden",
@@ -2943,7 +3139,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "singapore": {
    "name": "Singapore",
@@ -2956,7 +3153,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-helena": {
    "name": "Saint Helena",
@@ -2974,7 +3172,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "slovenia": {
    "name": "Slovenia",
@@ -2989,7 +3188,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "svalbard-and-jan-mayen": {
    "name": "Svalbard and Jan Mayen",
@@ -3005,7 +3205,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "slovakia": {
    "name": "Slovakia",
@@ -3020,7 +3221,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sierra-leone": {
    "name": "Sierra Leone",
@@ -3033,7 +3235,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "san-marino": {
    "name": "San Marino",
@@ -3048,7 +3251,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "senegal": {
    "name": "Senegal",
@@ -3061,7 +3265,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "somalia": {
    "name": "Somalia",
@@ -3076,7 +3281,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "suriname": {
    "name": "Suriname",
@@ -3091,7 +3297,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "south-sudan": {
    "name": "South Sudan",
@@ -3104,7 +3311,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sao-tome-and-principe": {
    "name": "São Tomé and Príncipe",
@@ -3120,7 +3328,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "el-salvador": {
    "name": "El Salvador",
@@ -3133,7 +3342,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "sint-maarten": {
    "name": "Sint Maarten",
@@ -3146,7 +3356,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "syria": {
    "name": "Syria",
@@ -3159,7 +3370,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "eswatini": {
    "name": "Eswatini",
@@ -3178,7 +3390,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "turks-and-caicos-islands": {
    "name": "Turks and Caicos Islands",
@@ -3195,7 +3408,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "chad": {
    "name": "Chad",
@@ -3210,7 +3424,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "french-southern-lands": {
    "name": "French Southern and Antarctic Lands",
@@ -3221,7 +3436,8 @@
    ],
    "slug": "french-southern-lands",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "togo": {
    "name": "Togo",
@@ -3234,7 +3450,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "thailand": {
    "name": "Thailand",
@@ -3249,7 +3466,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "tajikistan": {
    "name": "Tajikistan",
@@ -3262,7 +3480,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "tokelau": {
    "name": "Tokelau",
@@ -3270,7 +3489,8 @@
    "aliases": [],
    "slug": "tokelau",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "timor-leste": {
    "name": "Timor-Leste",
@@ -3285,7 +3505,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "turkmenistan": {
    "name": "Turkmenistan",
@@ -3300,7 +3521,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "tunisia": {
    "name": "Tunisia",
@@ -3313,7 +3535,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "tonga": {
    "name": "Tonga",
@@ -3326,7 +3549,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "turkiye": {
    "name": "Türkiye",
@@ -3341,7 +3565,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "trinidad-and-tobago": {
    "name": "Trinidad and Tobago",
@@ -3357,7 +3582,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "tuvalu": {
    "name": "Tuvalu",
@@ -3370,7 +3596,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "taiwan": {
    "name": "Taiwan",
@@ -3385,7 +3612,8 @@
      "aliases": []
     }
    },
-   "note": "Governed by the Republic of China. Its status is disputed and it is recognized by a small number of states; not a UN member."
+   "note": "Governed by the Republic of China. Its status is disputed and it is recognized by a small number of states; not a UN member.",
+   "claimNote": null
   },
   "tanzania": {
    "name": "Tanzania",
@@ -3398,7 +3626,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "ukraine": {
    "name": "Ukraine",
@@ -3413,7 +3642,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": "Includes Crimea, annexed by Russia in 2014 and claimed by Ukraine."
   },
   "uganda": {
    "name": "Uganda",
@@ -3426,7 +3656,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "us-minor-outlying-islands": {
    "name": "United States Minor Outlying Islands",
@@ -3437,7 +3668,8 @@
    ],
    "slug": "us-minor-outlying-islands",
    "capitals": {},
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "united-states": {
    "name": "United States",
@@ -3460,7 +3692,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "uruguay": {
    "name": "Uruguay",
@@ -3473,7 +3706,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "uzbekistan": {
    "name": "Uzbekistan",
@@ -3490,7 +3724,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "vatican-city": {
    "name": "Vatican City",
@@ -3508,7 +3743,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "saint-vincent-and-the-grenadines": {
    "name": "Saint Vincent and the Grenadines",
@@ -3526,7 +3762,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "venezuela": {
    "name": "Venezuela",
@@ -3539,7 +3776,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "british-virgin-islands": {
    "name": "British Virgin Islands",
@@ -3554,7 +3792,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "us-virgin-islands": {
    "name": "United States Virgin Islands",
@@ -3571,7 +3810,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "vietnam": {
    "name": "Vietnam",
@@ -3589,7 +3829,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "vanuatu": {
    "name": "Vanuatu",
@@ -3602,7 +3843,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "wallis-and-futuna": {
    "name": "Wallis and Futuna",
@@ -3617,7 +3859,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "samoa": {
    "name": "Samoa",
@@ -3630,7 +3873,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "kosovo": {
    "name": "Kosovo",
@@ -3648,7 +3892,8 @@
      ]
     }
    },
-   "note": "Declared independence from Serbia in 2008. Recognized by part of the UN member states; not a UN member."
+   "note": "Declared independence from Serbia in 2008. Recognized by part of the UN member states; not a UN member.",
+   "claimNote": null
   },
   "yemen": {
    "name": "Yemen",
@@ -3663,7 +3908,8 @@
      ]
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "mayotte": {
    "name": "Mayotte",
@@ -3676,7 +3922,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "south-africa": {
    "name": "South Africa",
@@ -3703,7 +3950,8 @@
      ]
     }
    },
-   "note": "Three capitals: Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial)."
+   "note": "Three capitals: Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial).",
+   "claimNote": null
   },
   "zambia": {
    "name": "Zambia",
@@ -3716,7 +3964,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   },
   "zimbabwe": {
    "name": "Zimbabwe",
@@ -3729,7 +3978,8 @@
      "aliases": []
     }
    },
-   "note": null
+   "note": null,
+   "claimNote": null
   }
  },
  "subregions": {

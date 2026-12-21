@@ -1,0 +1,782 @@
+{
+ "AD": {
+  "openStreetMap": true
+ },
+ "AE": {
+  "openStreetMap": false
+ },
+ "AF": {
+  "openStreetMap": false
+ },
+ "AG": {
+  "openStreetMap": false
+ },
+ "AI": {
+  "openStreetMap": false
+ },
+ "AL": {
+  "openStreetMap": false
+ },
+ "AM": {
+  "openStreetMap": false
+ },
+ "AO": {
+  "openStreetMap": false
+ },
+ "AQ": {
+  "openStreetMap": false
+ },
+ "AR": {
+  "openStreetMap": false
+ },
+ "AR.claim": {
+  "openStreetMap": false
+ },
+ "AS": {
+  "openStreetMap": false
+ },
+ "AT": {
+  "openStreetMap": true
+ },
+ "AU": {
+  "openStreetMap": false
+ },
+ "AW": {
+  "openStreetMap": false
+ },
+ "AX": {
+  "openStreetMap": false
+ },
+ "AZ": {
+  "openStreetMap": false
+ },
+ "BA": {
+  "openStreetMap": true
+ },
+ "BB": {
+  "openStreetMap": false
+ },
+ "BD": {
+  "openStreetMap": false
+ },
+ "BE": {
+  "openStreetMap": false
+ },
+ "BF": {
+  "openStreetMap": false
+ },
+ "BG": {
+  "openStreetMap": false
+ },
+ "BH": {
+  "openStreetMap": false
+ },
+ "BI": {
+  "openStreetMap": false
+ },
+ "BJ": {
+  "openStreetMap": false
+ },
+ "BL": {
+  "openStreetMap": false
+ },
+ "BM": {
+  "openStreetMap": false
+ },
+ "BN": {
+  "openStreetMap": false
+ },
+ "BO": {
+  "openStreetMap": false
+ },
+ "BQ": {
+  "openStreetMap": false
+ },
+ "BR": {
+  "openStreetMap": false
+ },
+ "BS": {
+  "openStreetMap": false
+ },
+ "BT": {
+  "openStreetMap": false
+ },
+ "BV": {
+  "openStreetMap": false
+ },
+ "BW": {
+  "openStreetMap": false
+ },
+ "BY": {
+  "openStreetMap": false
+ },
+ "BZ": {
+  "openStreetMap": false
+ },
+ "CA": {
+  "openStreetMap": true
+ },
+ "CC": {
+  "openStreetMap": false
+ },
+ "CD": {
+  "openStreetMap": false
+ },
+ "CF": {
+  "openStreetMap": false
+ },
+ "CG": {
+  "openStreetMap": false
+ },
+ "CH": {
+  "openStreetMap": true
+ },
+ "CI": {
+  "openStreetMap": false
+ },
+ "CK": {
+  "openStreetMap": false
+ },
+ "CL": {
+  "openStreetMap": false
+ },
+ "CM": {
+  "openStreetMap": false
+ },
+ "CN": {
+  "openStreetMap": true
+ },
+ "CN.claim": {
+  "openStreetMap": true
+ },
+ "CO": {
+  "openStreetMap": false
+ },
+ "CR": {
+  "openStreetMap": false
+ },
+ "CU": {
+  "openStreetMap": false
+ },
+ "CV": {
+  "openStreetMap": false
+ },
+ "CW": {
+  "openStreetMap": false
+ },
+ "CX": {
+  "openStreetMap": false
+ },
+ "CY": {
+  "openStreetMap": false
+ },
+ "CZ": {
+  "openStreetMap": true
+ },
+ "DE": {
+  "openStreetMap": true
+ },
+ "DJ": {
+  "openStreetMap": false
+ },
+ "DK": {
+  "openStreetMap": false
+ },
+ "DM": {
+  "openStreetMap": false
+ },
+ "DO": {
+  "openStreetMap": false
+ },
+ "DZ": {
+  "openStreetMap": true
+ },
+ "EC": {
+  "openStreetMap": false
+ },
+ "EE": {
+  "openStreetMap": false
+ },
+ "EG": {
+  "openStreetMap": false
+ },
+ "EH": {
+  "openStreetMap": false
+ },
+ "ER": {
+  "openStreetMap": false
+ },
+ "ES": {
+  "openStreetMap": true
+ },
+ "ET": {
+  "openStreetMap": false
+ },
+ "FI": {
+  "openStreetMap": false
+ },
+ "FJ": {
+  "openStreetMap": false
+ },
+ "FK": {
+  "openStreetMap": false
+ },
+ "FM": {
+  "openStreetMap": false
+ },
+ "FO": {
+  "openStreetMap": false
+ },
+ "FR": {
+  "openStreetMap": true
+ },
+ "GA": {
+  "openStreetMap": false
+ },
+ "GB": {
+  "openStreetMap": true
+ },
+ "GD": {
+  "openStreetMap": false
+ },
+ "GE": {
+  "openStreetMap": false
+ },
+ "GF": {
+  "openStreetMap": false
+ },
+ "GG": {
+  "openStreetMap": false
+ },
+ "GH": {
+  "openStreetMap": false
+ },
+ "GI": {
+  "openStreetMap": true
+ },
+ "GL": {
+  "openStreetMap": false
+ },
+ "GM": {
+  "openStreetMap": false
+ },
+ "GN": {
+  "openStreetMap": false
+ },
+ "GP": {
+  "openStreetMap": false
+ },
+ "GQ": {
+  "openStreetMap": false
+ },
+ "GR": {
+  "openStreetMap": true
+ },
+ "GS": {
+  "openStreetMap": false
+ },
+ "GT": {
+  "openStreetMap": false
+ },
+ "GU": {
+  "openStreetMap": false
+ },
+ "GW": {
+  "openStreetMap": false
+ },
+ "GY": {
+  "openStreetMap": false
+ },
+ "HK": {
+  "openStreetMap": true
+ },
+ "HM": {
+  "openStreetMap": false
+ },
+ "HN": {
+  "openStreetMap": false
+ },
+ "HR": {
+  "openStreetMap": true
+ },
+ "HT": {
+  "openStreetMap": false
+ },
+ "HU": {
+  "openStreetMap": true
+ },
+ "ID": {
+  "openStreetMap": true
+ },
+ "IE": {
+  "openStreetMap": false
+ },
+ "IL": {
+  "openStreetMap": false
+ },
+ "IM": {
+  "openStreetMap": false
+ },
+ "IN": {
+  "openStreetMap": true
+ },
+ "IN.claim": {
+  "openStreetMap": true
+ },
+ "IO": {
+  "openStreetMap": false
+ },
+ "IQ": {
+  "openStreetMap": false
+ },
+ "IR": {
+  "openStreetMap": false
+ },
+ "IS": {
+  "openStreetMap": false
+ },
+ "IT": {
+  "openStreetMap": true
+ },
+ "JE": {
+  "openStreetMap": false
+ },
+ "JM": {
+  "openStreetMap": false
+ },
+ "JO": {
+  "openStreetMap": false
+ },
+ "JP": {
+  "openStreetMap": true
+ },
+ "JP.claim": {
+  "openStreetMap": true
+ },
+ "KE": {
+  "openStreetMap": false
+ },
+ "KG": {
+  "openStreetMap": false
+ },
+ "KH": {
+  "openStreetMap": false
+ },
+ "KI": {
+  "openStreetMap": false
+ },
+ "KM": {
+  "openStreetMap": false
+ },
+ "KN": {
+  "openStreetMap": false
+ },
+ "KP": {
+  "openStreetMap": false
+ },
+ "KR": {
+  "openStreetMap": false
+ },
+ "KW": {
+  "openStreetMap": false
+ },
+ "KY": {
+  "openStreetMap": false
+ },
+ "KZ": {
+  "openStreetMap": false
+ },
+ "LA": {
+  "openStreetMap": true
+ },
+ "LB": {
+  "openStreetMap": false
+ },
+ "LC": {
+  "openStreetMap": false
+ },
+ "LI": {
+  "openStreetMap": true
+ },
+ "LK": {
+  "openStreetMap": false
+ },
+ "LR": {
+  "openStreetMap": false
+ },
+ "LS": {
+  "openStreetMap": false
+ },
+ "LT": {
+  "openStreetMap": false
+ },
+ "LU": {
+  "openStreetMap": false
+ },
+ "LV": {
+  "openStreetMap": false
+ },
+ "LY": {
+  "openStreetMap": true
+ },
+ "MA": {
+  "openStreetMap": true
+ },
+ "MA.claim": {
+  "openStreetMap": true
+ },
+ "MC": {
+  "openStreetMap": true
+ },
+ "MD": {
+  "openStreetMap": false
+ },
+ "ME": {
+  "openStreetMap": false
+ },
+ "MF": {
+  "openStreetMap": false
+ },
+ "MG": {
+  "openStreetMap": false
+ },
+ "MH": {
+  "openStreetMap": false
+ },
+ "MK": {
+  "openStreetMap": false
+ },
+ "ML": {
+  "openStreetMap": false
+ },
+ "MM": {
+  "openStreetMap": true
+ },
+ "MN": {
+  "openStreetMap": false
+ },
+ "MO": {
+  "openStreetMap": true
+ },
+ "MP": {
+  "openStreetMap": false
+ },
+ "MQ": {
+  "openStreetMap": false
+ },
+ "MR": {
+  "openStreetMap": false
+ },
+ "MS": {
+  "openStreetMap": false
+ },
+ "MT": {
+  "openStreetMap": false
+ },
+ "MU": {
+  "openStreetMap": false
+ },
+ "MV": {
+  "openStreetMap": false
+ },
+ "MW": {
+  "openStreetMap": false
+ },
+ "MX": {
+  "openStreetMap": false
+ },
+ "MY": {
+  "openStreetMap": false
+ },
+ "MZ": {
+  "openStreetMap": false
+ },
+ "NA": {
+  "openStreetMap": false
+ },
+ "NC": {
+  "openStreetMap": false
+ },
+ "NE": {
+  "openStreetMap": false
+ },
+ "NF": {
+  "openStreetMap": false
+ },
+ "NG": {
+  "openStreetMap": false
+ },
+ "NI": {
+  "openStreetMap": false
+ },
+ "NL": {
+  "openStreetMap": false
+ },
+ "NO": {
+  "openStreetMap": false
+ },
+ "NP": {
+  "openStreetMap": false
+ },
+ "NP.claim": {
+  "openStreetMap": false
+ },
+ "NR": {
+  "openStreetMap": false
+ },
+ "NU": {
+  "openStreetMap": false
+ },
+ "NZ": {
+  "openStreetMap": false
+ },
+ "OM": {
+  "openStreetMap": false
+ },
+ "PA": {
+  "openStreetMap": false
+ },
+ "PE": {
+  "openStreetMap": false
+ },
+ "PF": {
+  "openStreetMap": false
+ },
+ "PG": {
+  "openStreetMap": false
+ },
+ "PH": {
+  "openStreetMap": true
+ },
+ "PK": {
+  "openStreetMap": false
+ },
+ "PK.claim": {
+  "openStreetMap": false
+ },
+ "PL": {
+  "openStreetMap": true
+ },
+ "PM": {
+  "openStreetMap": false
+ },
+ "PN": {
+  "openStreetMap": false
+ },
+ "PR": {
+  "openStreetMap": false
+ },
+ "PS": {
+  "openStreetMap": false
+ },
+ "PS.claim": {
+  "openStreetMap": false
+ },
+ "PT": {
+  "openStreetMap": true
+ },
+ "PT.claim": {
+  "openStreetMap": true
+ },
+ "PW": {
+  "openStreetMap": false
+ },
+ "PY": {
+  "openStreetMap": false
+ },
+ "QA": {
+  "openStreetMap": false
+ },
+ "RE": {
+  "openStreetMap": false
+ },
+ "RO": {
+  "openStreetMap": false
+ },
+ "RS": {
+  "openStreetMap": false
+ },
+ "RU": {
+  "openStreetMap": true
+ },
+ "RW": {
+  "openStreetMap": false
+ },
+ "SA": {
+  "openStreetMap": false
+ },
+ "SB": {
+  "openStreetMap": false
+ },
+ "SC": {
+  "openStreetMap": false
+ },
+ "SD": {
+  "openStreetMap": false
+ },
+ "SE": {
+  "openStreetMap": true
+ },
+ "SG": {
+  "openStreetMap": false
+ },
+ "SH": {
+  "openStreetMap": false
+ },
+ "SI": {
+  "openStreetMap": false
+ },
+ "SJ": {
+  "openStreetMap": false
+ },
+ "SK": {
+  "openStreetMap": false
+ },
+ "SL": {
+  "openStreetMap": false
+ },
+ "SM": {
+  "openStreetMap": true
+ },
+ "SN": {
+  "openStreetMap": false
+ },
+ "SO": {
+  "openStreetMap": false
+ },
+ "SR": {
+  "openStreetMap": false
+ },
+ "SS": {
+  "openStreetMap": false
+ },
+ "ST": {
+  "openStreetMap": false
+ },
+ "SV": {
+  "openStreetMap": false
+ },
+ "SX": {
+  "openStreetMap": false
+ },
+ "SY": {
+  "openStreetMap": false
+ },
+ "SZ": {
+  "openStreetMap": false
+ },
+ "TC": {
+  "openStreetMap": false
+ },
+ "TD": {
+  "openStreetMap": false
+ },
+ "TF": {
+  "openStreetMap": false
+ },
+ "TG": {
+  "openStreetMap": false
+ },
+ "TH": {
+  "openStreetMap": true
+ },
+ "TJ": {
+  "openStreetMap": false
+ },
+ "TK": {
+  "openStreetMap": false
+ },
+ "TL": {
+  "openStreetMap": false
+ },
+ "TM": {
+  "openStreetMap": false
+ },
+ "TN": {
+  "openStreetMap": false
+ },
+ "TO": {
+  "openStreetMap": false
+ },
+ "TR": {
+  "openStreetMap": true
+ },
+ "TT": {
+  "openStreetMap": false
+ },
+ "TV": {
+  "openStreetMap": false
+ },
+ "TW": {
+  "openStreetMap": false
+ },
+ "TZ": {
+  "openStreetMap": false
+ },
+ "UA": {
+  "openStreetMap": true
+ },
+ "UA.claim": {
+  "openStreetMap": true
+ },
+ "UG": {
+  "openStreetMap": false
+ },
+ "UM": {
+  "openStreetMap": false
+ },
+ "US": {
+  "openStreetMap": true
+ },
+ "UY": {
+  "openStreetMap": false
+ },
+ "UZ": {
+  "openStreetMap": false
+ },
+ "VA": {
+  "openStreetMap": true
+ },
+ "VC": {
+  "openStreetMap": false
+ },
+ "VE": {
+  "openStreetMap": false
+ },
+ "VG": {
+  "openStreetMap": false
+ },
+ "VI": {
+  "openStreetMap": false
+ },
+ "VN": {
+  "openStreetMap": true
+ },
+ "VU": {
+  "openStreetMap": false
+ },
+ "WF": {
+  "openStreetMap": false
+ },
+ "WS": {
+  "openStreetMap": false
+ },
+ "XK": {
+  "openStreetMap": false
+ },
+ "YE": {
+  "openStreetMap": false
+ },
+ "YT": {
+  "openStreetMap": false
+ },
+ "ZA": {
+  "openStreetMap": false
+ },
+ "ZM": {
+  "openStreetMap": false
+ },
+ "ZW": {
+  "openStreetMap": false
+ }
+}
