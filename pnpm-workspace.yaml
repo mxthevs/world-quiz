@@ -4,7 +4,11 @@
 # any other). lefthook's postinstall is not needed: `prepare` installs the git hooks instead,
 # see tools/install-git-hooks.mjs.
 allowBuilds:
+  # Wrangler (Cloudflare deploy and local runtime): both postinstalls check that the
+  # platform-specific binary from optionalDependencies is in place.
+  esbuild: true
   lefthook: false
+  workerd: true
 
 overrides:
   css-what: ^8.1.0
