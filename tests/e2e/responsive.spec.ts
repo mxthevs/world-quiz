@@ -32,6 +32,9 @@ test('game fits the screen and the Skip button works without a physical keyboard
 
 test('the header fits a small phone in every locale', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 360, height: 640 } });
+  // Fallback fonts are wider: block the web fonts to check the worst case
+  // (before they load, or if they never do).
+  await page.route(/\.woff2?$/, (route) => route.abort());
   for (const path of ['/pt/', '/en/', '/pt/jogar/']) {
     await page.goto(path);
     const overflow = await page.evaluate(

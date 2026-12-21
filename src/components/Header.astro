@@ -20,7 +20,7 @@ const links = [
 ---
 
 <header class="w-full">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-2 sm:gap-3">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-1.5 sm:gap-3">
     <a
       href={routes.home(locale)}
       class="flex items-center gap-2 font-display font-extrabold text-lg tracking-tight mr-auto rounded-md"
@@ -34,7 +34,7 @@ const links = [
           href={l.href}
           aria-current={active === l.key ? 'page' : undefined}
           class:list={[
-            'btn-ghost px-1.5 sm:px-2.5 py-1.5 whitespace-nowrap',
+            'btn-ghost px-1 sm:px-2.5 py-1.5 whitespace-nowrap',
             active === l.key && 'font-bold text-ink',
             // Phones: four links do not fit; free play is one tap away on the home page.
             l.key === 'play' && 'max-sm:hidden',
@@ -49,7 +49,7 @@ const links = [
       <button
         type="button"
         id="theme-toggle"
-        class="btn-ghost p-2"
+        class="btn-ghost p-1.5 sm:p-2"
         data-label-dark={m.nav.themeToDark}
         data-label-light={m.nav.themeToLight}
         aria-label={m.nav.themeToDark}

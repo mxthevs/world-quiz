@@ -16,7 +16,7 @@ interface Props {
 /** The three challenges of a day, each a link with its status. */
 export function DayCards({ m, locale, date, statuses }: Props) {
   return (
-    <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3" aria-label={m.daily.modesLabel}>
+    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3" aria-label={m.daily.modesLabel}>
       {QUIZ_MODES.map((mode) => {
         const status = statuses?.[mode] ?? null;
         const done = status?.kind === 'done' ? status.result : null;
@@ -32,7 +32,7 @@ export function DayCards({ m, locale, date, statuses }: Props) {
             <span className={done ? 'text-muted' : 'text-ocean'}>
               <ModeIcon mode={mode} />
             </span>
-            <span className="grid gap-1">
+            <span className="grid min-w-0 gap-1">
               <span className="font-display text-xl font-bold text-ink">{m.modes[mode].name}</span>
               <span className="text-sm text-muted">
                 {!status ? (
