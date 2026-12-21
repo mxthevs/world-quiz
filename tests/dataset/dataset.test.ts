@@ -66,6 +66,67 @@ describe('assets', () => {
       expect(fs.existsSync(path.join(root, 'public/silhouettes', `${e.id}.svg`)), e.id).toBe(true);
     }
   });
+  it('every entity has a map, and a claim map exactly when it has a claim note', () => {
+    const files = new Set(fs.readdirSync(path.join(root, 'public/maps')));
+    const expected = new Set<string>();
+    for (const e of ENTITIES) {
+      const variants = e.map.claim ? ['', '.claim'] : [''];
+      for (const v of variants) {
+        for (const level of ['', '.detail']) expected.add(`${e.id}${v}${level}.svg`);
+      }
+      for (const loc of Object.values(LOCALES)) {
+        expect(loc.entities[e.id]!.claimNote !== null, e.id).toBe(e.map.claim);
+      }
+    }
+    expect([...files].sort()).toEqual([...expected].sort());
+  });
+
+  it('maps carry a valid frame, starting view, zoom cap and entity box', () => {
+    const attr = (svg: string, name: string) => svg.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
+    const rect = (svg: string, name: string) => (attr(svg, name) ?? '').split(' ').map(Number);
+    for (const e of ENTITIES) {
+      for (const v of e.map.claim ? ['', '.claim'] : ['']) {
+        const name = `${e.id}${v}`;
+        const svg = fs.readFileSync(path.join(root, 'public/maps', `${name}.svg`), 'utf8');
+        const [fx, fy, fw, fh] = rect(svg, 'data-frame') as [number, number, number, number];
+        const [vx, vy, vw, vh] = rect(svg, 'data-view') as [number, number, number, number];
+        const [tx0, ty0, tx1, ty1] = rect(svg, 'data-target') as [number, number, number, number];
+        const minSpan = Number(attr(svg, 'data-min-span'));
+        // The starting view lies in the frame and keeps the frame's 4:3 shape.
+        expect(
+          vx >= fx && vy >= fy && vx + vw <= fx + fw + 0.01 && vy + vh <= fy + fh + 0.01,
+          name,
+        ).toBe(true);
+        expect(Math.abs(vw / vh - fw / fh) < 0.01, name).toBe(true);
+        // The entity is on the map, and the zoom cap is narrower than the start.
+        expect(tx1 > tx0 && ty1 > ty0 && tx0 >= fx - 1 && tx1 <= fx + fw + 1, name).toBe(true);
+        expect(minSpan > 0 && minSpan < vw, name).toBe(true);
+        expect(svg, name).toContain('class="map-target"');
+        // Detail files hold only a finer level for the client to insert.
+        const detail = fs.readFileSync(
+          path.join(root, 'public/maps', `${name}.detail.svg`),
+          'utf8',
+        );
+        expect(detail, name).toContain('<g class="map-level" data-level="1">');
+      }
+    }
+  });
+
+  it('microstates with an OpenStreetMap outline credit OpenStreetMap', () => {
+    for (const code of ['AD', 'GI', 'LI', 'MC', 'MO', 'SM', 'VA']) {
+      const e = ENTITIES.find((x) => x.iso.alpha2 === code)!;
+      expect(e.map.openStreetMap, code).toBe(true);
+      const svg = fs.readFileSync(path.join(root, 'public/maps', `${e.id}.svg`), 'utf8');
+      expect(svg, code).toContain('data-osm=""');
+    }
+    // The smallest are not visible at the start: the map reveals them as they grow on screen.
+    for (const code of ['GI', 'MC', 'VA']) {
+      const e = ENTITIES.find((x) => x.iso.alpha2 === code)!;
+      const svg = fs.readFileSync(path.join(root, 'public/maps', `${e.id}.svg`), 'utf8');
+      expect(svg, code).toContain('data-small=""');
+    }
+  });
+
   it('every locale switcher flag is a dataset entity', () => {
     for (const [locale, id] of Object.entries(LOCALE_FLAG)) expect(ids.has(id), locale).toBe(true);
   });

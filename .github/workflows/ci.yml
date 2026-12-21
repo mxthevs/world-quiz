@@ -46,7 +46,7 @@ jobs:
         run: |
           pnpm run data:fetch
           pnpm run data
-          changes=$(git status --porcelain -- src/data/generated public/flags public/silhouettes data-pipeline/generated)
+          changes=$(git status --porcelain -- src/data/generated public/flags public/silhouettes public/maps data-pipeline/generated)
           if [ -n "$changes" ]; then
             echo "$changes"
             echo "::error::Generated data is out of date. Run 'pnpm run data:fetch && pnpm run data' and commit the result."

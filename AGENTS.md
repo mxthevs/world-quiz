@@ -49,7 +49,7 @@ Read the relevant doc in `docs/` before changing game rules, answer validation o
 
 ## Rules
 
-- **Generated files are never edited by hand**: `src/data/generated/`, `public/flags/`, `public/silhouettes/`, `data-pipeline/generated/`. Change `data-pipeline/` (usually `curated/`) and run `pnpm run data:build` (or `pnpm run data` when geometry changes).
+- **Generated files are never edited by hand**: `src/data/generated/`, `public/flags/`, `public/silhouettes/`, `public/maps/`, `data-pipeline/generated/`, `data-pipeline/curated/osm/` (written by `pnpm run data:osm`). Change `data-pipeline/` (usually `curated/`) and run `pnpm run data:build` (or `pnpm run data` when geometry changes).
 - **Dependencies flow downwards**: `features` → `domain`, `data`, `storage`, `i18n`. `domain` must not import React, the DOM or storage.
 - **Answer validation only in `src/domain/answers.ts` and `normalize.ts`**. Components never compare strings.
 - **Every UI string goes in `src/i18n/messages/` for every locale**; the `Messages` type enforces matching keys.

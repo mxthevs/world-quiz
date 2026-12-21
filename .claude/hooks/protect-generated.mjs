@@ -7,6 +7,9 @@ const GENERATED = [
   'data-pipeline/generated/',
   'public/flags/',
   'public/silhouettes/',
+  'public/maps/',
+  // Written by data-pipeline/fetch-osm.mjs.
+  'data-pipeline/curated/osm/',
 ];
 
 const file = await editedFile();

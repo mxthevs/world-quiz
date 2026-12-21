@@ -1,4 +1,5 @@
 ---
+import CountryMap from '@/components/CountryMap.astro';
 import { flagUrl, getEntity, silhouetteUrl } from '@/data/dataset';
 import { localeData } from '@/data/static';
 import { formatNumber, t, type Locale } from '@/i18n';
@@ -63,6 +64,8 @@ const dash = m.details.none;
       ></div>
     </figure>
   </div>
+
+  <CountryMap locale={locale} id={id} />
 
   {n.note && (
     <aside class="rounded-2xl bg-ocean-soft px-5 py-4 max-w-prose">

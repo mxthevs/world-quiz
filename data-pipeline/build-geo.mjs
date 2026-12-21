@@ -4,7 +4,7 @@
 //
 // Usage: node data-pipeline/build-geo.mjs
 // Requires data-pipeline/sources/ne_10m_admin_0_map_units.geojson
-// (download it with `pnpm run data:fetch`).
+// (download it with `pnpm run data:fetch`); units are grouped by lib/map-units.mjs.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,10 +13,10 @@ import { geoArea, geoCentroid, geoPath, geoAzimuthalEqualArea } from 'd3-geo';
 import { topology } from 'topojson-server';
 import { neighbors } from 'topojson-client';
 import { CODES } from './lib/entities-universe.mjs';
+import { loadMapUnits } from './lib/map-units.mjs';
 import { SILHOUETTE_OVERRIDES } from './curated/silhouettes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SRC = path.join(here, 'sources', 'ne_10m_admin_0_map_units.geojson');
 const OUT_DIR = path.join(here, 'generated');
 const SIL_DIR = path.join(OUT_DIR, 'silhouettes');
 
@@ -24,56 +24,18 @@ const EARTH_RADIUS_KM = 6371.0088;
 const VIEW = 1000;
 const PAD = 40;
 
-// Natural Earth units without their own ISO code (ISO_A2_EH = -99) or
-// assigned to another code, and where they go in our dataset.
-const REASSIGN = {
-  'Johnston Atoll': 'UM',
-  'Jarvis I.': 'UM',
-  'Baker I.': 'UM',
-  'Howland I.': 'UM',
-  'Wake Atoll': 'UM',
-  'Midway Is.': 'UM',
-  'Navassa I.': 'UM',
-  'Palmyra Atoll': 'UM',
-  'Kingman Reef': 'UM',
-  'Jan Mayen I.': 'SJ',
-  Somaliland: 'SO',
-  'N. Cyprus': 'CY',
-  'Cyprus U.N. Buffer Zone': 'CY',
-};
-// Dropped units (they belong to no dataset entity, or are islets that
-// distort the silhouette).
-const DROP = new Set(['Clipperton I.', 'Brazilian I.']);
-
 function log(...a) {
   console.log('[geo]', ...a);
 }
 
-const ne = JSON.parse(fs.readFileSync(SRC, 'utf8'));
-
 /** @type {Record<string, number[][][][]>} code -> list of polygons */
 const polysByCode = Object.fromEntries(CODES.map((c) => [c, []]));
-
-for (const f of ne.features) {
-  const p = f.properties;
-  if (DROP.has(p.NAME)) continue;
-  const code = REASSIGN[p.NAME] ?? p.ISO_A2_EH;
-  if (!polysByCode[code]) continue;
-  const g = f.geometry;
-  if (g.type === 'Polygon') polysByCode[code].push(g.coordinates);
-  else if (g.type === 'MultiPolygon') polysByCode[code].push(...g.coordinates);
+for (const unit of loadMapUnits(CODES)) {
+  if (unit.code) polysByCode[unit.code].push(...unit.polys);
 }
 
 const missing = CODES.filter((c) => polysByCode[c].length === 0);
 if (missing.length) throw new Error(`No geometry in Natural Earth: ${missing.join(', ')}`);
-
-// d3-geo expects clockwise exterior rings (spherical convention). GeoJSON
-// uses the opposite winding; a polygon with area > 2π is inverted.
-function rewind(poly) {
-  const a = geoArea({ type: 'Polygon', coordinates: poly });
-  return a > 2 * Math.PI ? poly.map((ring) => [...ring].reverse()) : poly;
-}
-for (const c of CODES) polysByCode[c] = polysByCode[c].map(rewind);
 
 const geomOf = (polys) => ({ type: 'MultiPolygon', coordinates: polys });
 

@@ -6,6 +6,7 @@
 //   - countries-list (calling codes)
 //   - flag-icons (SVG flags)
 //   - data-pipeline/generated/geo.json + silhouettes (pnpm run data:geo)
+//   - data-pipeline/generated/maps.json + maps (pnpm run data:geo)
 //   - data-pipeline/curated/* (manual curation)
 //
 // Outputs:
@@ -13,6 +14,7 @@
 //   - src/data/generated/i18n/<locale>.json
 //   - public/flags/<id>.svg
 //   - public/silhouettes/<id>.svg
+//   - public/maps/<id>[.claim][.detail].svg
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +25,7 @@ import { CODES } from './lib/entities-universe.mjs';
 import { OBSERVERS, LIMITED_RECOGNITION, TERRITORIES, NOTES } from './curated/classification.mjs';
 import { NAMES_TABLE } from './curated/names.mjs';
 import { CAPITALS_TABLE } from './curated/capitals.mjs';
+import { CLAIM_VIEWS } from './lib/claim-views.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -64,6 +67,7 @@ const cldr = {
   ),
 };
 const geo = JSON.parse(fs.readFileSync(path.join(here, 'generated', 'geo.json'), 'utf8'));
+const maps = JSON.parse(fs.readFileSync(path.join(here, 'generated', 'maps.json'), 'utf8'));
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -273,6 +277,10 @@ for (const code of CODES) {
     officialLanguages: languages,
     borders: g.neighbors.map((n) => idByCode[n]).filter(Boolean),
     centroid: g.centroid,
+    map: {
+      claim: code in CLAIM_VIEWS,
+      openStreetMap: [code, `${code}.claim`].some((m) => maps[m]?.openStreetMap === true),
+    },
     eligibility: {
       flag: !FLAG_NOT_UNIQUE.has(code),
       silhouette: !SILHOUETTE_EXCLUDED.has(code),
@@ -303,6 +311,7 @@ for (const code of CODES) {
         ]),
       ),
       note: NOTES[code]?.[loc === 'en' ? 'en' : 'pt'] ?? null,
+      claimNote: CLAIM_VIEWS[code]?.[loc === 'en' ? 'en' : 'pt'] ?? null,
     };
     if (subregion && !i18n[loc].subregions[subregion]) {
       i18n[loc].subregions[subregion] = cldr.territories[loc][subregion];
@@ -353,7 +362,8 @@ for (const loc of Object.keys(LOCALES)) {
 
 const flagsDir = path.join(root, 'public', 'flags');
 const silDir = path.join(root, 'public', 'silhouettes');
-for (const d of [flagsDir, silDir]) {
+const mapsDir = path.join(root, 'public', 'maps');
+for (const d of [flagsDir, silDir, mapsDir]) {
   fs.rmSync(d, { recursive: true, force: true });
   fs.mkdirSync(d, { recursive: true });
 }
@@ -368,6 +378,15 @@ for (const e of entities) {
     path.join(here, 'generated', 'silhouettes', `${code}.svg`),
     path.join(silDir, `${e.id}.svg`),
   );
+  const variants = e.map.claim ? ['', '.claim'] : [''];
+  for (const v of variants) {
+    for (const level of ['', '.detail']) {
+      fs.copyFileSync(
+        path.join(here, 'generated', 'maps', `${code}${v}${level}.svg`),
+        path.join(mapsDir, `${e.id}${v}${level}.svg`),
+      );
+    }
+  }
 }
 
 const counts = entities.reduce((a, e) => ((a[e.category] = (a[e.category] ?? 0) + 1), a), {});

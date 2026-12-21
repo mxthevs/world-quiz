@@ -9,7 +9,7 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 - **English only.** Code, comments, error messages, commit messages, issues, pull requests and documentation are written in English. User-facing text lives in `src/i18n/messages/` and is translated for every supported locale.
 - **Every change goes through a pull request.** `main` is protected: a pull request can only be merged when all CI checks pass.
 - **Commits must be signed.** `main` only accepts commits with a verified signature (see [Signing commits](#signing-commits)).
-- **Never edit generated files by hand.** `src/data/generated/`, `public/flags/` and `public/silhouettes/` are produced by the data pipeline. Fixes go into `data-pipeline/curated/` (see [docs/DATASET.md](docs/DATASET.md)).
+- **Never edit generated files by hand.** `src/data/generated/`, `public/flags/`, `public/silhouettes/` and `public/maps/` are produced by the data pipeline. Fixes go into `data-pipeline/curated/` (see [docs/DATASET.md](docs/DATASET.md)).
 
 ## Setup
 

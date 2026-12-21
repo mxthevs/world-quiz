@@ -5,6 +5,7 @@ dist/
 .astro/
 data-pipeline/sources/
 data-pipeline/generated/silhouettes/
+data-pipeline/generated/maps/
 test-results/
 playwright-report/
 .scratch/
