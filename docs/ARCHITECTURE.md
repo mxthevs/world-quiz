@@ -128,7 +128,7 @@ The details page (`src/components/CountryMap.astro`) shows a map generated at bu
 
 ## Offline
 
-`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages, their maps (`maps/`, about 25 MB in all) and preview images are cached as they are visited. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
+`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages, their maps (`maps/`, about 25 MB in all) and preview images are cached as they are visited. Maps are fetched network first, with the cached copy as the offline fallback: they keep their URL when the dataset is regenerated, and a starting map must match its detail level. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
 
 Offline, a page that was never cached falls back to its nearest cached parent path, so every daily URL finds the daily page. Daily question lists (`/api/daily/*`) are cached like assets once loaded, so a day already opened replays offline; `/api/today` is never cached.
 

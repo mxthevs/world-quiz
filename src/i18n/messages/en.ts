@@ -235,6 +235,8 @@ const en = {
     roleDescription: 'map',
     loading: 'Loading map…',
     unavailable: 'The map could not be loaded.',
+    /** Shown when switching between boundary views fails; the current view stays. */
+    viewUnavailable: 'This view could not be loaded.',
     noScript: 'The map needs JavaScript.',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',

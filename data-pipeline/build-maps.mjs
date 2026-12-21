@@ -486,7 +486,9 @@ for (const [code, { pov }] of Object.entries(CLAIM_VIEWS)) {
   const units = ne.features.map((f) => {
     const a2 = f.properties.ISO_A2_EH;
     return {
-      code: a2 === code ? code : null,
+      // Microstates keep their code too, so their Natural Earth borders are skipped in favor of
+      // the OSM outline, as on the default map.
+      code: a2 === code || OSM_CODES.has(a2) ? a2 : null,
       key: f.properties.ADM0_A3,
       name: f.properties.NAME,
       polys: polygonsOf(f.geometry),

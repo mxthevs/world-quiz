@@ -182,6 +182,7 @@ const ptBR: Messages = {
     roleDescription: 'mapa',
     loading: 'Carregando mapa…',
     unavailable: 'Não foi possível carregar o mapa.',
+    viewUnavailable: 'Não foi possível carregar esta visualização.',
     noScript: 'O mapa precisa de JavaScript.',
     zoomIn: 'Aproximar',
     zoomOut: 'Afastar',

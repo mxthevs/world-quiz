@@ -124,6 +124,14 @@ export class MapView {
       this.root.dataset.state = 'ready';
     } catch {
       if (token !== this.loadToken) return;
+      if (this.svg) {
+        // A switch between views failed: the current view stays, and so do its controls.
+        this.syncVariantControls();
+        const text = this.texts.viewUnavailable ?? '';
+        this.setStatus(text);
+        this.showHint(text);
+        return;
+      }
       this.root.dataset.state = 'failed';
       this.setStatus(this.texts.unavailable ?? '');
     }
@@ -190,6 +198,14 @@ export class MapView {
       // The starting level stays: coarser, but complete.
       if (svg === this.svg) this.detailState = 'failed';
     }
+  }
+
+  /** Checks the radio of the shown view and shows its note. */
+  private syncVariantControls() {
+    for (const input of this.root.querySelectorAll<HTMLInputElement>('input[data-map-variant]')) {
+      input.checked = input.value === this.variant;
+    }
+    if (this.note) this.note.textContent = this.variants[this.variant]?.note ?? '';
   }
 
   private setStatus(text: string) {

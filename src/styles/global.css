@@ -298,6 +298,10 @@ html[data-daily-view='challenge'] .when-hub {
   stroke: var(--color-ocean);
   stroke-width: 1.5;
 }
+/* With a map shown, status messages are announced but not drawn over it (the hint shows errors). */
+[data-map][data-state='ready'] [data-map-status] {
+  @apply sr-only;
+}
 .map-stage {
   cursor: grab;
   touch-action: pan-x pan-y;

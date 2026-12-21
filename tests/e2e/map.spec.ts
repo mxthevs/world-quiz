@@ -77,6 +77,24 @@ test('the claim view switches the map and its note', async ({ page }) => {
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });
 
+test('if the claim view cannot load, the current view stays', async ({ page }) => {
+  await page.route('**/maps/ukraine.claim.svg', (route) => route.abort());
+  const map = await openMap(page, '/en/countries/ukraine/');
+  const before = await map.locator('.map-target').first().getAttribute('d');
+
+  await page.getByText('As claimed by Ukraine').click();
+  await expect(map.locator('[data-map-hint]')).toHaveText('This view could not be loaded.');
+  await expect(map.getByRole('radio', { name: 'Default' })).toBeChecked();
+  await expect(map.locator('[data-map-note]')).toHaveText(
+    'Boundaries as administered on the ground.',
+  );
+  await expect(map).toHaveAttribute('data-state', 'ready');
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible();
+  // The message is announced, not drawn over the map.
+  await expect(map.getByText('The map could not be loaded.')).toHaveCount(0);
+  expect(await map.locator('.map-target').first().getAttribute('d')).toBe(before);
+});
+
 test('without a claim, there is no switch and no OpenStreetMap credit', async ({ page }) => {
   const map = await openMap(page, '/en/countries/chile/');
   await expect(map.locator('input[data-map-variant]')).toHaveCount(0);
