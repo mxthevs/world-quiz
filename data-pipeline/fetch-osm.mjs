@@ -38,7 +38,19 @@ const PRECISION = 1e6;
 
 const hashOf = (data) => createHash('sha256').update(data).digest('hex');
 
-if (!fs.existsSync(SRC) || hashOf(fs.readFileSync(SRC)) !== SHA256) {
+/** The cached source if it matches the pinned hash, else null. Read once, then only these bytes are used. */
+function readCached() {
+  try {
+    const data = fs.readFileSync(SRC);
+    return hashOf(data) === SHA256 ? data : null;
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+let source = readCached();
+if (!source) {
   console.log('downloading countries-land-10m.geo.json (168 MB)…');
   const res = await fetch(URL_);
   if (!res.ok) throw new Error(`${res.status} while downloading ${URL_}`);
@@ -47,8 +59,9 @@ if (!fs.existsSync(SRC) || hashOf(fs.readFileSync(SRC)) !== SHA256) {
   if (actual !== SHA256) throw new Error(`checksum mismatch: expected ${SHA256}, got ${actual}`);
   fs.mkdirSync(path.dirname(SRC), { recursive: true });
   fs.writeFileSync(SRC, data);
+  source = data;
 }
-const features = JSON.parse(fs.readFileSync(SRC, 'utf8')).features;
+const features = JSON.parse(source.toString('utf8')).features;
 
 /** A GeoJSON geometry as polyclip geometry (a list of polygons). */
 const polysOf = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);

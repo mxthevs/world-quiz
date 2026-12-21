@@ -49,9 +49,18 @@ const SOURCES = [
 
 fs.mkdirSync(dir, { recursive: true });
 const hashOf = (data) => createHash('sha256').update(data).digest('hex');
+/** Whether `file` exists and matches `sha256` (read once, no separate existence check). */
+function isCached(file, sha256) {
+  try {
+    return hashOf(fs.readFileSync(file)) === sha256;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  }
+}
 for (const { name, url, sha256 } of SOURCES) {
   const file = path.join(dir, name);
-  if (fs.existsSync(file) && hashOf(fs.readFileSync(file)) === sha256) {
+  if (isCached(file, sha256)) {
     console.log(`${name} already present`);
     continue;
   }
