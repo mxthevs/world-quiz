@@ -1,10 +1,12 @@
 ---
-// Locator map of an entity: a pre-projected SVG (data-pipeline/build-maps.mjs) loaded when the map
-// nears the viewport, with pan and zoom (src/features/map/mapView.ts). If the map cannot load, the
-// frame shows a message and the rest of the page is unaffected.
-import { getEntity, mapUrl } from '@/data/dataset';
+// Locator map of an entity: a globe that opens zoomed in on the entity (src/features/map/). The map
+// library loads when the map nears the viewport; where it cannot run (no WebGL), the section is
+// hidden. If the map data cannot load, the frame shows a message and the rest of the page is
+// unaffected.
+import { getEntity, mapDataUrl, mapsBaseUrl } from '@/data/dataset';
 import { localeData } from '@/data/static';
 import { t, type Locale } from '@/i18n';
+import type { MapConfig } from '@/features/map/controller';
 
 interface Props {
   locale: Locale;
@@ -15,37 +17,31 @@ const m = t(locale).map;
 const e = getEntity(id);
 const n = localeData(locale).entities[id]!;
 
-const variants = {
-  default: {
-    url: mapUrl(id, 'default'),
-    detailUrl: mapUrl(id, 'default', true),
-    note: e.map.claim ? m.defaultNote : '',
+const config: MapConfig = {
+  code: e.iso.alpha2,
+  variants: {
+    default: { url: mapDataUrl(id, 'default'), note: e.map.claim ? m.defaultNote : '' },
+    ...(e.map.claim && { claim: { url: mapDataUrl(id, 'claim'), note: n.claimNote ?? '' } }),
   },
-  ...(e.map.claim && {
-    claim: {
-      url: mapUrl(id, 'claim'),
-      detailUrl: mapUrl(id, 'claim', true),
-      note: n.claimNote ?? '',
-    },
-  }),
-};
-const texts = {
-  loading: m.loading,
-  unavailable: m.unavailable,
-  viewUnavailable: m.viewUnavailable,
-  wheelHint: m.wheelHint,
-  touchHint: m.touchHint,
+  sources: {
+    tiles: `${mapsBaseUrl()}tiles/{z}/{x}/{y}.pbf`,
+    // Highest zoom of the tiles (data-pipeline/build-maps.mjs, TILE_MAX_ZOOM).
+    tilesMaxZoom: 6,
+    microstates: `${mapsBaseUrl()}osm.json`,
+  },
+  texts: {
+    loading: m.loading,
+    unavailable: m.unavailable,
+    viewUnavailable: m.viewUnavailable,
+    wheelHint: m.wheelHint,
+    touchHint: m.touchHint,
+  },
 };
 const hintId = `map-keys-${id}`;
 const noteId = `map-note-${id}`;
 ---
 
-<section
-  class="grid gap-3"
-  data-map
-  data-variants={JSON.stringify(variants)}
-  data-texts={JSON.stringify(texts)}
->
+<section class="grid gap-3" data-map data-config={JSON.stringify(config)}>
   {e.map.claim && (
     <fieldset class="min-w-0">
       <legend class="mb-2 text-sm text-muted">{m.view}</legend>
@@ -70,7 +66,7 @@ const noteId = `map-note-${id}`;
 
   <figure class="plate plate-map relative aspect-[4/3] overflow-hidden sm:aspect-[16/9]">
     {/* eslint-disable astro/jsx-a11y/no-noninteractive-tabindex -- the stage is a keyboard-operated
-    control (arrows pan, + and − zoom, see mapView.ts), so it must be focusable */}
+    control (arrows pan, + and − zoom, see controller.ts), so it must be focusable */}
     <div
       class="map-stage absolute inset-0 rounded-[inherit] overflow-hidden"
       data-map-stage
@@ -143,7 +139,7 @@ const noteId = `map-note-${id}`;
 
   <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
     <p id={noteId} class="text-sm text-muted" data-map-note aria-live="polite">
-      {variants.default.note}
+      {config.variants.default!.note}
     </p>
     <p class="text-xs text-muted">
       {`${m.credit}: `}
@@ -153,15 +149,13 @@ const noteId = `map-note-${id}`;
       >
         {m.naturalEarth}
       </a>
-      {e.map.openStreetMap && ' · '}
-      {e.map.openStreetMap && (
-        <a
-          class="underline underline-offset-4 decoration-line hover:decoration-ink"
-          href="https://www.openstreetmap.org/copyright"
-        >
-          {m.openStreetMap}
-        </a>
-      )}
+      {' · '}
+      <a
+        class="underline underline-offset-4 decoration-line hover:decoration-ink"
+        href="https://www.openstreetmap.org/copyright"
+      >
+        {m.openStreetMap}
+      </a>
     </p>
   </div>
 </section>
@@ -184,6 +178,7 @@ const noteId = `map-note-${id}`;
 </style>
 
 <script>
-  import { initMaps } from '@/features/map/mapView';
-  initMaps();
+  import { initMaps } from '@/features/map/controller';
+  import { mapEngine } from '@/features/map/engines';
+  initMaps(mapEngine);
 </script>

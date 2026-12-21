@@ -2,8 +2,8 @@
 // docs/DATASET.md, "Maps").
 
 /**
- * Projection and framing adjustments.
- *   center  [lon, lat] the map is centered on (default: centroid of the entity)
+ * Framing adjustments.
+ *   center  [lon, lat] the map starts centered on (default: center of the entity's extent)
  */
 export const MAP_OVERRIDES = {
   // Centered on the South Pole.
@@ -17,7 +17,7 @@ export const MAP_OVERRIDES = {
  * Microstates whose Natural Earth outline is too coarse to show at close zoom (Vatican City has 7
  * points). Their outline comes from OpenStreetMap instead (data-pipeline/curated/osm/, downloaded
  * by `pnpm run data:osm`), and the map can zoom further in.
- *   landlocked  no coastline: the land around the outline is the whole detail box
+ *   landlocked  no coastline: no box of sea and OSM land is drawn around it
  */
 export const OSM_OUTLINES = {
   AD: { landlocked: true },
@@ -31,7 +31,7 @@ export const OSM_OUTLINES = {
 
 /**
  * Entities whose own view of their territory differs from the default (de facto) boundaries. Their
- * details page offers a second map drawn from Natural Earth's point-of-view edition for that
+ * details page offers a second view drawn from Natural Earth's point-of-view edition for that
  * country (`ne_10m_admin_0_countries_<pov>`). Taiwan's edition is left out on purpose: it draws
  * the whole of China as the Republic of China.
  *

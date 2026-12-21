@@ -15,9 +15,10 @@ function walk(dir, base = dir) {
 /** Precached files: app, fonts, data, flags, silhouettes and main pages (not maps). */
 function shouldPrecache(f) {
   if (f.startsWith('og/') || ['sw.js', 'sitemap.xml', 'robots.txt'].includes(f)) return false;
-  // Maps (about 25 MB) belong to the detail pages, which are not precached either: they are
-  // cached as they are viewed.
+  // Maps belong to the detail pages, which are not precached either: they are cached as they
+  // are viewed. The same goes for the map library (src/features/map/engines/), loaded on demand.
   if (f.startsWith('maps/')) return false;
+  if (/^_astro\/maplibre[.-]/.test(f)) return false;
   // Cloudflare reads _redirects and _headers as configuration and does not serve them.
   if (['_redirects', '_headers'].includes(f)) return false;
   // GitHub Pages does not serve dotfiles (e.g. .nojekyll); a single 404 makes the whole

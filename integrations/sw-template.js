@@ -72,8 +72,8 @@ self.addEventListener('fetch', (event) => {
   // the device clock offline).
   if (url.pathname === `${BASE}api/today`) return;
 
-  // Maps keep their URL when the dataset is regenerated, and a starting map must match its
-  // detail level: network first, with the cached copy as the offline fallback.
+  // Map data keeps its URL when the dataset is regenerated, and tiles must match each other:
+  // network first, with the cached copy as the offline fallback.
   if (url.pathname.startsWith(`${BASE}maps/`)) {
     event.respondWith(
       fetch(req)

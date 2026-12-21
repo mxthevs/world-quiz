@@ -1,4 +1,4 @@
-# Third-party data and assets
+# Third-party data, assets and libraries
 
 All the data and assets below come from sources with permissive licenses. None of them requires this project's code to use the same license.
 
@@ -17,3 +17,7 @@ Silhouettes, areas, borders and maps are derivative works of Natural Earth gener
 The outlines of Andorra, Gibraltar, Liechtenstein, Macau, Monaco, San Marino and Vatican City, and the land around the coastal ones, come from OpenStreetMap. That data is licensed under the [Open Database License](https://opendatacommons.org/licenses/odbl/): `data-pipeline/curated/osm/microstates.geojson` is distributed under the ODbL 1.0, and every map that draws it credits "© OpenStreetMap contributors" with a link to the OpenStreetMap copyright page. The ODbL applies to that data only, not to the rest of this project. The official names, aliases and capitals in `data-pipeline/curated/` were compiled for this project and follow the code's MIT license.
 
 Sources deliberately avoided: `mledoze/countries` (ODbL, requires sharing derivatives under the same license) and REST Countries (MPL-2.0). OpenStreetMap is the one ODbL source, limited to the microstate outlines above and kept in its own file.
+
+## Libraries shipped to the browser
+
+Besides the frameworks in `package.json` (MIT), the details pages load [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) for the locator globe, on demand. It is licensed under the [BSD 3-Clause License](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt), © MapLibre contributors, © Mapbox.

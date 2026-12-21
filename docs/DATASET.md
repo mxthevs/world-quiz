@@ -5,7 +5,7 @@ A single dataset feeds the quizzes, the country list and the details pages. It i
 - `src/data/generated/entities.json`: locale-independent data
 - `src/data/generated/i18n/<locale>.json`: names, aliases, slugs, capitals, notes
 - `public/flags/<id>.svg` and `public/silhouettes/<id>.svg`
-- `public/maps/<id>[.claim][.detail].svg` (locator maps, see [Maps](#maps))
+- `public/maps/` (locator globe: world tiles, microstates, `<id>[.claim].json`, see [Maps](#maps))
 
 The types live in `src/data/types.ts`.
 
@@ -87,22 +87,18 @@ Manual adjustments live in `curated/silhouettes.mjs`: Antarctica is centered on 
 
 ## Maps
 
-Each details page has a locator map. `data-pipeline/build-maps.mjs` (part of `pnpm run data:geo`) pre-projects it to SVG, so the browser only draws paths and needs no map library or tile service:
+Each details page has a locator globe (see [ARCHITECTURE.md](ARCHITECTURE.md#locator-map) for the client). `data-pipeline/build-maps.mjs` (part of `pnpm run data:geo`) writes its data in standard formats only, so no file depends on the map library:
 
 1. **Same territory as the silhouettes.** The Natural Earth map units are grouped by `lib/map-units.mjs`, shared with `build-geo.mjs`.
-2. **Projection.** Azimuthal equal-area, centered on the entity and clipped to a cap around it (5° for microstates up to a hemisphere for Russia), fitted to a 1000×750 frame. Entities across the antimeridian (Fiji, Kiribati) or around a pole (Antarctica) need no special case. `curated/maps.mjs` (`MAP_OVERRIDES`) sets a center where the centroid is a poor one (Antarctica, the scattered US Minor Outlying Islands).
-3. **Starting view.** The entity with a margin, at least 200 km across, so a microstate starts with its surroundings in view. Parts too small to see at that view and away from the rest of the entity get a ring marker.
-4. **Two levels of detail.** `<id>.svg` is simplified for the starting view (0.6 px on an 800 px plate) and loads with the page; `<id>.detail.svg` is about five times finer, covers the area around the entity, and loads only when the view is three times closer than the start.
-5. **Zoom cap.** About 50 km across (the scale Natural Earth 1:10m holds up to), and 1.5 km for the OpenStreetMap microstates.
-6. **Clean lines.** Coastlines are not stroked: the fill against the sea is the edge, so fjords and archipelagos stay clean. Only land borders are drawn, as thin lines.
+2. **World tiles.** `public/maps/tiles/<z>/<x>/<y>.pbf`, Mapbox Vector Tiles for zooms 0–6 (about 3,300 files, 4.4 MB), shared by every page; the client draws them more closely past zoom 6. Layer `land` holds one polygon per map unit with its entity code (`c`); layer `borders` holds the land borders, one feature per pair of neighbors with both codes (`a`, `b`), so the highlighted entity's own borders can be drawn on top. Coastlines are not stroked: the fill against the sea is the edge, so fjords and archipelagos stay clean.
+3. **Entity view.** `public/maps/<id>.json`: the center (`curated/maps.mjs`, `MAP_OVERRIDES`, sets one where the bounding box gives a poor one, like Antarctica and the scattered US Minor Outlying Islands), the starting width in km (the entity with a margin, at least 200 km, so a microstate starts with its surroundings in view), the zoom cap in km, the entity's size and ring markers for parts too small to see at the start. Distances are in km so the client turns them into zoom levels for its own projection.
+4. **Zoom cap.** About 50 km across (the scale Natural Earth 1:10m holds up to), and 1.5 km for the OpenStreetMap microstates.
 
-The files hold classes and view metadata, no colors: the `.map-*` rules in `src/styles/global.css` style them for both themes, and `src/features/map/mapView.ts` adds pan and zoom.
+**Microstates.** Natural Earth draws Vatican City with 7 points. For the microstates in `OSM_OUTLINES` (Andorra, Gibraltar, Liechtenstein, Macau, Monaco, San Marino, Vatican City), `data-pipeline/fetch-osm.mjs` (`pnpm run data:osm`) extracts the OpenStreetMap outline, plus the land in a box around it for the coastal ones. The source is geo-maps v0.6.0 `countries-land-10m` (OpenStreetMap, 2018, clipped to the coastline), pinned by hash. That download is 168 MB, so the result is committed in `curated/osm/microstates.geojson`, run by hand, and reviewed like any curated change; CI does not download it. OpenStreetMap data is licensed under the ODbL: that file stays under the ODbL, and the globe, which shows them on every page (`public/maps/osm.json`), always credits "© OpenStreetMap contributors". The coastal ones come with a box of sea and the OpenStreetMap land in it, drawn over the coarser Natural Earth coast.
 
-**Microstates.** Natural Earth draws Vatican City with 7 points. For the microstates in `OSM_OUTLINES` (Andorra, Gibraltar, Liechtenstein, Macau, Monaco, San Marino, Vatican City), `data-pipeline/fetch-osm.mjs` (`pnpm run data:osm`) extracts the OpenStreetMap outline, plus the land in a box around it for the coastal ones. The source is geo-maps v0.6.0 `countries-land-10m` (OpenStreetMap, 2018, clipped to the coastline), pinned by hash. That download is 168 MB, so the result is committed in `curated/osm/microstates.geojson`, run by hand, and reviewed like any curated change; CI does not download it. OpenStreetMap data is licensed under the ODbL: that file stays under the ODbL, and every map that shows it credits "© OpenStreetMap contributors" (`map.openStreetMap` in the dataset). On a neighbor's map, these outlines appear only in the finer level.
+**Claims.** By default the maps follow Natural Earth's de facto boundaries. Where an entity's own view of its territory differs, `CLAIM_VIEWS_TABLE` in `curated/maps.mjs` adds a second outline, `<id>.claim.json` (GeoJSON), drawn from Natural Earth's point-of-view edition for that country, with a short note in each locale. The details page then offers a switch between the two. Natural Earth publishes 31 point-of-view editions; only those where the country's own territory changes are listed (Argentina, China, India, Japan, Morocco, Nepal, Pakistan, Palestine, Portugal, Ukraine). Taiwan's edition is left out on purpose: it draws the whole of China as the Republic of China.
 
-**Claims.** By default the maps follow Natural Earth's de facto boundaries. Where an entity's own view of its territory differs, `CLAIM_VIEWS_TABLE` in `curated/maps.mjs` adds a second map, `<id>.claim.svg`, drawn from Natural Earth's point-of-view edition for that country, in the same frame, with a short note in each locale. The details page then offers a switch between the two. Natural Earth publishes 31 point-of-view editions; only those where the country's own territory changes are listed (Argentina, China, India, Japan, Morocco, Nepal, Pakistan, Palestine, Portugal, Ukraine). Taiwan's edition is left out on purpose: it draws the whole of China as the Republic of China.
-
-Note that in Natural Earth's default view Crimea is part of Russia. This applies to the silhouettes, areas and borders too; Ukraine's claim map shows it as Ukrainian.
+Note that in Natural Earth's default view Crimea is part of Russia. This applies to the silhouettes, areas and borders too; Ukraine's claim view shows it as Ukrainian.
 
 ## How to update
 

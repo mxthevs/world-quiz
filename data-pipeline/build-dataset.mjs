@@ -6,7 +6,7 @@
 //   - countries-list (calling codes)
 //   - flag-icons (SVG flags)
 //   - data-pipeline/generated/geo.json + silhouettes (pnpm run data:geo)
-//   - data-pipeline/generated/maps.json + maps (pnpm run data:geo)
+//   - data-pipeline/generated/maps/ (pnpm run data:geo)
 //   - data-pipeline/curated/* (manual curation)
 //
 // Outputs:
@@ -14,7 +14,7 @@
 //   - src/data/generated/i18n/<locale>.json
 //   - public/flags/<id>.svg
 //   - public/silhouettes/<id>.svg
-//   - public/maps/<id>[.claim][.detail].svg
+//   - public/maps/tiles/, public/maps/osm.json, public/maps/<id>[.claim].json
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,7 +67,6 @@ const cldr = {
   ),
 };
 const geo = JSON.parse(fs.readFileSync(path.join(here, 'generated', 'geo.json'), 'utf8'));
-const maps = JSON.parse(fs.readFileSync(path.join(here, 'generated', 'maps.json'), 'utf8'));
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -277,10 +276,7 @@ for (const code of CODES) {
     officialLanguages: languages,
     borders: g.neighbors.map((n) => idByCode[n]).filter(Boolean),
     centroid: g.centroid,
-    map: {
-      claim: code in CLAIM_VIEWS,
-      openStreetMap: [code, `${code}.claim`].some((m) => maps[m]?.openStreetMap === true),
-    },
+    map: { claim: code in CLAIM_VIEWS },
     eligibility: {
       flag: !FLAG_NOT_UNIQUE.has(code),
       silhouette: !SILHOUETTE_EXCLUDED.has(code),
@@ -367,6 +363,10 @@ for (const d of [flagsDir, silDir, mapsDir]) {
   fs.rmSync(d, { recursive: true, force: true });
   fs.mkdirSync(d, { recursive: true });
 }
+// The world tiles and the microstates are shared by every map.
+const mapsSrc = path.join(here, 'generated', 'maps');
+fs.cpSync(path.join(mapsSrc, 'tiles'), path.join(mapsDir, 'tiles'), { recursive: true });
+fs.copyFileSync(path.join(mapsSrc, 'osm.json'), path.join(mapsDir, 'osm.json'));
 const flagSrc = path.dirname(require.resolve('flag-icons/package.json'));
 for (const e of entities) {
   const code = e.iso.alpha2;
@@ -378,14 +378,8 @@ for (const e of entities) {
     path.join(here, 'generated', 'silhouettes', `${code}.svg`),
     path.join(silDir, `${e.id}.svg`),
   );
-  const variants = e.map.claim ? ['', '.claim'] : [''];
-  for (const v of variants) {
-    for (const level of ['', '.detail']) {
-      fs.copyFileSync(
-        path.join(here, 'generated', 'maps', `${code}${v}${level}.svg`),
-        path.join(mapsDir, `${e.id}${v}${level}.svg`),
-      );
-    }
+  for (const v of e.map.claim ? ['', '.claim'] : ['']) {
+    fs.copyFileSync(path.join(mapsSrc, `${code}${v}.json`), path.join(mapsDir, `${e.id}${v}.json`));
   }
 }
 

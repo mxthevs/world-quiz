@@ -117,18 +117,29 @@ Crawlers read `robots.txt` only at the root of a host, so on a project site (`ht
 
 ## Locator map
 
-The details page (`src/components/CountryMap.astro`) shows a map generated at build time by the data pipeline (see [DATASET.md](DATASET.md#maps)): a pre-projected SVG with classes for the theme colors. `src/features/map/mapView.ts` is plain DOM code, no React and no map library:
+The details page (`src/components/CountryMap.astro`) shows a globe that opens zoomed in on the entity and zooms out to the whole Earth. Its data is generated at build time (see [DATASET.md](DATASET.md#maps)) and drawn with [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause). The map library sits behind a port, so it can be replaced by writing one adapter:
 
-- **Loading:** the map is fetched when it nears the viewport, parsed as SVG and inserted inline, so the theme's CSS colors it. The finer level (`<id>.detail.svg`) is fetched once the view is three times closer than the start, and drawn inside its window while the starting level is clipped out there.
-- **Pan and zoom:** the view is a center and a width in SVG units, applied as the `viewBox`, so strokes keep their width (`vector-effect: non-scaling-stroke`). Mouse drag, Ctrl/⌘ + wheel (and trackpad pinch), double click, two-finger pinch, the +/−/reset buttons and the keyboard (arrows, +, −, 0 when the map has focus).
-- **Page scrolling first:** the plain wheel and a one-finger swipe scroll the page and show a hint. A click or tap on the map activates it (then the wheel zooms and one finger pans) until the user interacts elsewhere.
-- **Small entities:** a ring marker at the start; as the entity grows on screen, a glow and a crisp edge fade in (`--map-reveal`).
-- **Claim view:** where the dataset has one, a switch loads `<id>.claim.svg` in the same frame and keeps the current view.
-- **Failure:** if the map cannot load, the frame shows a message and the controls stay hidden; the rest of the page is static HTML and unaffected. If only the finer level fails, the starting level stays.
+```
+src/features/map/
+  engine.ts           the port: MapEngine, MapEngineProvider and their types (no library)
+  controller.ts       loading, buttons, keys, boundary views, theme (talks to the port only)
+  webgl.ts            WebGL support check
+  engines/index.ts    the provider in use: the only place that names the library's adapter
+  engines/maplibre.ts the MapLibre adapter: the only module that imports maplibre-gl
+```
+
+- **Lazy loading:** the page ships only the controller. When the map nears the viewport, it fetches `<id>.json` and imports the adapter, a separate chunk with the library (about 410 KB gzipped, with its worker). The service worker does not precache that chunk either.
+- **No WebGL:** MapLibre needs WebGL 2. The provider checks for it first (`isSupported`), without loading anything; where it is missing, the map's section is hidden and nothing is downloaded.
+- **Projection:** a globe when zoomed out, turning into a flat Web Mercator map as it zooms in. North stays up (no rotation or tilt). The zoom limits follow the latitude of the center, so the whole globe fits when zoomed out and the zoom cap holds anywhere.
+- **Input:** the library handles drag, two-finger pinch, double click and Ctrl/⌘ + wheel; a plain wheel or a one-finger swipe scrolls the page and shows a hint (the library's cooperative gestures, with our strings). The +/−/reset buttons and the keys (arrows, +, −, 0 when the map has focus) go through the port.
+- **Colors:** read from the design tokens (`--map-*`, `--color-ocean`, `--color-ink`) and updated when the theme changes.
+- **Small entities:** ring markers on parts too small to see; as the entity grows on screen, a glow and a crisp edge fade in.
+- **Claim view:** where the dataset has one, a switch loads `<id>.claim.json` and highlights it instead, keeping the camera.
+- **Failure:** if the map cannot load, the frame shows a message and the controls stay hidden; the rest of the page is static HTML and unaffected. If only the claim view fails, the current view stays.
 
 ## Offline
 
-`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages, their maps (`maps/`, about 25 MB in all) and preview images are cached as they are visited. Maps are fetched network first, with the cached copy as the offline fallback: they keep their URL when the dataset is regenerated, and a starting map must match its detail level. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
+`integrations/service-worker.mjs` writes `dist/sw.js` at the end of the build with the list of files to precache: app, fonts, data, flags, silhouettes and main pages. Detail pages, their map data (`maps/`), the map library's chunk and preview images are cached as they are visited. Map data is fetched network first, with the cached copy as the offline fallback: it keeps its URL when the dataset is regenerated, and tiles must match each other. `_redirects` and `_headers` are never precached: Cloudflare reads them as configuration and does not serve them, and a single 404 would break the install.
 
 Offline, a page that was never cached falls back to its nearest cached parent path, so every daily URL finds the daily page. Daily question lists (`/api/daily/*`) are cached like assets once loaded, so a day already opened replays offline; `/api/today` is never cached.
 

@@ -11,7 +11,11 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: 'http://localhost:4322',
-    launchOptions: executablePath ? { executablePath } : {},
+    launchOptions: {
+      ...(executablePath && { executablePath }),
+      // Software WebGL for the locator globe: headless browsers on CI have no GPU.
+      args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+    },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

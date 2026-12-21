@@ -47,8 +47,12 @@ export function silhouetteUrl(id: EntityId): string {
 /** Locator map: the default boundaries, or the entity's own claim. */
 export type MapVariant = 'default' | 'claim';
 
-/** Map file; `detail` is the finer level loaded when zooming in. */
-export function mapUrl(id: EntityId, variant: MapVariant, detail = false): string {
-  const name = `${id}${variant === 'claim' ? '.claim' : ''}${detail ? '.detail' : ''}`;
-  return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/maps/${name}.svg`;
+/** Folder of the shared map data: world tiles (`tiles/`) and microstates (`osm.json`). */
+export function mapsBaseUrl(): string {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/maps/`;
+}
+
+/** Map data of an entity: its view (`default`), or the outline of its own claim (`claim`). */
+export function mapDataUrl(id: EntityId, variant: MapVariant): string {
+  return `${mapsBaseUrl()}${id}${variant === 'claim' ? '.claim' : ''}.json`;
 }

@@ -1,30 +1,29 @@
-// Generates the locator map of each entity, from Natural Earth 1:10m (public domain) and, for a
-// few microstates, OpenStreetMap outlines (ODbL, see curated/osm/):
-//   - data-pipeline/generated/maps/<CODE>.svg         starting detail, loaded with the page
-//   - data-pipeline/generated/maps/<CODE>.detail.svg  finer detail, loaded when zooming in
-//   - data-pipeline/generated/maps/<CODE>.claim.svg   the entity's own claim (CLAIM_VIEWS)
-//   - data-pipeline/generated/maps/<CODE>.claim.detail.svg
-//   - data-pipeline/generated/maps.json   which maps show OpenStreetMap data (they need its credit)
+// Generates the data of the locator globe on the details pages, from Natural Earth 1:10m (public
+// domain) and, for a few microstates, OpenStreetMap outlines (ODbL, see curated/osm/):
+//   - data-pipeline/generated/maps/tiles/<z>/<x>/<y>.pbf  world vector tiles (Mapbox Vector Tile):
+//       `land`     one polygon per map unit, with its entity code (`c`) when it has one
+//       `borders`  land borders, one feature per pair of neighbors with both codes (`a`, `b`),
+//                  without those of the OSM microstates
+//   - data-pipeline/generated/maps/osm.json        the OSM microstates (GeoJSON): `outline`, and for
+//                                                  coastal ones the detail `box` and its `land`
+//   - data-pipeline/generated/maps/<CODE>.json     one entity: starting view, zoom cap, size and
+//                                                  ring markers for parts too small to see
+//   - data-pipeline/generated/maps/<CODE>.claim.json  the entity's own claim (CLAIM_VIEWS), GeoJSON
 //
-// Each map is pre-projected: an azimuthal equal-area projection centered on the entity, clipped to
-// a cap around it, so the browser only draws paths. The SVG files carry no colors, only classes
-// (see the `.map-*` rules in src/styles/global.css), and the view metadata the client needs (see
-// src/features/map/). See docs/DATASET.md, "Maps".
+// Nothing here depends on the map library: the tiles follow the Mapbox Vector Tile specification
+// and the rest is plain GeoJSON and JSON (see src/features/map/ for the client). Distances are in
+// kilometers, so the client turns them into zoom levels for its own projection. See
+// docs/DATASET.md, "Maps".
 //
 // Usage: node data-pipeline/build-maps.mjs (after build-geo.mjs; part of `pnpm run data`)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  geoAzimuthalEqualArea,
-  geoArea,
-  geoCentroid,
-  geoDistance,
-  geoGraticule,
-  geoPath,
-} from 'd3-geo';
+import { geoAzimuthalEqualArea, geoArea, geoCentroid, geoPath } from 'd3-geo';
 import { topology } from 'topojson-server';
-import { merge, mesh } from 'topojson-client';
+import { feature, merge, mesh, neighbors } from 'topojson-client';
+import { GeoJSONVT } from '@maplibre/geojson-vt';
+import { fromGeojsonVt } from '@maplibre/vt-pbf';
 import { CODES } from './lib/entities-universe.mjs';
 import { loadMapUnits, polygonsOf, readSource } from './lib/map-units.mjs';
 import { MAP_OVERRIDES, OSM_OUTLINES } from './curated/maps.mjs';
@@ -35,23 +34,22 @@ const OUT_DIR = path.join(here, 'generated', 'maps');
 const OSM_FILE = path.join(here, 'curated', 'osm', 'microstates.geojson');
 
 const EARTH_RADIUS_KM = 6371.0088;
-/** Frame of every map, in SVG units (4:3). */
-const W = 1000;
-const H = 750;
-/** Plate width the detail levels are tuned for, in CSS pixels. */
-const PLATE_PX = 800;
-/** Douglas–Peucker tolerance, in pixels of that plate. */
-const TOL_PX = 0.6;
+/** Highest tile zoom. Past it the client overzooms: at z6 a tile is ~600 km, 4096 units wide. */
+const TILE_MAX_ZOOM = 6;
+const TILE_EXTENT = 4096;
+/** Simplification per zoom, in tile units (geojson-vt): about a quarter pixel on screen. */
+const TILE_TOLERANCE = 1;
 /** Smallest starting view (km across): microstates start with their surroundings in view. */
 const MIN_START_KM = 200;
 /** Zoom cap (smallest view, km across): Natural Earth 1:10m holds up to about this scale. */
 const MIN_SPAN_KM = 50;
 /** Zoom cap for entities with an OpenStreetMap outline. */
 const MIN_SPAN_KM_OSM = 1.5;
-/** The finer level replaces the starting one once the view is this many times narrower. */
-const DETAIL_ZOOM = 3;
 /** A part smaller than this share of the starting view gets a ring marker. */
 const MARKER_SIZE = 0.012;
+/** Claim outlines: Douglas–Peucker tolerance in degrees (~100 m) and coordinate precision. */
+const CLAIM_TOL_DEG = 0.001;
+const COORD_DIGITS = 5;
 
 function log(...a) {
   console.log('[maps]', ...a);
@@ -61,7 +59,7 @@ function log(...a) {
 // Geometry helpers
 // ---------------------------------------------------------------------------
 
-/** Projects a geometry and returns its rings/lines in SVG units. */
+/** Projects a geometry and returns its rings/lines in projected units. */
 function project(proj, geom) {
   const out = [];
   let cur = null;
@@ -73,9 +71,7 @@ function project(proj, geom) {
     lineTo(x, y) {
       cur.push([x, y]);
     },
-    closePath() {
-      cur.closed = true;
-    },
+    closePath() {},
     arc() {},
   })(geom);
   return out;
@@ -130,58 +126,32 @@ function simplify(points, tol) {
   return points.filter((_, i) => keep[i]);
 }
 
-/**
- * SVG path data: simplified to `tol`, rings and lines smaller than `minSize` dropped, coordinates
- * rounded to the precision the tolerance needs.
- */
-function pathData(lines, tol, minSize = 0) {
-  const digits = Math.max(1, Math.min(4, Math.ceil(-Math.log10(tol)) + 1));
-  let d = '';
-  for (const line of lines) {
-    const s = simplify(line, tol);
-    if (s.length < 2) continue;
-    if (minSize > 0) {
-      const b = bboxOf([s]);
-      if (Math.max(b[2] - b[0], b[3] - b[1]) < minSize) continue;
+const round = (v, n = 2) => Number(v.toFixed(n));
+const roundPoint = ([x, y]) => [round(x, COORD_DIGITS), round(y, COORD_DIGITS)];
+
+/** A MultiPolygon simplified in lon/lat (rings that collapse are dropped). */
+function simplifyPolygons(geom, tol) {
+  const coordinates = [];
+  for (const poly of geom.coordinates) {
+    const rings = [];
+    for (const ring of poly) {
+      const s = simplify(ring, tol).map(roundPoint);
+      if (s.length >= 4) rings.push(s);
     }
-    // Rounded once, then written as relative moves: shorter, and exact (no rounding drift).
-    const scale = 10 ** digits;
-    const pts = [];
-    for (const [x, y] of s) {
-      const p = [Math.round(x * scale), Math.round(y * scale)];
-      const last = pts.at(-1);
-      if (!last || last[0] !== p[0] || last[1] !== p[1]) pts.push(p);
-    }
-    if (pts.length < 2) continue;
-    const num = (v) => {
-      const t = String(Number((v / scale).toFixed(digits)));
-      return t.replace(/^(-?)0\./, '$1.');
-    };
-    // Numbers are joined with a space, except before a minus sign (SVG path grammar allows it).
-    const pair = (a, b) => {
-      const nb = num(b);
-      return num(a) + (nb.startsWith('-') ? '' : ' ') + nb;
-    };
-    let seg = 'M' + pair(pts[0][0], pts[0][1]) + 'l';
-    const rel = [];
-    for (let i = 1; i < pts.length; i++) {
-      rel.push(pair(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    }
-    seg += rel.reduce((acc, r) => acc + (r.startsWith('-') ? '' : ' ') + r);
-    d += seg + (line.closed ? 'Z' : '');
+    if (rings.length) coordinates.push(rings);
   }
-  return d;
+  return { type: 'MultiPolygon', coordinates };
 }
 
-const round = (v, n = 2) => Number(v.toFixed(n));
+const json = (v) => JSON.stringify(v) + '\n';
 
 // ---------------------------------------------------------------------------
 // Sources
 // ---------------------------------------------------------------------------
 
 /**
- * A world: its units (id, entity code or null, polygons) as a topology, with the land and
- * international borders already merged.
+ * A world: its units (entity code or null, grouping key, polygons) as a topology, with helpers to
+ * merge an entity and to draw the borders between keys.
  */
 function makeWorld(units) {
   const features = units.map((u, i) => ({
@@ -196,16 +166,32 @@ function makeWorld(units) {
   return {
     topo,
     geoms,
-    land: merge(topo, geoms),
-    /** Borders between different keys, leaving out those that touch `skip` codes. */
+    /**
+     * Borders between different keys, one feature per pair of keys with the codes of both sides
+     * (`a`, `b`; '' for a unit without one), leaving out those that touch `skip` codes.
+     */
     borders(skip = new Set()) {
-      return mesh(topo, topo.objects.u, (a, b) => {
-        return (
-          a !== b &&
-          keyOf(a) !== keyOf(b) &&
-          !skip.has(a.properties.code) &&
-          !skip.has(b.properties.code)
-        );
+      const pairs = new Map();
+      neighbors(geoms).forEach((ns, i) => {
+        for (const j of ns) {
+          const [a, b] = [geoms[i], geoms[j]];
+          if (keyOf(a) === keyOf(b)) continue;
+          if (skip.has(a.properties.code) || skip.has(b.properties.code)) continue;
+          const keys = [keyOf(a), keyOf(b)].sort();
+          const id = keys.join('|');
+          if (!pairs.has(id)) pairs.set(id, { keys, a, b });
+        }
+      });
+      return [...pairs.values()].map(({ keys, a, b }) => {
+        const [ka, kb] = keys;
+        const geometry = mesh(topo, topo.objects.u, (x, y) => {
+          return (keyOf(x) === ka && keyOf(y) === kb) || (keyOf(x) === kb && keyOf(y) === ka);
+        });
+        return {
+          type: 'Feature',
+          properties: { a: a.properties.code ?? '', b: b.properties.code ?? '' },
+          geometry,
+        };
       });
     },
     target(code) {
@@ -214,16 +200,6 @@ function makeWorld(units) {
         geoms.filter((g) => g.properties.code === code),
       );
     },
-    /** Land borders of an entity, leaving out those that touch `skip` codes. */
-    targetBorders(code, skip = new Set()) {
-      return mesh(topo, topo.objects.u, (a, b) => {
-        const ca = a.properties.code;
-        const cb = b.properties.code;
-        return (
-          a !== b && ca !== cb && (ca === code || cb === code) && !skip.has(ca) && !skip.has(cb)
-        );
-      });
-    },
   };
 }
 
@@ -231,7 +207,6 @@ const defaultUnits = loadMapUnits(CODES).map((u) => ({ ...u, key: u.code ?? u.na
 log('building topology…');
 const world = makeWorld(defaultUnits);
 const OSM_CODES = new Set(Object.keys(OSM_OUTLINES));
-const worldBorders = world.borders(OSM_CODES);
 
 /** OpenStreetMap outlines and their detail boxes, by code. */
 const osm = {};
@@ -249,58 +224,129 @@ if (OSM_CODES.size) {
   if (missing.length) throw new Error(`No OSM outline for ${missing.join(', ')}: run data:osm`);
 }
 
+fs.rmSync(OUT_DIR, { recursive: true, force: true });
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
 // ---------------------------------------------------------------------------
-// One map
+// World tiles
 // ---------------------------------------------------------------------------
 
-/**
- * Projection and views of an entity, from its default (de facto) territory. The claim view reuses
- * them, so switching between the two keeps the same frame.
- */
-function frameFor(code, targetGeom) {
-  const center = MAP_OVERRIDES[code]?.center ?? geoCentroid(targetGeom);
-  // Angular radius of the entity around its center, in degrees.
-  let r = 0;
-  for (const poly of targetGeom.coordinates) {
-    for (const ring of poly) for (const p of ring) r = Math.max(r, geoDistance(center, p));
+function writeTiles() {
+  // One feature per map unit, in the topology's coordinates (shared borders line up exactly).
+  const land = world.geoms.map((g) => {
+    const f = feature(world.topo, g);
+    return {
+      type: 'Feature',
+      properties: g.properties.code ? { c: g.properties.code } : {},
+      geometry: f.geometry,
+    };
+  });
+  const borders = world.borders(OSM_CODES);
+  const options = {
+    maxZoom: TILE_MAX_ZOOM,
+    indexMaxZoom: TILE_MAX_ZOOM,
+    indexMaxPoints: 0,
+    tolerance: TILE_TOLERANCE,
+    extent: TILE_EXTENT,
+    buffer: 64,
+  };
+  const index = {
+    land: new GeoJSONVT({ type: 'FeatureCollection', features: land }, options),
+    borders: new GeoJSONVT({ type: 'FeatureCollection', features: borders }, options),
+  };
+  let files = 0;
+  let bytes = 0;
+  for (let z = 0; z <= TILE_MAX_ZOOM; z++) {
+    const n = 2 ** z;
+    for (let x = 0; x < n; x++) {
+      for (let y = 0; y < n; y++) {
+        const layers = {};
+        for (const [name, idx] of Object.entries(index)) {
+          const tile = idx.getTile(z, x, y);
+          if (tile?.features.length) layers[name] = tile;
+        }
+        if (!Object.keys(layers).length) continue;
+        const data = fromGeojsonVt(layers, { version: 2, extent: TILE_EXTENT });
+        const dir = path.join(OUT_DIR, 'tiles', String(z), String(x));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, `${y}.pbf`), data);
+        files++;
+        bytes += data.length;
+      }
+    }
   }
-  r = (r * 180) / Math.PI;
-  const clip = Math.min(90, Math.max(5, r * 2.2 + 3));
-  const proj = geoAzimuthalEqualArea()
-    .rotate([-center[0], -center[1]])
-    .clipAngle(clip)
-    .fitExtent(
-      [
-        [0, 0],
-        [W, H],
-      ],
-      { type: 'Sphere' },
-    );
-  const unitsPerKm = proj.scale() / EARTH_RADIUS_KM;
-  return { center, clip, proj, unitsPerKm };
+  log(`tiles z0–${TILE_MAX_ZOOM}: ${files} files, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
 }
 
-/** Starting view: the entity with some margin, at least MIN_START_KM across, 4:3. */
-function startView(frame, targetLines) {
-  const b = bboxOf(targetLines);
-  let w = Math.max(
-    (b[2] - b[0]) * 1.5,
-    ((b[3] - b[1]) * 1.5 * W) / H,
-    MIN_START_KM * frame.unitsPerKm,
+// ---------------------------------------------------------------------------
+// Microstates (OpenStreetMap)
+// ---------------------------------------------------------------------------
+
+function writeOsm() {
+  const features = [];
+  const precise = (g) => ({
+    type: 'MultiPolygon',
+    coordinates: g.coordinates.map((p) => p.map((r) => r.map(roundPoint))),
+  });
+  for (const code of [...OSM_CODES].sort()) {
+    const o = osm[code];
+    features.push({
+      type: 'Feature',
+      properties: { c: code, role: 'outline' },
+      geometry: precise(o.outline),
+    });
+    if (o.landlocked) continue;
+    const [w, s, e, n] = o.box;
+    const box = [
+      [w, s],
+      [e, s],
+      [e, n],
+      [w, n],
+      [w, s],
+    ];
+    features.push({
+      type: 'Feature',
+      properties: { c: code, role: 'box' },
+      geometry: { type: 'Polygon', coordinates: [box] },
+    });
+    features.push({
+      type: 'Feature',
+      properties: { c: code, role: 'land' },
+      geometry: precise(o.land),
+    });
+  }
+  fs.writeFileSync(path.join(OUT_DIR, 'osm.json'), json({ type: 'FeatureCollection', features }));
+}
+
+// ---------------------------------------------------------------------------
+// One entity
+// ---------------------------------------------------------------------------
+
+/** Equal-area projection centered on the entity: only used to measure it. */
+function frameFor(code, targetGeom) {
+  const center = MAP_OVERRIDES[code]?.center ?? geoCentroid(targetGeom);
+  const proj = geoAzimuthalEqualArea()
+    .rotate([-center[0], -center[1]])
+    .clipAngle(179)
+    .scale(EARTH_RADIUS_KM)
+    .translate([0, 0]);
+  return { center, proj };
+}
+
+/** Starting view: the entity with some margin, at least MIN_START_KM across (km, 4:3). */
+function startSpanKm(b) {
+  return Math.min(
+    Math.max((b[2] - b[0]) * 1.5, (b[3] - b[1]) * 1.5 * (4 / 3), MIN_START_KM),
+    20000,
   );
-  w = Math.min(w, W);
-  const h = (w * H) / W;
-  const x = Math.min(Math.max((b[0] + b[2]) / 2 - w / 2, 0), W - w);
-  const y = Math.min(Math.max((b[1] + b[3]) / 2 - h / 2, 0), H - h);
-  return [x, y, w, h].map((v) => round(v));
 }
 
 /** Ring markers for parts too small to see at the starting view and far from visible parts. */
-function markers(frame, targetGeom, view) {
+function markers(frame, targetGeom, spanKm) {
   const parts = targetGeom.coordinates
     .map((poly) => bboxOf(project(frame.proj, { type: 'Polygon', coordinates: poly })))
     .filter((b) => Number.isFinite(b[0]));
-  const limit = view[2] * MARKER_SIZE;
+  const limit = spanKm * MARKER_SIZE;
   const tiny = (b) => b[2] - b[0] < limit && b[3] - b[1] < limit;
   const gap = (a, b) => {
     return Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3]));
@@ -309,211 +355,82 @@ function markers(frame, targetGeom, view) {
   for (const b of parts) {
     if (!tiny(b)) continue;
     // Next to a visible part of the same entity: the part itself is enough.
-    if (parts.some((o) => o !== b && !tiny(o) && gap(o, b) < view[2] * 0.04)) continue;
+    if (parts.some((o) => o !== b && !tiny(o) && gap(o, b) < spanKm * 0.04)) continue;
     const c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
     const size = Math.max(b[2] - b[0], b[3] - b[1]);
-    const near = out.find((m) => Math.hypot(m.x - c[0], m.y - c[1]) < view[2] * 0.03);
+    const near = out.find((m) => Math.hypot(m.x - c[0], m.y - c[1]) < spanKm * 0.03);
     if (near) {
       near.size = Math.max(near.size, size);
       continue;
     }
     out.push({ x: c[0], y: c[1], size });
   }
-  return out.map((m) => ({ x: round(m.x), y: round(m.y), size: round(m.size, 4) }));
+  return out.map((m) => {
+    const [lon, lat] = frame.proj.invert([m.x, m.y]);
+    return [round(lon, 4), round(lat, 4), round(Math.max(m.size, 0.01), 3)];
+  });
 }
 
-/**
- * The layers of one detail level. `clipRect` limits the projection to a window (finer level);
- * `tol` is the simplification tolerance in SVG units.
- */
-/** Whether the map being written shows OpenStreetMap data (it then needs the OSM credit). */
-let showsOsm = false;
-
-function layers({ frame, w, code, targetGeom, ownOsm, borders, tol, clipRect }) {
-  const proj = clipRect
-    ? frame.proj.clipExtent([
-        [clipRect[0], clipRect[1]],
-        [clipRect[0] + clipRect[2], clipRect[1] + clipRect[3]],
-      ])
-    : frame.proj.clipExtent(null);
-  const out = [];
-  out.push(`<path class="map-land" d="${pathData(project(proj, w.land), tol * 1.5, tol * 2)}"/>`);
-  if (ownOsm && !ownOsm.landlocked) {
-    // Inside the detail box, the OSM coast replaces Natural Earth (sea first, then land). The
-    // land patch has a stroke in the land color so no seam shows where it meets Natural Earth land.
-    // A landlocked box is all land in both sources: nothing to replace.
-    const box = osmBox(proj, ownOsm.box);
-    out.push(`<path class="map-sea map-patch" d="${pathData(box, tol / 4)}"/>`);
-    const land = pathData(project(proj, ownOsm.land), tol / 4);
-    out.push(`<path class="map-land map-patch" d="${land}"/>`);
-  }
-  out.push(`<path class="map-border" d="${pathData(project(proj, borders), tol * 1.5)}"/>`);
-  // Other microstates inside the finer level's window: their OSM outline, drawn as land with a
-  // border. At the starting level they are a few pixels at most, and Natural Earth is enough.
-  for (const c of OSM_CODES) {
-    if (!clipRect || c === code || !osm[c]) continue;
-    if (geoDistance(frame.center, geoCentroid(osm[c].outline)) > (frame.clip * Math.PI) / 180) {
-      continue;
-    }
-    const d = pathData(project(proj, osm[c].outline), tol / 4);
-    if (d) {
-      out.push(`<path class="map-land map-border" d="${d}"/>`);
-      showsOsm = true;
-    }
-  }
-  const t = ownOsm ? ownOsm.outline : targetGeom;
-  const tTol = ownOsm ? Math.min(tol, frame.osmTol) : tol;
-  out.push(
-    `<path class="map-target" fill-rule="evenodd" d="${pathData(project(proj, t), tTol, tTol * 0.5)}"/>`,
-  );
-  const tb = w.targetBorders(code, OSM_CODES);
-  out.push(`<path class="map-target-border" d="${pathData(project(proj, tb), tol)}"/>`);
-  return out.join('');
-}
-
-/** The detail box of an OSM microstate (lon/lat rectangle) as a projected ring. */
-function osmBox(proj, [w, s, e, n]) {
-  const ring = [];
-  const steps = 8;
-  for (let i = 0; i <= steps; i++) ring.push([w + ((e - w) * i) / steps, s]);
-  for (let i = 0; i <= steps; i++) ring.push([e, s + ((n - s) * i) / steps]);
-  for (let i = 0; i <= steps; i++) ring.push([e - ((e - w) * i) / steps, n]);
-  for (let i = 0; i <= steps; i++) ring.push([w, n - ((n - s) * i) / steps]);
-  // GeoJSON winding reversed for d3-geo (clockwise exterior).
-  return project(proj, { type: 'Polygon', coordinates: [ring.reverse()] });
-}
-
-/** Writes the starting and finer files of one map variant. */
-function writeMap({ name, code, frame, w, targetGeom, borders }) {
-  const ownOsm = osm[code] && name === code ? osm[code] : null;
-  showsOsm = Boolean(ownOsm);
-  const targetForView = ownOsm ? ownOsm.outline : targetGeom;
-  const targetLines = project(frame.proj.clipExtent(null), targetForView);
-  if (!targetLines.length) throw new Error(`${name}: the entity falls outside its own map`);
-  const view = startView(frame, targetLines);
-  const tb = bboxOf(targetLines).map((v) => round(v, 3));
-  const minSpan = round((ownOsm ? MIN_SPAN_KM_OSM : MIN_SPAN_KM) * frame.unitsPerKm, 3);
-  frame.osmTol = (minSpan / PLATE_PX) * TOL_PX;
-  const tol0 = (view[2] / PLATE_PX) * TOL_PX;
-  // The finer level is shown from DETAIL_ZOOM× closer than the start to the zoom cap.
-  const tol1 = Math.max(tol0 / 5, (minSpan / PLATE_PX) * TOL_PX);
-  const window = detailWindow(view, tb);
-
-  const proj = frame.proj.clipExtent(null);
-  const sphere = pathData(project(proj, { type: 'Sphere' }), tol0 / 4);
-  const graticule = geoGraticule()
-    .extent([
-      [-180, -80],
-      [180, 80.001],
-    ])
-    .step([10, 10]);
-  const grat = pathData(project(proj, graticule()), tol0);
-  const ms = markers(frame, targetForView, view);
-  const small = Math.max(tb[2] - tb[0], tb[3] - tb[1]) < view[2] * 0.05;
-
-  const attrs = [
-    `viewBox="${view.join(' ')}"`,
-    `data-frame="0 0 ${W} ${H}"`,
-    `data-view="${view.join(' ')}"`,
-    `data-min-span="${minSpan}"`,
-    `data-target="${tb.join(' ')}"`,
-    `data-detail-zoom="${DETAIL_ZOOM}"`,
-    `data-detail-window="${window.join(' ')}"`,
-    small ? 'data-small=""' : '',
-    ownOsm ? 'data-osm=""' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-  const hl = small
-    ? `<g class="map-highlight"><path class="map-halo" d="${pathData(targetLines, frame.osmTol)}"/>` +
-      `<path class="map-edge" d="${pathData(targetLines, frame.osmTol)}"/></g>`
-    : '';
-  const mk = ms
-    .map((m) => `<circle class="map-marker" cx="${m.x}" cy="${m.y}" r="8" data-size="${m.size}"/>`)
-    .join('');
-  const base = { frame, w, code, targetGeom, ownOsm, borders };
-  const start =
-    `<svg xmlns="http://www.w3.org/2000/svg" ${attrs}>` +
-    `<path class="map-sea" d="${sphere}"/><path class="map-graticule" d="${grat}"/>` +
-    `<g class="map-level" data-level="0">${layers({ ...base, tol: tol0 })}</g>` +
-    `${hl}<g class="map-markers">${mk}</g></svg>\n`;
-  const detail =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${window.join(' ')}">` +
-    `<g class="map-level" data-level="1">${layers({ ...base, tol: tol1, clipRect: window })}</g></svg>\n`;
-  fs.writeFileSync(path.join(OUT_DIR, `${name}.svg`), start);
-  fs.writeFileSync(path.join(OUT_DIR, `${name}.detail.svg`), detail);
-  manifest[name] = { bytes: start.length + detail.length, openStreetMap: showsOsm };
-  return start.length + detail.length;
-}
-
-/** Where the finer level is drawn: the starting view and the entity, with a margin. */
-function detailWindow(view, tb) {
-  const x0 = Math.min(view[0], tb[0]);
-  const y0 = Math.min(view[1], tb[1]);
-  const x1 = Math.max(view[0] + view[2], tb[2]);
-  const y1 = Math.max(view[1] + view[3], tb[3]);
-  const mx = (x1 - x0) * 0.25;
-  const my = (y1 - y0) * 0.25;
-  const x = Math.max(0, x0 - mx);
-  const y = Math.max(0, y0 - my);
-  return [x, y, Math.min(W, x1 + mx) - x, Math.min(H, y1 + my) - y].map((v) => round(v));
+/** The entity's view: what the client needs to frame it, in degrees and kilometers. */
+function entityMap(code) {
+  const targetGeom = osm[code]?.outline ?? world.target(code);
+  if (!targetGeom.coordinates.length) throw new Error(`No geometry for ${code}`);
+  const frame = frameFor(code, targetGeom);
+  const lines = project(frame.proj, targetGeom);
+  if (!lines.length) throw new Error(`${code}: the entity falls outside its own projection`);
+  const b = bboxOf(lines);
+  const spanKm = startSpanKm(b);
+  // The view is centered on the entity's extent, not its centroid (a long coast, scattered islands).
+  const center =
+    MAP_OVERRIDES[code]?.center ?? frame.proj.invert([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
+  return {
+    center: center.map((v) => round(v, 4)),
+    spanKm: round(spanKm, 1),
+    minSpanKm: osm[code] ? MIN_SPAN_KM_OSM : MIN_SPAN_KM,
+    sizeKm: round(Math.max(b[2] - b[0], b[3] - b[1]), 3),
+    osm: Boolean(osm[code]),
+    markers: markers(frame, targetGeom, spanKm),
+  };
 }
 
 // ---------------------------------------------------------------------------
-// All maps
+// All data
 // ---------------------------------------------------------------------------
 
-fs.rmSync(OUT_DIR, { recursive: true, force: true });
-fs.mkdirSync(OUT_DIR, { recursive: true });
+writeTiles();
+writeOsm();
 
-const frames = {};
-/** Per map: size and whether it shows OpenStreetMap data. */
-const manifest = {};
 let bytes = 0;
 for (const code of CODES) {
-  const targetGeom = world.target(code);
-  if (!targetGeom.coordinates.length) throw new Error(`No geometry for ${code}`);
-  const frame = frameFor(code, osm[code]?.outline ?? targetGeom);
-  frames[code] = frame;
-  bytes += writeMap({ name: code, code, frame, w: world, targetGeom, borders: worldBorders });
+  const data = json(entityMap(code));
+  fs.writeFileSync(path.join(OUT_DIR, `${code}.json`), data);
+  bytes += data.length;
 }
-log(`${CODES.length} maps, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+log(`${CODES.length} entities, ${(bytes / 1024).toFixed(0)} KB`);
 
 for (const [code, { pov }] of Object.entries(CLAIM_VIEWS)) {
   if (!CODES.includes(code)) throw new Error(`CLAIM_VIEWS: unknown code ${code}`);
-  log(`claim view ${code} (${pov})…`);
   const ne = readSource(`ne_10m_admin_0_countries_${pov}.geojson`);
   const units = ne.features.map((f) => {
     const a2 = f.properties.ISO_A2_EH;
     return {
-      // Microstates keep their code too, so their Natural Earth borders are skipped in favor of
-      // the OSM outline, as on the default map.
-      code: a2 === code || OSM_CODES.has(a2) ? a2 : null,
+      code: a2 === code ? code : null,
       key: f.properties.ADM0_A3,
       name: f.properties.NAME,
       polys: polygonsOf(f.geometry),
     };
   });
   if (!units.some((u) => u.code === code)) throw new Error(`${pov}: no feature for ${code}`);
-  const pw = makeWorld(units);
-  const targetGeom = pw.target(code);
+  const targetGeom = makeWorld(units).target(code);
   // The claimed territory must contain the default one, or the table points at the wrong file.
   if (geoArea(targetGeom) < geoArea(world.target(code)) * 0.999) {
     throw new Error(`${code}: the ${pov} claim is smaller than the default territory`);
   }
-  bytes += writeMap({
-    name: `${code}.claim`,
-    code,
-    frame: frames[code],
-    w: pw,
-    targetGeom,
-    borders: pw.borders(OSM_CODES),
+  const data = json({
+    type: 'Feature',
+    properties: { c: code },
+    geometry: simplifyPolygons(targetGeom, CLAIM_TOL_DEG),
   });
+  fs.writeFileSync(path.join(OUT_DIR, `${code}.claim.json`), data);
+  log(`claim view ${code} (${pov}): ${(data.length / 1024).toFixed(0)} KB`);
 }
-log(`all maps: ${(bytes / 1024 / 1024).toFixed(1)} MB`);
-const index = Object.fromEntries(
-  Object.entries(manifest)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([name, m]) => [name, { openStreetMap: m.openStreetMap }]),
-);
-fs.writeFileSync(path.join(here, 'generated', 'maps.json'), JSON.stringify(index, null, 1) + '\n');
