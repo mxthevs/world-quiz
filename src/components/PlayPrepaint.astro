@@ -1,0 +1,13 @@
+---
+// Runs before the free play island is painted. The server HTML holds the setup,
+// so a friend challenge link would flash it: this script marks such links on
+// <html>, and CSS hides the setup until React hydrates and shows the challenge
+// (see the `when-*` rules in src/styles/global.css). Place it before the island.
+import { CHALLENGE_PARAM } from '@/domain/challenge';
+---
+
+<script is:inline define:vars={{ param: CHALLENGE_PARAM }}>
+  if (new URLSearchParams(location.search).has(param)) {
+    document.documentElement.setAttribute('data-play-view', 'challenge');
+  }
+</script>

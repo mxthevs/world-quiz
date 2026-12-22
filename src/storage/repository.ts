@@ -51,6 +51,8 @@ export interface GameRecord extends GameSummary {
   daily?: string;
   /** A replay of a daily challenge: it never replaces the official result. */
   practice?: boolean;
+  /** A friend challenge (src/domain/challenge.ts): it never counts as a record. */
+  challenge?: boolean;
   /** Whole ms spent on each answered question, in play order (absent in older games). */
   times?: number[];
 }
@@ -170,13 +172,15 @@ export class Repository {
   /**
    * Records a finished game (completed or abandoned). Free play updates history,
    * records and stats. A daily challenge never touches records: its first saved
-   * run becomes the official result, later ones are practice.
+   * run becomes the official result, later ones are practice. A friend challenge
+   * never touches records either: its link can be replayed with known questions.
    */
   saveGame(
     state: GameState,
     summary: GameSummary,
     locale: Locale,
     playedAt = Date.now(),
+    { challenge = false }: { challenge?: boolean } = {},
   ): SaveResult {
     const key = configKey(state.config);
     const daily = state.daily;
@@ -190,6 +194,7 @@ export class Repository {
       seed: state.seed,
       playedAt,
       times: state.results.map((r) => Math.round(r.ms)),
+      ...(challenge && { challenge }),
       ...(daily !== null && { daily, ...(!official && { practice: true }) }),
     };
 
@@ -246,6 +251,8 @@ export class Repository {
         daily: { official, result: result! },
       };
     }
+
+    if (challenge) return { record, previousBest: null, isNewRecord: false };
 
     const records = this.getRecords();
     const previousBest = records[key] ?? null;

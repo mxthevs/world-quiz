@@ -1,5 +1,6 @@
 // Internal URL building (honors the site's `base`).
 
+import { CHALLENGE_PARAM } from '@/domain/challenge';
 import type { QuizMode } from '@/domain/config';
 import type { Locale } from './locales';
 import { PATH_PREFIX, SEGMENTS } from './locales';
@@ -16,7 +17,11 @@ export const routes = {
     return withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].countries}/${slug}/`);
   },
   history: (l: Locale) => withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].history}/`),
-  play: (l: Locale) => withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].play}/`),
+  /** Free play, or a friend challenge (encodeChallenge). */
+  play: (l: Locale, challenge?: string) => {
+    const query = challenge ? `?${CHALLENGE_PARAM}=${encodeURIComponent(challenge)}` : '';
+    return withBase(`/${PATH_PREFIX[l]}/${SEGMENTS[l].play}/${query}`);
+  },
   /** Daily challenges: the hub (today), one day, or one day's mode. */
   daily: (l: Locale, date?: string, mode?: QuizMode) => {
     const tail = date ? `${date}/${mode ? `${mode}/` : ''}` : '';

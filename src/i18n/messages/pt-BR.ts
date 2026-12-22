@@ -229,6 +229,24 @@ const ptBR: Messages = {
     proclaimed: 'Capital proclamada',
     diplomatic: 'Centro diplomático',
   },
+  challenge: {
+    title: 'Chegou um desafio para você!',
+    target: 'Placar a bater',
+    rules:
+      'As mesmas perguntas, na mesma ordem. Vence quem acertar mais; no empate, quem for mais rápido. Desafios vão para o histórico, mas não contam como recorde.',
+    accept: 'Aceitar desafio',
+    send: 'Desafiar um amigo',
+    sendBack: 'Enviar seu placar',
+    tryAgain: 'Tentar de novo',
+    copied: 'Desafio copiado para a área de transferência. Mande para um amigo!',
+    shareText: (score: string, time: string) => `Fiz ${score} em ${time}. Consegue superar?`,
+    won: 'Você venceu o desafio!',
+    lost: 'Não foi desta vez.',
+    tied: 'Empate!',
+    invalid: 'Este link de desafio está quebrado. Peça um novo ou jogue uma partida sua.',
+    outdated:
+      'Este desafio foi criado em outra versão do World Quiz, e não dá para repetir as perguntas. Recarregue a página para tentar de novo ou jogue uma partida sua.',
+  },
   daily: {
     title: 'Desafio diário',
     intro: 'Dez países por modo, os mesmos para todo mundo. Vale a primeira tentativa.',
@@ -320,6 +338,7 @@ const ptBR: Messages = {
     columns: { date: 'Data', mode: 'Modo', setup: 'Configuração', score: 'Placar', time: 'Tempo' },
     daily: (date: string) => `Diário, ${date}`,
     practice: 'treino',
+    challenge: 'desafio de amigo',
     hardest: 'Mais pulados',
     hardestEmpty: 'Jogue algumas partidas para ver onde você mais tropeça.',
   },

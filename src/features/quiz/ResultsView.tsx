@@ -7,6 +7,7 @@ import { formatDuration, formatNumber, type Locale, type Messages } from '@/i18n
 import { routes } from '@/i18n/routes';
 import type { DailyResult, SaveResult } from '@/storage/repository';
 import { shareText } from '../daily/share';
+import { type Comparable, compareResults } from '@/domain/scoring';
 import { StreakBadge } from '../daily/StreakBadge';
 import { useShare } from '../daily/useShare';
 import { answerText } from './PlayView';
@@ -28,6 +29,14 @@ export interface DailyResultsProps {
   dayText: string | null;
 }
 
+/** Free play: the friend challenge this game can be sent as, or was an answer to. */
+export interface ChallengeResultsProps {
+  /** Text to send, with the link. */
+  text: string;
+  /** The result this game had to beat; null when it was not a challenge. */
+  target: Comparable | null;
+}
+
 interface Props {
   m: Messages;
   locale: Locale;
@@ -40,6 +49,7 @@ interface Props {
   /** Free play only: back to the setup. */
   onChangeSetup?: () => void;
   daily?: DailyResultsProps;
+  challenge?: ChallengeResultsProps;
 }
 
 export function ResultsView({
@@ -52,6 +62,7 @@ export function ResultsView({
   onPlayAgain,
   onChangeSetup,
   daily,
+  challenge,
 }: Props) {
   const againRef = useRef<HTMLButtonElement>(null);
   // A "late" Enter from the last answer must not restart the game.
@@ -67,18 +78,8 @@ export function ResultsView({
   const skippedIds = game.results.filter((r) => r.outcome === 'skipped').map((r) => r.id);
   const mode = game.config.mode;
 
-  const comparison: string[] = [];
-  if (prev && summary.completed) {
-    const dc = summary.correct - prev.correct;
-    const ds = summary.skipped - prev.skipped;
-    const dt = summary.totalMs - prev.totalMs;
-    if (dc > 0) comparison.push(m.results.moreCorrect(dc));
-    if (dc < 0) comparison.push(m.results.fewerCorrect(-dc));
-    if (ds < 0) comparison.push(m.results.fewerSkips(-ds));
-    if (ds > 0) comparison.push(m.results.moreSkips(ds));
-    if (dt < 0) comparison.push(m.results.faster(formatDuration(-dt)));
-    if (dt > 0) comparison.push(m.results.slower(formatDuration(dt)));
-  }
+  const comparison = prev && summary.completed ? differences(m, summary, prev) : [];
+  const target = challenge?.target ?? null;
   const best = isNewRecord && save ? save.record : prev;
   const { message: shareStatus, shareIt } = useShare(m);
   const title = daily?.practice
@@ -127,6 +128,8 @@ export function ResultsView({
           <Item label={m.results.avgTime} value={formatDuration(summary.avgMs)} />
         </dl>
       </div>
+
+      {target && summary.completed && <Verdict m={m} summary={summary} target={target} />}
 
       {summary.completed && best && (
         <div className="grid gap-1 rounded-2xl border border-line p-4 sm:p-5">
@@ -203,20 +206,34 @@ export function ResultsView({
           </a>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-3">
-          <button
-            ref={againRef}
-            type="button"
-            onClick={() => armed && onPlayAgain()}
-            className="btn-primary px-6 py-3 text-lg"
-          >
-            {m.results.playAgain}
-          </button>
-          {onChangeSetup && (
-            <button type="button" onClick={onChangeSetup} className="btn-secondary px-5 py-3">
-              {m.results.changeSetup}
+        <div className="grid gap-3">
+          <div className="flex flex-wrap gap-3">
+            <button
+              ref={againRef}
+              type="button"
+              onClick={() => armed && onPlayAgain()}
+              className="btn-primary px-6 py-3 text-lg"
+            >
+              {target ? m.challenge.tryAgain : m.results.playAgain}
             </button>
-          )}
+            {challenge && summary.completed && (
+              <button
+                type="button"
+                onClick={() => armed && void shareIt(challenge.text, m.challenge.copied)}
+                className="btn-secondary px-5 py-3"
+              >
+                {target ? m.challenge.sendBack : m.challenge.send}
+              </button>
+            )}
+            {onChangeSetup && (
+              <button type="button" onClick={onChangeSetup} className="btn-secondary px-5 py-3">
+                {target ? m.daily.freePlay : m.results.changeSetup}
+              </button>
+            )}
+          </div>
+          <p className="min-h-6 text-sm text-muted" role="status">
+            {shareStatus}
+          </p>
         </div>
       )}
 
@@ -250,6 +267,54 @@ export function ResultsView({
         )}
       </div>
     </section>
+  );
+}
+
+/** How `a` differs from `b`, in words ("2 more correct", "0:03.20 faster"). */
+function differences(m: Messages, a: Comparable, b: Comparable): string[] {
+  const out: string[] = [];
+  const dc = a.correct - b.correct;
+  const ds = a.skipped - b.skipped;
+  const dt = a.totalMs - b.totalMs;
+  if (dc > 0) out.push(m.results.moreCorrect(dc));
+  if (dc < 0) out.push(m.results.fewerCorrect(-dc));
+  if (ds < 0) out.push(m.results.fewerSkips(-ds));
+  if (ds > 0) out.push(m.results.moreSkips(ds));
+  if (dt < 0) out.push(m.results.faster(formatDuration(-dt)));
+  if (dt > 0) out.push(m.results.slower(formatDuration(dt)));
+  return out;
+}
+
+/** The outcome of a friend challenge. */
+function Verdict({
+  m,
+  summary,
+  target,
+}: {
+  m: Messages;
+  summary: GameSummary;
+  target: Comparable;
+}) {
+  const order = compareResults(summary, target);
+  const verdict = order < 0 ? m.challenge.won : order > 0 ? m.challenge.lost : m.challenge.tied;
+  return (
+    <div className="grid gap-1 rounded-2xl border border-line p-4 sm:p-5">
+      <p
+        role="status"
+        className={`font-display text-2xl font-bold ${order < 0 ? 'text-ok' : 'text-ink'}`}
+      >
+        {verdict}
+      </p>
+      <p className="text-sm text-muted">
+        {m.challenge.target}:{' '}
+        <span className="tabular font-bold text-ink">
+          {target.correct}/{summary.total}, {formatDuration(target.totalMs)}
+        </span>
+      </p>
+      {order !== 0 && (
+        <p className="text-sm text-muted">{differences(m, summary, target).join(', ')}</p>
+      )}
+    </div>
   );
 }
 

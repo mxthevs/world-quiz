@@ -91,6 +91,16 @@ describe('records', () => {
     expect(repo.getRecord({ ...cfg, mode: 'capital' })).toBeNull();
   });
 
+  it('a friend challenge goes to history and stats, never to records', () => {
+    const repo = new Repository(new MemoryAdapter());
+    const a = finish(1, 1000, 0);
+    const saved = repo.saveGame(a, summarize(a), 'en', 1, { challenge: true });
+    expect(saved).toMatchObject({ isNewRecord: false, previousBest: null });
+    expect(repo.getRecords()).toEqual({});
+    expect(repo.getHistory()[0]!.challenge).toBe(true);
+    expect(Object.keys(repo.getStats().flag!)).toHaveLength(20);
+  });
+
   it('an abandoned game never becomes a record', () => {
     const repo = new Repository(new MemoryAdapter());
     let s = startGame(createGame(ENTITIES, cfg, 1), 0);

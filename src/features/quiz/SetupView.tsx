@@ -20,9 +20,21 @@ interface Props {
   onStart: () => void;
   best: GameRecord | null;
   ready: boolean;
+  /** Shown above the setup, e.g. why a challenge link could not be opened. */
+  notice?: string | null;
+  className?: string;
 }
 
-export function SetupView({ m, config, onChange, onStart, best, ready }: Props) {
+export function SetupView({
+  m,
+  config,
+  onChange,
+  onStart,
+  best,
+  ready,
+  notice,
+  className = '',
+}: Props) {
   const pool = useMemo(() => eligibleEntities(ENTITIES, config).length, [config]);
   const countFor = (scope: GameConfig['scope']) => {
     return eligibleEntities(ENTITIES, { ...config, scope }).length;
@@ -36,7 +48,12 @@ export function SetupView({ m, config, onChange, onStart, best, ready }: Props) 
   };
 
   return (
-    <div className="grid gap-8 pt-6 sm:pt-10">
+    <div className={`grid gap-8 pt-6 sm:pt-10 ${className}`}>
+      {notice && (
+        <p role="status" className="max-w-prose font-bold text-skip">
+          {notice}
+        </p>
+      )}
       <h1 className="max-w-[18ch] font-display text-4xl leading-[1.05] font-extrabold sm:text-6xl">
         {m.app.tagline}
       </h1>
