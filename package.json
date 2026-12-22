@@ -23,8 +23,9 @@
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check:skills": "node scripts/check-skills.mjs",
     "prepare": "astro sync && node tools/install-git-hooks.mjs",
-    "verify": "pnpm run format:check && pnpm run lint && pnpm run check && pnpm test && pnpm run build"
+    "verify": "pnpm run check:skills && pnpm run format:check && pnpm run lint && pnpm run check && pnpm test && pnpm run build"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

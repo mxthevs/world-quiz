@@ -25,16 +25,17 @@ To run the end-to-end tests, install the Playwright browser once with `pnpm exec
 
 ## Checks
 
-| Command             | What it does                                           |
-| ------------------- | ------------------------------------------------------ |
-| `pnpm run format`   | Formats every file with Prettier                       |
-| `pnpm run lint`     | ESLint (TypeScript, Astro, React hooks, accessibility) |
-| `pnpm run lint:fix` | ESLint with autofix                                    |
-| `pnpm run check`    | Type checking (TypeScript + Astro)                     |
-| `pnpm test`         | Unit and dataset tests (Vitest)                        |
-| `pnpm run build`    | Static build into `dist/`                              |
-| `pnpm run test:e2e` | End-to-end tests (Playwright; build first)             |
-| `pnpm run verify`   | Everything CI runs except the end-to-end tests         |
+| Command                 | What it does                                           |
+| ----------------------- | ------------------------------------------------------ |
+| `pnpm run format`       | Formats every file with Prettier                       |
+| `pnpm run lint`         | ESLint (TypeScript, Astro, React hooks, accessibility) |
+| `pnpm run lint:fix`     | ESLint with autofix                                    |
+| `pnpm run check:skills` | Sources and contents of the agent skills               |
+| `pnpm run check`        | Type checking (TypeScript + Astro)                     |
+| `pnpm test`             | Unit and dataset tests (Vitest)                        |
+| `pnpm run build`        | Static build into `dist/`                              |
+| `pnpm run test:e2e`     | End-to-end tests (Playwright; build first)             |
+| `pnpm run verify`       | Everything CI runs except the end-to-end tests         |
 
 Git hooks run automatically: `pre-commit` lints and formats the staged files, `pre-push` runs the type checker and unit tests. CI runs everything again, plus `pnpm audit` and the end-to-end tests.
 
@@ -73,6 +74,12 @@ Prettier and ESLint are the source of truth; the hooks fix most issues for you. 
 - Arrow functions whose body does not fit on the `=>` line use a block body with an explicit `return` (enforced by the local `wq/arrow-body-multiline` rule in `tools/`).
 - Every UI string must exist in every locale; the `Messages` type enforces this.
 - Interactive UI must be keyboard-accessible and pass the axe checks in `tests/e2e/pages.spec.ts`.
+
+### Agent skills
+
+Agents follow the instructions in a skill, so review skills like code. `pnpm run check:skills` (also in CI) fails when a third-party skill in `skills-lock.json` comes from an unapproved source or is not pinned to a commit, when an installed skill is not in the lock file, or when a skill contains anything other than Markdown.
+
+To add a source, check who owns the repository, read the whole skill, and add its `owner/repo` to `APPROVED_SOURCES` in `scripts/check-skills.mjs`. Do not rely on a skill's name, install count or skills.sh ranking: malicious copies [have used all three](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/). The check does not judge the text itself, so read the diff of every skill update. A new skill written in this repository goes in `PROJECT_SKILLS`.
 
 ### Data corrections
 

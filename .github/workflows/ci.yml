@@ -32,6 +32,8 @@ jobs:
         with:
           cache: true
           require-lockfile: true
+      # Agent skills must come from an approved source and contain only Markdown.
+      - run: pnpm run check:skills
       - name: Audit dependencies
         run: |
           pnpm audit --audit-level high
