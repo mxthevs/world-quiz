@@ -25,6 +25,8 @@ export interface DailyResultLike {
   completed: boolean;
   /** End of the attempt (epoch ms). */
   playedAt: number;
+  /** Start of the attempt (epoch ms); absent in older results. */
+  startedAt?: number;
 }
 
 export interface DailyStats {
@@ -51,11 +53,13 @@ export interface DailyStats {
 /**
  * Whether a result keeps the streak: finished, and started on its own day.
  * Playing a past day from the calendar or quitting does not. The start decides,
- * so a run begun just before 00:00 UTC still counts. A start before the release
+ * so a run begun just before 00:00 UTC still counts. Older results have no saved
+ * start: `playedAt - totalMs` is close, but late if the device slept, because
+ * performance.now() may stop meanwhile. A start before the release
  * can only be clock error, so it counts too.
  */
 export function countsForStreak(r: DailyResultLike): boolean {
-  return r.completed && dailyKey(r.playedAt - r.totalMs) <= r.date;
+  return r.completed && dailyKey(r.startedAt ?? r.playedAt - r.totalMs) <= r.date;
 }
 
 /** `today` is the current UTC day key. One challenge in any mode is enough for a day. */

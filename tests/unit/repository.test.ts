@@ -159,6 +159,19 @@ describe('daily challenges', () => {
     expect(repo.getHistory()).toHaveLength(2);
   });
 
+  it('keeps the server start of the run in progress, only for the same challenge', () => {
+    const save = (mode: 'flag' | 'capital') => {
+      const repo = new Repository(new MemoryAdapter());
+      const start = { startedAt: 0, questionStartedAt: 0, serverStartedAt: 42 };
+      repo.saveDailyRun({ date, mode, order, results: [], ...start });
+      const a = run(10);
+      repo.saveGame(a, summarize(a), 'en', 100);
+      return repo.getDailyResult(date, 'flag')!.startedAt;
+    };
+    expect(save('flag')).toBe(42);
+    expect(save('capital')).toBeUndefined();
+  });
+
   it('never creates records', () => {
     const repo = new Repository(new MemoryAdapter());
     const a = run(10);

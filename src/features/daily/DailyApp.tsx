@@ -4,7 +4,7 @@
 //   /en/daily/2027-01-05/       hub on that day
 //   /en/daily/2027-01-05/flag/  the challenge
 
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
   DailyApiError,
   type DailyErrorKind,
@@ -49,6 +49,7 @@ import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
 import { dayStatuses, nextUnplayed, savedStats } from './status';
 import { useDailyClock } from './useDailyClock';
+import { useSavedVersion } from './useSavedVersion';
 import { cx, variant } from './variant';
 
 type Route = { date: string | null; mode: string | null };
@@ -129,10 +130,11 @@ function DailyHub({
   const valid = parseDailyKey(requested);
   const requestedOk = valid !== null && clock !== null && isReleased(valid, serverNow());
   const selected = requestedOk ? valid : latest;
-  // Statuses are read from storage after hydration, so the first render matches the server.
-  const statuses = useMemo(() => (selected ? dayStatuses(repo, selected) : null), [repo, selected]);
-
-  const stats = useMemo(() => (latest ? savedStats(repo, latest) : null), [repo, latest]);
+  // Read from storage after hydration, so the first render matches the server, and on every
+  // render: the hub renders rarely, and useSavedVersion renders it again when results change.
+  useSavedVersion();
+  const statuses = selected ? dayStatuses(repo, selected) : null;
+  const stats = latest ? savedStats(repo, latest) : null;
 
   useEffect(() => {
     document.title = `${m.daily.title} | ${m.app.name}`;
@@ -236,15 +238,23 @@ const perf = (wallMs: number) => performance.now() - (Date.now() - wallMs);
 /** Server-clock time of a device-clock time: the streak compares results with UTC release days. */
 const serverTime = (wallMs: number) => wallMs + (serverNow() - Date.now());
 
-function runOf(game: GameState): DailyRun | null {
+/**
+ * The run to save for a game in progress. `previous` is the saved run, if any: its
+ * server start is kept, since one derived again later drifts if the device sleeps.
+ */
+function runOf(game: GameState, previous: DailyRun | null): DailyRun | null {
   if (game.daily === null || game.startedAt === null) return null;
+  const id = challengeId(game.daily, game.config.mode);
+  const same = previous && challengeId(previous.date, previous.mode) === id ? previous : null;
+  const startedAt = wall(game.startedAt);
   return {
     date: game.daily,
     mode: game.config.mode,
     order: game.order,
     results: game.results,
-    startedAt: wall(game.startedAt),
+    startedAt,
     questionStartedAt: wall(game.questionStartedAt ?? game.startedAt),
+    serverStartedAt: same?.serverStartedAt ?? serverTime(same?.startedAt ?? startedAt),
   };
 }
 
@@ -315,7 +325,7 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
   );
   const onProgress = useCallback(
     (game: GameState) => {
-      const run = official.current ? runOf(game) : null;
+      const run = official.current ? runOf(game, repo.getDailyRun()) : null;
       if (run) repo.saveDailyRun(run);
     },
     [repo],

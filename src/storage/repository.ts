@@ -70,6 +70,8 @@ export interface DailyResult {
   totalMs: number;
   completed: boolean;
   playedAt: number;
+  /** Start of the attempt on the server's clock. Absent in results saved before it existed. */
+  startedAt?: number;
 }
 
 /**
@@ -83,6 +85,8 @@ export interface DailyRun {
   results: QuestionResult[];
   startedAt: number;
   questionStartedAt: number;
+  /** Start on the server's clock, fixed when the run begins: it decides the streak day. */
+  serverStartedAt?: number;
 }
 
 export interface EntityStat {
@@ -208,6 +212,11 @@ export class Repository {
     if (daily !== null) {
       let result = this.getDailyResult(daily, state.config.mode);
       if (official) {
+        const run = this.getDailyRun();
+        const startedAt =
+          run && challengeId(run.date, run.mode) === challengeId(daily, state.config.mode)
+            ? run.serverStartedAt
+            : undefined;
         result = {
           date: daily,
           mode: state.config.mode,
@@ -223,6 +232,7 @@ export class Repository {
           totalMs: summary.totalMs,
           completed: summary.completed,
           playedAt,
+          ...(startedAt !== undefined && { startedAt }),
         };
         const all = this.getDailyResults();
         all[challengeId(daily, state.config.mode)] = result;

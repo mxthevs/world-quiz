@@ -264,6 +264,61 @@ test('stats: the streak skips days played late and waits for today', async ({ pa
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
+test('a run that crosses 00:00 UTC while the device sleeps keeps its streak day', async ({
+  page,
+}) => {
+  await at(page, Date.parse(`${DAY}T23:55:00Z`));
+  await startFlag(page);
+  await answer(page);
+  // Sleep: the wall clock moves on, performance.now() does not.
+  const awake = Date.parse('2027-01-06T00:10:00Z');
+  await page.clock.setSystemTime(awake);
+  await page.setExtraHTTPHeaders({ 'x-local-now': String(awake) });
+  for (let i = 1; i < 10; i++) await answer(page);
+  await expect(page.getByRole('heading', { name: 'Results' })).toBeVisible();
+  await expect(page.getByText('Streak: 1 day')).toBeVisible();
+});
+
+for (const path of ['/en/', '/en/daily/']) {
+  test(`${path} shows a result saved elsewhere, in another tab or before Back`, async ({
+    page,
+    context,
+  }) => {
+    await at(page, NOON);
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: /^Flag Not played/ })).toBeVisible();
+    const result = (mode: string) => ({
+      [`${DAY}:${mode}`]: {
+        date: DAY,
+        mode,
+        order: [],
+        outcomes: [],
+        correct: 8,
+        skipped: 2,
+        total: 10,
+        totalMs: 60_000,
+        completed: true,
+        playedAt: NOON,
+      },
+    });
+    const save = (v: string) => localStorage.setItem('wq:v1:daily', v);
+
+    const other = await context.newPage();
+    await other.goto('/en/play/');
+    await other.evaluate(save, JSON.stringify(result('flag')));
+    await expect(page.getByRole('link', { name: /^Flag 8\/10/ })).toBeVisible();
+    await expect(page.getByText('Streak: 1 day').first()).toBeVisible();
+
+    // Back/forward cache: a write in the same tab fires no storage event, only pageshow.
+    await page.evaluate(save, JSON.stringify({ ...result('flag'), ...result('capital') }));
+    await expect(page.getByRole('link', { name: /^Capital Not played/ })).toBeVisible();
+    await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    });
+    await expect(page.getByRole('link', { name: /^Capital 8\/10/ })).toBeVisible();
+  });
+}
+
 // Every streak color, in both themes: axe checks the contrast.
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`streak colors and freezes, ${colorScheme} theme`, async ({ page }) => {

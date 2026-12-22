@@ -30,6 +30,15 @@ describe('countsForStreak', () => {
     );
   });
 
+  it('uses the saved start over the timer, which may stop while the device sleeps', () => {
+    const slept = { playedAt: at('2027-01-06T00:12:00Z'), totalMs: 180_000 };
+    expect(countsForStreak(result('2027-01-05', slept))).toBe(false);
+    const saved = { ...slept, startedAt: at('2027-01-05T23:55:00Z') };
+    expect(countsForStreak(result('2027-01-05', saved))).toBe(true);
+    const late = { startedAt: at('2027-01-06T00:01:00Z') };
+    expect(countsForStreak(result('2027-01-05', late))).toBe(false);
+  });
+
   it('accepts a run that crosses 00:00 UTC, or a clock slightly behind the release', () => {
     expect(countsForStreak(result('2027-01-05', { playedAt: at('2027-01-06T00:00:30Z') }))).toBe(
       true,

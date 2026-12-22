@@ -10,6 +10,7 @@ import { FreePlayLink, NextRelease } from './parts';
 import { type DayStatus, dayStatuses, savedStats } from './status';
 import { StreakBadge } from './StreakBadge';
 import { useDailyClock } from './useDailyClock';
+import { useSavedVersion } from './useSavedVersion';
 import { cx, variant } from './variant';
 
 /** Home page: today's three challenges first, free play second. */
@@ -20,11 +21,13 @@ export default function DailyHome({ locale }: { locale: Locale }) {
   const [statuses, setStatuses] = useState<Record<QuizMode, DayStatus> | null>(null);
   const [stats, setStats] = useState<DailyStats | null>(null);
 
+  const version = useSavedVersion();
+
   useEffect(() => {
     if (!day) return;
     setStatuses(dayStatuses(repository(), day));
     setStats(savedStats(repository(), day));
-  }, [day]);
+  }, [day, version]);
 
   // Null before hydration: both variants render and CSS shows the right one.
   const phase = clock ? (clock.latest === null ? 'pre' : 'live') : null;
