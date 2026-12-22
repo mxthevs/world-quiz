@@ -51,6 +51,8 @@ export interface GameRecord extends GameSummary {
   daily?: string;
   /** A replay of a daily challenge: it never replaces the official result. */
   practice?: boolean;
+  /** Whole ms spent on each answered question, in play order (absent in older games). */
+  times?: number[];
 }
 
 /** The official result of a daily challenge: the first attempt started. */
@@ -60,6 +62,8 @@ export interface DailyResult {
   order: EntityId[];
   /** One entry per question; null where the run was quit before reaching it (no points, not a skip). */
   outcomes: (Outcome | null)[];
+  /** Whole ms per question; null where not reached. Absent in results saved before it existed. */
+  times?: (number | null)[];
   correct: number;
   skipped: number;
   total: number;
@@ -181,6 +185,7 @@ export class Repository {
       locale,
       seed: state.seed,
       playedAt,
+      times: state.results.map((r) => Math.round(r.ms)),
       ...(daily !== null && { daily, ...(!official && { practice: true }) }),
     };
 
@@ -208,6 +213,10 @@ export class Repository {
           mode: state.config.mode,
           order: state.order,
           outcomes: state.order.map((_, i) => state.results[i]?.outcome ?? null),
+          times: state.order.map((_, i) => {
+            const r = state.results[i];
+            return r ? Math.round(r.ms) : null;
+          }),
           correct: summary.correct,
           skipped: summary.skipped,
           total: summary.total,

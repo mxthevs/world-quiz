@@ -14,6 +14,8 @@ export interface DailyResultsProps {
   result: DailyResult;
   /** This run was a replay. */
   practice: boolean;
+  /** Current daily streak, in days. */
+  streak: number;
   /** Absolute URL of the challenge, for the share text. */
   url: string;
   /** The next mode of the same day the player hasn't played, if any. */
@@ -103,6 +105,9 @@ export function ResultsView({
           <p className="font-display text-xl font-bold text-ok" role="status">
             {prev ? m.results.newRecord : m.results.firstRecord}
           </p>
+        )}
+        {daily && daily.streak > 0 && (
+          <p className="font-display text-xl font-bold">{m.daily.stats.streak(daily.streak)}</p>
         )}
       </header>
 

@@ -24,15 +24,16 @@ Dependencies only flow downwards: `features` uses `domain`, `data`, `storage` an
 
 ## Game engine (`src/domain`)
 
-| Module         | Responsibility                                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------------------------- |
-| `config.ts`    | Game configuration (mode × scope × region × length), record key, eligible-entity filter                         |
-| `rng.ts`       | Seeded generator (mulberry32) and Fisher–Yates shuffle                                                          |
-| `game.ts`      | Immutable game state and transitions (`startGame`, `answerCorrect`, `skipQuestion`, `abandonGame`, `summarize`) |
-| `normalize.ts` | Answer normalization                                                                                            |
-| `answers.ts`   | Accepted answers per question and ambiguous-prefix detection                                                    |
-| `scoring.ts`   | Result comparison for records                                                                                   |
-| `daily.ts`     | Daily challenge rules: UTC date keys, release times, ranked question selection                                  |
+| Module           | Responsibility                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| `config.ts`      | Game configuration (mode × scope × region × length), record key, eligible-entity filter                         |
+| `rng.ts`         | Seeded generator (mulberry32) and Fisher–Yates shuffle                                                          |
+| `game.ts`        | Immutable game state and transitions (`startGame`, `answerCorrect`, `skipQuestion`, `abandonGame`, `summarize`) |
+| `normalize.ts`   | Answer normalization                                                                                            |
+| `answers.ts`     | Accepted answers per question and ambiguous-prefix detection                                                    |
+| `scoring.ts`     | Result comparison for records                                                                                   |
+| `daily.ts`       | Daily challenge rules: UTC date keys, release times, ranked question selection                                  |
+| `daily-stats.ts` | Daily streak and statistics, computed from the official results                                                 |
 
 The clock is injected (`now`), so the engine is deterministic and tested without a browser. The question order is fixed at the start with a seed saved in the game: the same seed gives the same order. `createGame` is `gameOrder` (free play: the pool shuffled by the seed) plus `newGame` (a ready state for any order), so a daily challenge is just another `GameState` with a given order and `daily` set to its date.
 
@@ -65,14 +66,14 @@ SetupView ──Start──▶ createGame + startGame ──▶ PlayView   (Dail
 
 `Repository` writes to `localStorage` through a `StorageAdapter`. Moving to a backend with accounts means implementing the same interface.
 
-| Key               | Content                                                     |
-| ----------------- | ----------------------------------------------------------- |
-| `wq:v1:settings`  | locale, theme, sound, last configuration                    |
-| `wq:v1:records`   | best completed game per configuration key                   |
-| `wq:v1:history`   | up to 500 games (completed and abandoned)                   |
-| `wq:v1:stats`     | correct answers, skips and time per entity and mode         |
-| `wq:v1:daily`     | official daily results by `date:mode` (about 220 KB a year) |
-| `wq:v1:daily-run` | the official daily run in progress, so a reload resumes it  |
+| Key               | Content                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `wq:v1:settings`  | locale, theme, sound, last configuration                                                |
+| `wq:v1:records`   | best completed game per configuration key                                               |
+| `wq:v1:history`   | up to 500 games (completed and abandoned), with the ms spent on each question (`times`) |
+| `wq:v1:stats`     | correct answers, skips and time per entity and mode                                     |
+| `wq:v1:daily`     | official daily results by `date:mode`, with the ms per question (about 280 KB a year)   |
+| `wq:v1:daily-run` | the official daily run in progress, so a reload resumes it                              |
 
 The `v1` prefix allows migrating the format later without losing data.
 
@@ -163,6 +164,8 @@ With a `DAILY_KV` binding, the first response of a day is saved, which freezes i
 **Client (`src/data/daily-api.ts`).** Plain `fetch`: `loadDaily` is memoized per page, checks that the response has 10 distinct ids playable in the mode with this page's dataset (`outdated` asks for a reload after a dataset change), and retries once. Anything that is not the API's own JSON, such as the 429 Cloudflare returns once the free plan's daily requests are spent, is `unavailable`. `syncClock` reads `/api/today` once per page (cached for a few minutes per tab) and corrects the device clock; offline, the device clock is used. `useDailyClock` does not wait for it: right after hydration it uses the device clock (or the cached offset) and corrects itself when the answer arrives.
 
 **Attempts.** The official attempt is the first one started: a reload resumes it with the clock still running (`wq:v1:daily-run`), and quitting saves it: unanswered questions score nothing and show as ⬛ in the share text. Later runs are practice: they go to history marked as such and never replace the official result. Daily runs never create records. Clearing the history keeps daily results, so it cannot reset an official attempt. A played day needs no request: its result stores the question order.
+
+**Streak and statistics (`src/domain/daily-stats.ts`).** Nothing extra is stored: both are computed from the official results. A day counts for the streak when at least one of its challenges, in any mode, was started on that UTC day and finished; quitting, or playing a past day from the calendar, does not count. The start is `playedAt - totalMs`, on the server's clock, so a run that crosses 00:00 UTC still counts. The streak holds through today until the day ends. The totals and the distribution cover every official result, including past days and runs quit.
 
 **Pages.** One static page per locale (`/en/daily/`) serves every daily URL through the rewrites in `public/_redirects`; `DailyApp` reads the date and mode from the URL after hydration and points the locale menu at the same day. `DailyHome` (the home page) shows today's three challenges. `NewChallengeBar.astro`, in every page's layout, shows a blue bar when 00:00 UTC passes while a page is open, confirmed against `/api/today`.
 

@@ -183,6 +183,22 @@ const en = {
     newChallenge: 'A new daily challenge is out!',
     playNow: 'Play it now',
     dismiss: 'Dismiss',
+    stats: {
+      title: 'Your daily stats',
+      streak: (n: number) => `Streak: ${n} ${n === 1 ? 'day' : 'days'}`,
+      days: (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`,
+      currentStreak: 'Current streak',
+      bestStreak: 'Best streak',
+      played: 'Challenges played',
+      average: 'Average score',
+      perfect: 'Perfect scores',
+      streakRule: 'Finish at least one challenge on its own day to grow your streak.',
+      keepStreak: 'Finish one of today’s challenges to keep your streak.',
+      distribution: 'Correct answers per challenge',
+      distributionRow: (correct: number, n: number) => {
+        return `${correct} correct: ${n} ${n === 1 ? 'challenge' : 'challenges'}`;
+      },
+    },
   },
   countries: {
     title: 'Countries and territories',
@@ -293,7 +309,8 @@ const en = {
     noRecords: 'No records yet.',
     abandoned: 'abandoned',
     clear: 'Clear history',
-    clearConfirm: 'Delete all records, history and statistics? This cannot be undone.',
+    clearConfirm:
+      'Delete all records, history and per-country statistics? Daily results and your streak stay. This cannot be undone.',
     columns: { date: 'Date', mode: 'Mode', setup: 'Setup', score: 'Score', time: 'Time' },
     daily: (date: string) => `Daily, ${date}`,
     practice: 'practice',

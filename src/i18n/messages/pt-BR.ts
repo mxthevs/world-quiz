@@ -279,6 +279,22 @@ const ptBR: Messages = {
     newChallenge: 'Saiu um novo desafio diário!',
     playNow: 'Jogar agora',
     dismiss: 'Fechar',
+    stats: {
+      title: 'Suas estatísticas do diário',
+      streak: (n: number) => `Sequência: ${n} ${n === 1 ? 'dia' : 'dias'}`,
+      days: (n: number) => `${n} ${n === 1 ? 'dia' : 'dias'}`,
+      currentStreak: 'Sequência atual',
+      bestStreak: 'Melhor sequência',
+      played: 'Desafios jogados',
+      average: 'Média de acertos',
+      perfect: 'Placares perfeitos',
+      streakRule: 'Termine pelo menos um desafio no próprio dia para aumentar sua sequência.',
+      keepStreak: 'Termine um dos desafios de hoje para manter sua sequência.',
+      distribution: 'Acertos por desafio',
+      distributionRow: (correct: number, n: number) => {
+        return `${correct} ${correct === 1 ? 'acerto' : 'acertos'}: ${n} ${n === 1 ? 'desafio' : 'desafios'}`;
+      },
+    },
   },
   history: {
     title: 'Histórico e recordes',
@@ -288,7 +304,8 @@ const ptBR: Messages = {
     noRecords: 'Nenhum recorde ainda.',
     abandoned: 'abandonada',
     clear: 'Apagar histórico',
-    clearConfirm: 'Apagar todos os recordes, o histórico e as estatísticas? Não dá para desfazer.',
+    clearConfirm:
+      'Apagar todos os recordes, o histórico e as estatísticas por país? Os resultados do diário e sua sequência ficam. Não dá para desfazer.',
     columns: { date: 'Data', mode: 'Modo', setup: 'Configuração', score: 'Placar', time: 'Tempo' },
     daily: (date: string) => `Diário, ${date}`,
     practice: 'treino',

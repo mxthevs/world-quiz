@@ -1,6 +1,7 @@
 import type { QuizMode } from '@/domain/config';
 import { QUIZ_MODES } from '@/domain/config';
 import { challengeId } from '@/domain/daily';
+import { type DailyStats, dailyStats } from '@/domain/daily-stats';
 import type { DailyResult, Repository } from '@/storage/repository';
 
 export type DayStatus =
@@ -20,6 +21,11 @@ export function dayStatuses(repo: Repository, date: string): Record<QuizMode, Da
   return Object.fromEntries(
     QUIZ_MODES.map((mode) => [mode, challengeStatus(repo, date, mode)]),
   ) as Record<QuizMode, DayStatus>;
+}
+
+/** Streak and statistics of every official result; `today` is the current UTC day. */
+export function savedStats(repo: Repository, today: string): DailyStats {
+  return dailyStats(Object.values(repo.getDailyResults()), today);
 }
 
 /** The next mode of a day not played yet, in mode order after `after`. */
