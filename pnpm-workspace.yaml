@@ -10,5 +10,10 @@ allowBuilds:
   lefthook: false
   workerd: true
 
+# Patched versions of transitive dependencies that their parents do not ask for yet. Remove an
+# entry once the parent's own range includes the fix.
 overrides:
   css-what: ^8.1.0
+  # Its version 6 needs domutils 3, which has denial-of-service advisories fixed only in 4.1.0
+  # (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and others). Used by astro > svgo, at build time.
+  css-select: ^7.0.0
