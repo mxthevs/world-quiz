@@ -23,6 +23,15 @@ export function dayStatuses(repo: Repository, date: string): Record<QuizMode, Da
   ) as Record<QuizMode, DayStatus>;
 }
 
+/** The official results of a day in mode order, or null until every challenge is played. */
+export function dayResults(statuses: Record<QuizMode, DayStatus>): DailyResult[] | null {
+  const results = QUIZ_MODES.flatMap((mode) => {
+    const s = statuses[mode];
+    return s.kind === 'done' ? [s.result] : [];
+  });
+  return results.length === QUIZ_MODES.length ? results : null;
+}
+
 /** Streak and statistics of every official result; `today` is the current UTC day. */
 export function savedStats(repo: Repository, today: string): DailyStats {
   return dailyStats(Object.values(repo.getDailyResults()), today);

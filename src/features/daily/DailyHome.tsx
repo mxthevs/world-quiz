@@ -8,6 +8,7 @@ import { DayCards } from './DayCards';
 import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
 import { type DayStatus, dayStatuses, savedStats } from './status';
+import { ShareDay } from './ShareDay';
 import { StreakBadge } from './StreakBadge';
 import { useDailyClock } from './useDailyClock';
 import { useSavedVersion } from './useSavedVersion';
@@ -49,6 +50,9 @@ export default function DailyHome({ locale }: { locale: Locale }) {
 
       {live.show && (
         <DayCards m={m} locale={locale} date={day} statuses={statuses} className={live.className} />
+      )}
+      {day && statuses && (
+        <ShareDay key={day} m={m} locale={locale} date={day} statuses={statuses} />
       )}
 
       {pre.show && (

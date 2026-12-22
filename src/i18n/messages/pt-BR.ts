@@ -271,6 +271,8 @@ const ptBR: Messages = {
     abandonedNote: 'Sair conta como sua tentativa: as perguntas sem resposta não valem pontos.',
     officialResult: 'Seu resultado oficial',
     share: 'Compartilhar resultado',
+    shareDay: 'Compartilhar o dia inteiro',
+    dayTotal: 'Total do dia',
     copied: 'Resultado copiado para a área de transferência.',
     shareFailed: 'Não deu para compartilhar. Copie o resultado da tela.',
     nextMode: (mode: string) => `Próximo: ${mode}`,
