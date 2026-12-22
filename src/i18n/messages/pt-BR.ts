@@ -288,7 +288,16 @@ const ptBR: Messages = {
       played: 'Desafios jogados',
       average: 'Média de acertos',
       perfect: 'Placares perfeitos',
-      streakRule: 'Termine pelo menos um desafio no próprio dia para aumentar sua sequência.',
+      freezes: 'Congelamentos',
+      freezesInStock: (n: number) => {
+        return `${n} ${n === 1 ? 'congelamento guardado' : 'congelamentos guardados'}`;
+      },
+      frozen: ', salva por um congelamento',
+      streakRule: (every: number, max: number) => {
+        return `Termine pelo menos um desafio no próprio dia para aumentar sua sequência. A cada ${every} dias você ganha um congelamento (até ${max}), usado automaticamente quando você perde um dia.`;
+      },
+      keepFrozen:
+        'Um congelamento salvou sua sequência. Termine um dos desafios de hoje para continuar.',
       keepStreak: 'Termine um dos desafios de hoje para manter sua sequência.',
       distribution: 'Acertos por desafio',
       distributionRow: (correct: number, n: number) => {

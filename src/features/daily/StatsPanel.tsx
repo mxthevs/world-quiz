@@ -1,5 +1,6 @@
-import type { DailyStats } from '@/domain/daily-stats';
+import { type DailyStats, FREEZE_EVERY, MAX_FREEZES } from '@/domain/daily-stats';
 import { formatNumber, type Locale, type Messages } from '@/i18n';
+import { StreakBadge } from './StreakBadge';
 
 /** Streaks, totals and the distribution of correct answers across daily challenges. */
 export function StatsPanel({
@@ -16,6 +17,7 @@ export function StatsPanel({
   const tiles = [
     { label: s.currentStreak, value: s.days(stats.currentStreak) },
     { label: s.bestStreak, value: s.days(stats.bestStreak) },
+    { label: s.freezes, value: `${stats.freezes}/${MAX_FREEZES}` },
     { label: s.played, value: formatNumber(locale, stats.played) },
     {
       label: s.average,
@@ -32,11 +34,15 @@ export function StatsPanel({
         <h2 id="daily-stats-title" className="text-2xl font-bold">
           {s.title}
         </h2>
-        <p className="text-sm text-muted">
-          {stats.currentStreak > 0 && !stats.todayCounts ? s.keepStreak : s.streakRule}
-        </p>
+        <p className="max-w-prose text-sm text-muted">{s.streakRule(FREEZE_EVERY, MAX_FREEZES)}</p>
       </div>
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+      {stats.currentStreak > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StreakBadge m={m} locale={locale} stats={stats} className="text-lg" />
+          {!stats.todayCounts && <p>{stats.frozen ? s.keepFrozen : s.keepStreak}</p>}
+        </div>
+      )}
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {tiles.map(({ label, value }) => (
           <div key={label}>
             <dt className="text-sm text-muted">{label}</dt>

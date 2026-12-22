@@ -264,6 +264,46 @@ test('stats: the streak skips days played late and waits for today', async ({ pa
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
+// Every streak color, in both themes: axe checks the contrast.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`streak colors and freezes, ${colorScheme} theme`, async ({ page }) => {
+    const now = Date.parse('2027-06-01T12:00:00Z');
+    const back = (n: number) => new Date(now - n * 86_400_000).toISOString().slice(0, 10);
+    await page.emulateMedia({ colorScheme });
+    await at(page, now);
+    const cases = [
+      { played: 1, missed: 0, tier: '0' },
+      { played: 3, missed: 0, tier: '1' },
+      { played: 7, missed: 0, tier: '2' },
+      { played: 14, missed: 0, tier: '3' },
+      { played: 30, missed: 0, tier: '4' },
+      { played: 100, missed: 0, tier: '5' },
+      { played: 14, missed: 1, tier: 'ice' },
+    ];
+    for (const { played, missed, tier } of cases) {
+      // The last day played is yesterday, or earlier when days were missed.
+      await seedResults(
+        page,
+        Array.from({ length: played }, (_, i) => ({ date: back(1 + missed + i) })),
+      );
+      await page.goto('/en/daily/');
+      const stats = page.getByRole('region', { name: 'Your daily stats' });
+      const days = played === 1 ? '1 day' : `${played} days`;
+      const badge = stats.locator('.streak', { hasText: `Streak: ${days}` });
+      await expect(badge).toHaveAttribute('data-tier', tier);
+      if (tier === 'ice') {
+        await expect(stats.getByText('A freeze saved your streak.')).toBeVisible();
+        await expect(stats.getByText('1 streak freeze in stock')).toBeAttached();
+      }
+      const r = await new AxeBuilder({ page })
+        .include('[aria-labelledby="daily-stats-title"]')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze();
+      expect(r.violations.map((v) => `${tier} ${v.id}`)).toEqual([]);
+    }
+  });
+}
+
 test('switching the locale keeps the day and mode', async ({ page }) => {
   await at(page, NOON);
   await page.goto(`/en/daily/${DAY}/capital/`);

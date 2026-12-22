@@ -3,6 +3,19 @@
 
 import { DAILY_SIZE, addDays, dailyKey } from './daily';
 
+/** Days played in a streak to earn a freeze. */
+export const FREEZE_EVERY = 7;
+/** Freezes a player can hold; earning more does nothing. */
+export const MAX_FREEZES = 2;
+
+/** First day of each streak tier after the neutral one, from cold to hot. */
+const TIER_STARTS = [3, 7, 14, 30, 100];
+
+/** Tier of a streak length, for its color: 0 (neutral) to 5 (hottest). */
+export function streakTier(streak: number): number {
+  return TIER_STARTS.filter((start) => streak >= start).length;
+}
+
 /** The fields of an official daily result the statistics need. */
 export interface DailyResultLike {
   date: string;
@@ -23,11 +36,16 @@ export interface DailyStats {
   average: number;
   /** Attempts by number of correct answers: index 0 to DAILY_SIZE. */
   distribution: number[];
-  /** Days in a row up to today, or up to yesterday while today is still open. */
+  /** Days played in a row up to today, or up to yesterday while today is still open.
+   * Days covered by a freeze keep it going but do not add to it. */
   currentStreak: number;
   bestStreak: number;
   /** Today already counts for the streak. */
   todayCounts: boolean;
+  /** Freezes in stock: each one covers a day with no finished challenge. */
+  freezes: number;
+  /** A freeze covered yesterday and today is still open. */
+  frozen: boolean;
 }
 
 /**
@@ -53,18 +71,27 @@ export function dailyStats(results: readonly DailyResultLike[], today: string): 
     if (countsForStreak(r)) days.add(r.date);
   }
 
-  let bestStreak = 0;
-  for (const day of days) {
-    if (days.has(addDays(day, -1))) continue; // not the start of a streak
-    let length = 1;
-    while (days.has(addDays(day, length))) length++;
-    bestStreak = Math.max(bestStreak, length);
-  }
-
-  const todayCounts = days.has(today);
+  // Walk every day in order: freezes are earned and spent along the way.
   let currentStreak = 0;
-  for (let d = todayCounts ? today : addDays(today, -1); days.has(d); d = addDays(d, -1)) {
-    currentStreak++;
+  let bestStreak = 0;
+  let freezes = 0;
+  let frozen = false;
+  const first = [...days].sort()[0] ?? today;
+  for (let day = first; day <= today; day = addDays(day, 1)) {
+    if (days.has(day)) {
+      currentStreak++;
+      bestStreak = Math.max(bestStreak, currentStreak);
+      if (currentStreak % FREEZE_EVERY === 0) freezes = Math.min(MAX_FREEZES, freezes + 1);
+      frozen = false;
+    } else if (day === today) {
+      break; // still open
+    } else if (freezes > 0) {
+      freezes--;
+      frozen = true;
+    } else {
+      currentStreak = 0;
+      frozen = false;
+    }
   }
 
   return {
@@ -74,6 +101,8 @@ export function dailyStats(results: readonly DailyResultLike[], today: string): 
     distribution,
     currentStreak,
     bestStreak,
-    todayCounts,
+    todayCounts: days.has(today),
+    freezes,
+    frozen,
   };
 }

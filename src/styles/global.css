@@ -30,6 +30,28 @@
     --map-sea: #ffffff;
     --map-land: #d4d4d8;
     --map-border: #ffffff;
+    /* Daily streak badge by tier (streakTier), cold to hot, and ice for a used freeze. */
+    --streak-0-bg: #f4f4f5;
+    --streak-0-ink: #3f3f46;
+    --streak-0-line: #d4d4d8;
+    --streak-1-bg: #dbeafe;
+    --streak-1-ink: #1d4ed8;
+    --streak-1-line: #93c5fd;
+    --streak-2-bg: #ccfbf1;
+    --streak-2-ink: #115e59;
+    --streak-2-line: #5eead4;
+    --streak-3-bg: #fef08a;
+    --streak-3-ink: #713f12;
+    --streak-3-line: #eab308;
+    --streak-4-bg: #ffedd5;
+    --streak-4-ink: #c2410c;
+    --streak-4-line: #fb923c;
+    --streak-5-bg: #fee2e2;
+    --streak-5-ink: #b91c1c;
+    --streak-5-line: #f87171;
+    --streak-ice-bg: #ecfeff;
+    --streak-ice-ink: #0e7490;
+    --streak-ice-line: #22d3ee;
   }
   .dark {
     color-scheme: dark;
@@ -45,6 +67,27 @@
     --map-sea: #0f0f12;
     --map-land: #3f3f46;
     --map-border: #18181b;
+    --streak-0-bg: #18181b;
+    --streak-0-ink: #d4d4d8;
+    --streak-0-line: #3f3f46;
+    --streak-1-bg: #172554;
+    --streak-1-ink: #93c5fd;
+    --streak-1-line: #1e40af;
+    --streak-2-bg: #042f2e;
+    --streak-2-ink: #2dd4bf;
+    --streak-2-line: #115e59;
+    --streak-3-bg: #422006;
+    --streak-3-ink: #fde047;
+    --streak-3-line: #854d0e;
+    --streak-4-bg: #431407;
+    --streak-4-ink: #fb923c;
+    --streak-4-line: #9a3412;
+    --streak-5-bg: #450a0a;
+    --streak-5-ink: #f87171;
+    --streak-5-line: #991b1b;
+    --streak-ice-bg: #083344;
+    --streak-ice-ink: #cffafe;
+    --streak-ice-line: #67e8f9;
   }
 
   html {
@@ -155,6 +198,55 @@
   .tabular {
     font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Daily streak (StreakBadge.tsx): the tier sets the color; the text always says the length. */
+  .streak {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-display font-bold;
+    background: var(--streak-bg);
+    border-color: var(--streak-line);
+    color: var(--streak-ink);
+  }
+  .streak[data-tier='0'] {
+    --streak-bg: var(--streak-0-bg);
+    --streak-ink: var(--streak-0-ink);
+    --streak-line: var(--streak-0-line);
+  }
+  .streak[data-tier='1'] {
+    --streak-bg: var(--streak-1-bg);
+    --streak-ink: var(--streak-1-ink);
+    --streak-line: var(--streak-1-line);
+  }
+  .streak[data-tier='2'] {
+    --streak-bg: var(--streak-2-bg);
+    --streak-ink: var(--streak-2-ink);
+    --streak-line: var(--streak-2-line);
+  }
+  .streak[data-tier='3'] {
+    --streak-bg: var(--streak-3-bg);
+    --streak-ink: var(--streak-3-ink);
+    --streak-line: var(--streak-3-line);
+  }
+  .streak[data-tier='4'] {
+    --streak-bg: var(--streak-4-bg);
+    --streak-ink: var(--streak-4-ink);
+    --streak-line: var(--streak-4-line);
+  }
+  .streak[data-tier='5'] {
+    --streak-bg: var(--streak-5-bg);
+    --streak-ink: var(--streak-5-ink);
+    --streak-line: var(--streak-5-line);
+  }
+  .streak[data-tier='ice'] {
+    --streak-bg: var(--streak-ice-bg);
+    --streak-ink: var(--streak-ice-ink);
+    --streak-line: var(--streak-ice-line);
+  }
+  /* Freezes in stock: ice ink without the fill, so it reads apart from a frozen streak. */
+  .streak[data-tier='stock'] {
+    --streak-bg: transparent;
+    --streak-ink: var(--streak-ice-ink);
+    --streak-line: var(--color-line);
   }
 
   kbd {

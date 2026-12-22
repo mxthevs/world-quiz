@@ -428,7 +428,7 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
     return {
       result,
       practice,
-      streak: savedStats(repo, dailyKey(serverNow())).currentStreak,
+      stats: savedStats(repo, dailyKey(serverNow())),
       url: new URL(routes.daily(locale, date, validMode), location.origin).href,
       next: next
         ? { href: routes.daily(locale, date, next), label: m.daily.nextMode(m.modes[next].name) }

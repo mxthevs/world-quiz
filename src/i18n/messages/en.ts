@@ -192,7 +192,13 @@ const en = {
       played: 'Challenges played',
       average: 'Average score',
       perfect: 'Perfect scores',
-      streakRule: 'Finish at least one challenge on its own day to grow your streak.',
+      freezes: 'Freezes',
+      freezesInStock: (n: number) => `${n} streak ${n === 1 ? 'freeze' : 'freezes'} in stock`,
+      frozen: ', saved by a freeze',
+      streakRule: (every: number, max: number) => {
+        return `Finish at least one challenge on its own day to grow your streak. Every ${every} days you earn a freeze (up to ${max}), used automatically on a day you miss.`;
+      },
+      keepFrozen: 'A freeze saved your streak. Finish one of today’s challenges to keep it going.',
       keepStreak: 'Finish one of today’s challenges to keep your streak.',
       distribution: 'Correct answers per challenge',
       distributionRow: (correct: number, n: number) => {

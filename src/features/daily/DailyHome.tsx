@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { QuizMode } from '@/domain/config';
+import type { DailyStats } from '@/domain/daily-stats';
 import { t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository } from '@/storage/repository';
@@ -7,6 +8,7 @@ import { DayCards } from './DayCards';
 import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
 import { type DayStatus, dayStatuses, savedStats } from './status';
+import { StreakBadge } from './StreakBadge';
 import { useDailyClock } from './useDailyClock';
 import { cx, variant } from './variant';
 
@@ -16,12 +18,12 @@ export default function DailyHome({ locale }: { locale: Locale }) {
   const clock = useDailyClock();
   const day = clock?.latest ?? null;
   const [statuses, setStatuses] = useState<Record<QuizMode, DayStatus> | null>(null);
-  const [streak, setStreak] = useState(0);
+  const [stats, setStats] = useState<DailyStats | null>(null);
 
   useEffect(() => {
     if (!day) return;
     setStatuses(dayStatuses(repository(), day));
-    setStreak(savedStats(repository(), day).currentStreak);
+    setStats(savedStats(repository(), day));
   }, [day]);
 
   // Null before hydration: both variants render and CSS shows the right one.
@@ -32,9 +34,9 @@ export default function DailyHome({ locale }: { locale: Locale }) {
   return (
     <div className="grid gap-8 pt-6 sm:gap-10 sm:pt-10">
       <header className="grid gap-3">
-        <div className="flex min-h-6 flex-wrap gap-x-4 text-muted">
+        <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2 text-muted">
           {day && <p>{`${m.daily.today}, ${formatDay(locale, day, { dateStyle: 'long' })}`}</p>}
-          {streak > 0 && <p className="font-bold text-ink">{m.daily.stats.streak(streak)}</p>}
+          {stats && <StreakBadge m={m} locale={locale} stats={stats} />}
         </div>
         <h1 className="max-w-[18ch] font-display text-4xl leading-[1.05] font-extrabold sm:text-6xl">
           {m.daily.title}

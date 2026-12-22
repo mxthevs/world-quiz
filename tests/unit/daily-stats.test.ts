@@ -1,5 +1,11 @@
+import { addDays } from '@/domain/daily';
 import { describe, expect, it } from 'vitest';
-import { type DailyResultLike, countsForStreak, dailyStats } from '@/domain/daily-stats';
+import {
+  type DailyResultLike,
+  countsForStreak,
+  dailyStats,
+  streakTier,
+} from '@/domain/daily-stats';
 
 const at = (iso: string) => Date.parse(iso);
 
@@ -44,6 +50,8 @@ describe('dailyStats', () => {
       currentStreak: 0,
       bestStreak: 0,
       todayCounts: false,
+      freezes: 0,
+      frozen: false,
     });
   });
 
@@ -79,5 +87,59 @@ describe('dailyStats', () => {
     const s = dailyStats(results, '2027-01-05');
     expect(s).toMatchObject({ currentStreak: 0, bestStreak: 1, played: 3, perfect: 1, average: 6 });
     expect(s.distribution).toEqual([1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]);
+  });
+});
+
+describe('streak freezes', () => {
+  const START = '2027-01-01';
+  const day = (n: number) => addDays(START, n);
+  /** Finished results on day numbers from START, seen on day `today`. */
+  const statsOn = (today: number, played: number[]) => {
+    return dailyStats(
+      played.map((n) => result(day(n))),
+      day(today),
+    );
+  };
+  const range = (from: number, to: number) => {
+    return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  };
+
+  it('earns one every 7 days played, up to 2', () => {
+    expect(statsOn(5, range(0, 5)).freezes).toBe(0);
+    expect(statsOn(6, range(0, 6)).freezes).toBe(1);
+    expect(statsOn(13, range(0, 13)).freezes).toBe(2);
+    expect(statsOn(20, range(0, 20)).freezes).toBe(2);
+  });
+
+  it('covers a missed day only once it ends, without adding to the streak', () => {
+    const played = range(0, 6);
+    expect(statsOn(7, played)).toMatchObject({ currentStreak: 7, freezes: 1, frozen: false });
+    expect(statsOn(8, played)).toMatchObject({ currentStreak: 7, freezes: 0, frozen: true });
+    expect(statsOn(8, [...played, 8])).toMatchObject({
+      currentStreak: 8,
+      bestStreak: 8,
+      freezes: 0,
+      frozen: false,
+    });
+  });
+
+  it('a gap longer than the stock resets the streak and the freezes', () => {
+    const played = range(0, 13);
+    expect(statsOn(16, played)).toMatchObject({ currentStreak: 14, freezes: 0, frozen: true });
+    expect(statsOn(17, played)).toMatchObject({
+      currentStreak: 0,
+      bestStreak: 14,
+      freezes: 0,
+      frozen: false,
+    });
+    expect(statsOn(17, [...played, 17])).toMatchObject({ currentStreak: 1, freezes: 0 });
+  });
+});
+
+describe('streakTier', () => {
+  it('goes from neutral to hottest at 3, 7, 14, 30 and 100 days', () => {
+    expect([1, 2, 3, 6, 7, 13, 14, 29, 30, 99, 100, 365].map(streakTier)).toEqual([
+      0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5,
+    ]);
   });
 });
