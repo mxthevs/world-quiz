@@ -319,6 +319,63 @@ for (const path of ['/en/', '/en/daily/']) {
   });
 }
 
+test('a day with every challenge played can be shared whole', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await at(page, NOON);
+  const played = (mode: string, skipped: number, completed = true) => ({
+    [`${DAY}:${mode}`]: {
+      date: DAY,
+      mode,
+      order: [],
+      outcomes: Array.from({ length: 10 }, (_, i) => {
+        return i < skipped ? 'skipped' : completed ? 'correct' : null;
+      }),
+      correct: completed ? 10 - skipped : 0,
+      skipped,
+      total: 10,
+      totalMs: 30_000,
+      completed,
+      playedAt: NOON,
+    },
+  });
+  await page.addInitScript(
+    (v) => {
+      if (!localStorage.getItem('wq:v1:daily')) localStorage.setItem('wq:v1:daily', v);
+    },
+    JSON.stringify({ ...played('silhouette', 1), ...played('capital', 2, false) }),
+  );
+  const shareDay = page.getByRole('button', { name: 'Share the whole day' });
+  await page.goto('/en/');
+  await expect(page.getByRole('link', { name: /^Silhouette 9\/10/ })).toBeVisible();
+  await expect(shareDay).toHaveCount(0);
+
+  await startFlag(page);
+  for (let i = 0; i < 10; i++) await answer(page);
+  await expect(page.getByText('You’ve played every challenge for this day.')).toBeVisible();
+  await expect(shareDay).toBeFocused();
+  const expected = [
+    /^World Quiz · Daily challenge · Jan 5, 2027$/,
+    /^🟩{10} 10\/10 Flag$/u,
+    /^🟨🟩{9} 9\/10 Silhouette$/u,
+    /^🟨🟨⬛{8} 0\/10 Capital$/u,
+    /^19\/30 · 1:\d\d\.\d\d$/,
+    new RegExp(`/en/daily/${DAY}/$`),
+  ];
+  for (const path of [null, '/en/', '/en/daily/']) {
+    if (path) await page.goto(path);
+    await page.evaluate(() => navigator.clipboard.writeText(''));
+    await expect(async () => {
+      await shareDay.click();
+      await expect(page.getByText('Result copied to the clipboard.')).toBeVisible({ timeout: 500 });
+    }).toPass();
+    const lines = (await page.evaluate(() => navigator.clipboard.readText())).split('\n');
+    expect(lines).toHaveLength(expected.length);
+    expected.forEach((re, i) => expect(lines[i]).toMatch(re));
+  }
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+});
+
 // Every streak color, in both themes: axe checks the contrast.
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`streak colors and freezes, ${colorScheme} theme`, async ({ page }) => {

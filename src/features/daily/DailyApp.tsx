@@ -44,10 +44,12 @@ import { ModeIcon } from '../shared/ModeIcon';
 import { Countdown } from './Countdown';
 import { DailyCalendar } from './DailyCalendar';
 import { DayCards } from './DayCards';
+import { ShareDay } from './ShareDay';
 import { StatsPanel } from './StatsPanel';
 import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
-import { dayStatuses, nextUnplayed, savedStats } from './status';
+import { dayShareText } from './share';
+import { dayResults, dayStatuses, nextUnplayed, savedStats } from './status';
 import { useDailyClock } from './useDailyClock';
 import { useSavedVersion } from './useSavedVersion';
 import { cx, variant } from './variant';
@@ -179,6 +181,9 @@ function DailyHub({
         <div className={cx('grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-start', live.className)}>
           <div className="grid gap-8">
             <DayCards m={m} locale={locale} date={selected} statuses={statuses} />
+            {selected && statuses && (
+              <ShareDay key={selected} m={m} locale={locale} date={selected} statuses={statuses} />
+            )}
             {selected && latest && selected !== latest && (
               <a
                 href={routes.daily(locale, latest)}
@@ -435,6 +440,8 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
 
   const dailyProps = (result: DailyResult, practice: boolean): DailyResultsProps => {
     const next = nextUnplayed(repo, date, validMode);
+    const day = dayResults(dayStatuses(repo, date));
+    const dayUrl = new URL(routes.daily(locale, date), location.origin).href;
     return {
       result,
       practice,
@@ -444,6 +451,7 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
         ? { href: routes.daily(locale, date, next), label: m.daily.nextMode(m.modes[next].name) }
         : null,
       calendarHref: routes.daily(locale, date),
+      dayText: day && dayShareText(m, locale, date, day, dayUrl),
     };
   };
 

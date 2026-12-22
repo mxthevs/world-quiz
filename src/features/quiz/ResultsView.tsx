@@ -6,8 +6,9 @@ import type { GameState, GameSummary } from '@/domain/game';
 import { formatDuration, formatNumber, type Locale, type Messages } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import type { DailyResult, SaveResult } from '@/storage/repository';
-import { share, shareText } from '../daily/share';
+import { shareText } from '../daily/share';
 import { StreakBadge } from '../daily/StreakBadge';
+import { useShare } from '../daily/useShare';
 import { answerText } from './PlayView';
 
 /** Extra content of a daily challenge's results. */
@@ -23,6 +24,8 @@ export interface DailyResultsProps {
   /** The next mode of the same day the player hasn't played, if any. */
   next: { href: string; label: string } | null;
   calendarHref: string;
+  /** Share text of the whole day, once every challenge of it is played. */
+  dayText: string | null;
 }
 
 interface Props {
@@ -77,14 +80,7 @@ export function ResultsView({
     if (dt > 0) comparison.push(m.results.slower(formatDuration(dt)));
   }
   const best = isNewRecord && save ? save.record : prev;
-  const [shareStatus, setShareStatus] = useState<string | null>(null);
-  const onShare = async () => {
-    if (!daily) return;
-    const outcome = await share(shareText(m, locale, daily.result, daily.url));
-    setShareStatus(
-      outcome === 'copied' ? m.daily.copied : outcome === 'failed' ? m.daily.shareFailed : null,
-    );
-  };
+  const { message: shareStatus, shareIt } = useShare(m);
   const title = daily?.practice
     ? m.daily.practiceTitle
     : summary.completed
@@ -164,19 +160,25 @@ export function ResultsView({
       {daily ? (
         <div className="grid gap-3">
           <div className="flex flex-wrap gap-3">
-            {daily.next ? (
+            {daily.next && (
               <a href={daily.next.href} className="btn-primary px-6 py-3 text-lg">
                 {daily.next.label}
               </a>
-            ) : (
-              <a href={daily.calendarHref} className="btn-primary px-6 py-3 text-lg">
-                {m.daily.calendar}
-              </a>
+            )}
+            {daily.dayText && (
+              <button
+                ref={againRef}
+                type="button"
+                onClick={() => armed && daily.dayText && void shareIt(daily.dayText)}
+                className="btn-primary px-6 py-3 text-lg"
+              >
+                {m.daily.shareDay}
+              </button>
             )}
             <button
-              ref={againRef}
+              ref={daily.dayText ? undefined : againRef}
               type="button"
-              onClick={() => armed && void onShare()}
+              onClick={() => armed && void shareIt(shareText(m, locale, daily.result, daily.url))}
               className="btn-secondary px-5 py-3"
             >
               {m.daily.share}
@@ -192,16 +194,13 @@ export function ResultsView({
           <p className="min-h-6 text-sm text-muted" role="status">
             {shareStatus}
           </p>
-          {daily.next ? (
-            <a
-              href={daily.calendarHref}
-              className="justify-self-start text-sm text-muted underline underline-offset-4 hover:text-ink"
-            >
-              {m.daily.calendar}
-            </a>
-          ) : (
-            <p className="text-sm text-muted">{m.daily.allDone}</p>
-          )}
+          {!daily.next && <p className="text-sm text-muted">{m.daily.allDone}</p>}
+          <a
+            href={daily.calendarHref}
+            className="justify-self-start text-sm text-muted underline underline-offset-4 hover:text-ink"
+          >
+            {m.daily.calendar}
+          </a>
         </div>
       ) : (
         <div className="flex flex-wrap gap-3">

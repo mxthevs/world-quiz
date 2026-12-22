@@ -175,6 +175,8 @@ const en = {
     abandonedNote: 'Quitting counts as your attempt: unanswered questions score nothing.',
     officialResult: 'Your official result',
     share: 'Share result',
+    shareDay: 'Share the whole day',
+    dayTotal: 'Day total',
     copied: 'Result copied to the clipboard.',
     shareFailed: 'Couldn’t share. Copy the result from your screen instead.',
     nextMode: (mode: string) => `Next: ${mode}`,
