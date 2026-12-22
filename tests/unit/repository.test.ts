@@ -73,6 +73,16 @@ describe('records', () => {
     expect(total).toBe(60);
   });
 
+  it('saves the time of each question, in whole ms', () => {
+    const repo = new Repository(new MemoryAdapter());
+    let s = startGame(createGame(ENTITIES, cfg, 1), 0);
+    s = answerCorrect(s, 1200.4);
+    s = skipQuestion(s, 2000.4);
+    s = abandonGame(s, 2500);
+    repo.saveGame(s, summarize(s), 'en');
+    expect(repo.getHistory()[0]!.times).toEqual([1200, 800]);
+  });
+
   it('records are independent per configuration', () => {
     const repo = new Repository(new MemoryAdapter());
     const a = finish(1, 1000, 0);
@@ -149,6 +159,19 @@ describe('daily challenges', () => {
     expect(repo.getHistory()).toHaveLength(2);
   });
 
+  it('keeps the server start of the run in progress, only for the same challenge', () => {
+    const save = (mode: 'flag' | 'capital') => {
+      const repo = new Repository(new MemoryAdapter());
+      const start = { startedAt: 0, questionStartedAt: 0, serverStartedAt: 42 };
+      repo.saveDailyRun({ date, mode, order, results: [], ...start });
+      const a = run(10);
+      repo.saveGame(a, summarize(a), 'en', 100);
+      return repo.getDailyResult(date, 'flag')!.startedAt;
+    };
+    expect(save('flag')).toBe(42);
+    expect(save('capital')).toBeUndefined();
+  });
+
   it('never creates records', () => {
     const repo = new Repository(new MemoryAdapter());
     const a = run(10);
@@ -166,6 +189,7 @@ describe('daily challenges', () => {
     expect(result).toMatchObject({ correct: live.correct, skipped: live.skipped, total: 10 });
     expect(result.skipped).toBe(1);
     expect(result.outcomes.slice(2, 5)).toEqual(['skipped', 'correct', null]);
+    expect(result.times).toEqual([1, 1, 1, 1, null, null, null, null, null, null]);
   });
 
   it('clearing the history keeps daily results, so a replay stays practice', () => {

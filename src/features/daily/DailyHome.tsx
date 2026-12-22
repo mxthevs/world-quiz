@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import type { QuizMode } from '@/domain/config';
+import type { DailyStats } from '@/domain/daily-stats';
 import { t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository } from '@/storage/repository';
 import { DayCards } from './DayCards';
 import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
-import { type DayStatus, dayStatuses } from './status';
+import { type DayStatus, dayStatuses, savedStats } from './status';
+import { StreakBadge } from './StreakBadge';
 import { useDailyClock } from './useDailyClock';
+import { useSavedVersion } from './useSavedVersion';
 import { cx, variant } from './variant';
 
 /** Home page: today's three challenges first, free play second. */
@@ -16,10 +19,15 @@ export default function DailyHome({ locale }: { locale: Locale }) {
   const clock = useDailyClock();
   const day = clock?.latest ?? null;
   const [statuses, setStatuses] = useState<Record<QuizMode, DayStatus> | null>(null);
+  const [stats, setStats] = useState<DailyStats | null>(null);
+
+  const version = useSavedVersion();
 
   useEffect(() => {
-    if (day) setStatuses(dayStatuses(repository(), day));
-  }, [day]);
+    if (!day) return;
+    setStatuses(dayStatuses(repository(), day));
+    setStats(savedStats(repository(), day));
+  }, [day, version]);
 
   // Null before hydration: both variants render and CSS shows the right one.
   const phase = clock ? (clock.latest === null ? 'pre' : 'live') : null;
@@ -29,9 +37,10 @@ export default function DailyHome({ locale }: { locale: Locale }) {
   return (
     <div className="grid gap-8 pt-6 sm:gap-10 sm:pt-10">
       <header className="grid gap-3">
-        <p className="min-h-6 text-muted">
-          {day ? `${m.daily.today}, ${formatDay(locale, day, { dateStyle: 'long' })}` : ''}
-        </p>
+        <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2 text-muted">
+          {day && <p>{`${m.daily.today}, ${formatDay(locale, day, { dateStyle: 'long' })}`}</p>}
+          {stats && <StreakBadge m={m} locale={locale} stats={stats} />}
+        </div>
         <h1 className="max-w-[18ch] font-display text-4xl leading-[1.05] font-extrabold sm:text-6xl">
           {m.daily.title}
         </h1>

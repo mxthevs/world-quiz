@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { flagUrl } from '@/data/dataset';
 import type { LocaleData } from '@/data/types';
+import type { DailyStats } from '@/domain/daily-stats';
 import type { GameState, GameSummary } from '@/domain/game';
 import { formatDuration, formatNumber, type Locale, type Messages } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import type { DailyResult, SaveResult } from '@/storage/repository';
 import { share, shareText } from '../daily/share';
+import { StreakBadge } from '../daily/StreakBadge';
 import { answerText } from './PlayView';
 
 /** Extra content of a daily challenge's results. */
@@ -14,6 +16,8 @@ export interface DailyResultsProps {
   result: DailyResult;
   /** This run was a replay. */
   practice: boolean;
+  /** Streak and freezes to show with the result. */
+  stats: DailyStats;
   /** Absolute URL of the challenge, for the share text. */
   url: string;
   /** The next mode of the same day the player hasn't played, if any. */
@@ -104,6 +108,7 @@ export function ResultsView({
             {prev ? m.results.newRecord : m.results.firstRecord}
           </p>
         )}
+        {daily && <StreakBadge m={m} locale={locale} stats={daily.stats} className="text-lg" />}
       </header>
 
       <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-end">

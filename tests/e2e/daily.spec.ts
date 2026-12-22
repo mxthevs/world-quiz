@@ -115,6 +115,11 @@ test('a full daily run: official result, share text, home and calendar status', 
     await expect(page.getByText('Result copied to the clipboard.')).toBeVisible({ timeout: 500 });
   }).toPass();
   const text = await page.evaluate(() => navigator.clipboard.readText());
+  await expect(page.getByText('Streak: 1 day')).toBeVisible();
+  const saved = await page.evaluate(() => localStorage.getItem('wq:v1:daily'));
+  const { times } = (JSON.parse(saved!) as Record<string, { times: number[] }>)[`${DAY}:flag`]!;
+  expect(times).toHaveLength(10);
+  expect(times.every((ms) => Number.isInteger(ms))).toBe(true);
   expect(text).toContain('World Quiz · Flag · Jan 5, 2027');
   expect(text).toContain('🟨🟩🟩🟩🟩🟩🟩🟩🟩🟩');
   expect(text).toMatch(new RegExp(`/en/daily/${DAY}/flag/$`));
@@ -123,6 +128,7 @@ test('a full daily run: official result, share text, home and calendar status', 
   await expect(page).toHaveURL(new RegExp(`/en/daily/${DAY}/silhouette/$`));
   await page.goto('/en/');
   await expect(page.getByRole('link', { name: /^Flag 9\/10/ })).toBeVisible();
+  await expect(page.getByText('Streak: 1 day')).toBeVisible();
   await page.goto('/en/daily/');
   await expect(page.getByRole('button', { name: 'January 5, 2027, 1 of 3 played' })).toBeVisible();
 });
@@ -218,6 +224,140 @@ test('calendar: keyboard navigation selects past days', async ({ page }) => {
   await page.getByRole('link', { name: 'Back to today' }).click();
   await expect(page).toHaveURL(/\/en\/daily\/2027-01-05\/$/);
 });
+
+/** Stores finished 8/10 flag results; `playedOn` defaults to the challenge's own day. */
+async function seedResults(page: Page, days: { date: string; playedOn?: string }[]) {
+  const results = Object.fromEntries(
+    days.map(({ date, playedOn = date }) => {
+      const result = {
+        date,
+        mode: 'flag',
+        order: [],
+        outcomes: [],
+        correct: 8,
+        skipped: 2,
+        total: 10,
+        totalMs: 60_000,
+        completed: true,
+        playedAt: Date.parse(`${playedOn}T12:00:00Z`),
+      };
+      return [`${date}:flag`, result];
+    }),
+  );
+  await page.addInitScript((v) => localStorage.setItem('wq:v1:daily', v), JSON.stringify(results));
+}
+
+test('stats: the streak skips days played late and waits for today', async ({ page }) => {
+  await at(page, NOON);
+  await seedResults(page, [
+    { date: '2027-01-02', playedOn: '2027-01-04' },
+    { date: '2027-01-03' },
+    { date: '2027-01-04' },
+  ]);
+  await page.goto('/en/');
+  await expect(page.getByText('Streak: 2 days')).toBeVisible();
+  await page.goto('/en/daily/');
+  const stats = page.getByRole('region', { name: 'Your daily stats' });
+  await expect(stats.getByText('Finish one of today’s challenges to keep')).toBeVisible();
+  await expect(stats.getByText('8 correct: 3 challenges')).toBeAttached();
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+});
+
+test('a run that crosses 00:00 UTC while the device sleeps keeps its streak day', async ({
+  page,
+}) => {
+  await at(page, Date.parse(`${DAY}T23:55:00Z`));
+  await startFlag(page);
+  await answer(page);
+  // Sleep: the wall clock moves on, performance.now() does not.
+  const awake = Date.parse('2027-01-06T00:10:00Z');
+  await page.clock.setSystemTime(awake);
+  await page.setExtraHTTPHeaders({ 'x-local-now': String(awake) });
+  for (let i = 1; i < 10; i++) await answer(page);
+  await expect(page.getByRole('heading', { name: 'Results' })).toBeVisible();
+  await expect(page.getByText('Streak: 1 day')).toBeVisible();
+});
+
+for (const path of ['/en/', '/en/daily/']) {
+  test(`${path} shows a result saved elsewhere, in another tab or before Back`, async ({
+    page,
+    context,
+  }) => {
+    await at(page, NOON);
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: /^Flag Not played/ })).toBeVisible();
+    const result = (mode: string) => ({
+      [`${DAY}:${mode}`]: {
+        date: DAY,
+        mode,
+        order: [],
+        outcomes: [],
+        correct: 8,
+        skipped: 2,
+        total: 10,
+        totalMs: 60_000,
+        completed: true,
+        playedAt: NOON,
+      },
+    });
+    const save = (v: string) => localStorage.setItem('wq:v1:daily', v);
+
+    const other = await context.newPage();
+    await other.goto('/en/play/');
+    await other.evaluate(save, JSON.stringify(result('flag')));
+    await expect(page.getByRole('link', { name: /^Flag 8\/10/ })).toBeVisible();
+    await expect(page.getByText('Streak: 1 day').first()).toBeVisible();
+
+    // Back/forward cache: a write in the same tab fires no storage event, only pageshow.
+    await page.evaluate(save, JSON.stringify({ ...result('flag'), ...result('capital') }));
+    await expect(page.getByRole('link', { name: /^Capital Not played/ })).toBeVisible();
+    await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    });
+    await expect(page.getByRole('link', { name: /^Capital 8\/10/ })).toBeVisible();
+  });
+}
+
+// Every streak color, in both themes: axe checks the contrast.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`streak colors and freezes, ${colorScheme} theme`, async ({ page }) => {
+    const now = Date.parse('2027-06-01T12:00:00Z');
+    const back = (n: number) => new Date(now - n * 86_400_000).toISOString().slice(0, 10);
+    await page.emulateMedia({ colorScheme });
+    await at(page, now);
+    const cases = [
+      { played: 1, missed: 0, tier: '0' },
+      { played: 3, missed: 0, tier: '1' },
+      { played: 7, missed: 0, tier: '2' },
+      { played: 14, missed: 0, tier: '3' },
+      { played: 30, missed: 0, tier: '4' },
+      { played: 100, missed: 0, tier: '5' },
+      { played: 14, missed: 1, tier: 'ice' },
+    ];
+    for (const { played, missed, tier } of cases) {
+      // The last day played is yesterday, or earlier when days were missed.
+      await seedResults(
+        page,
+        Array.from({ length: played }, (_, i) => ({ date: back(1 + missed + i) })),
+      );
+      await page.goto('/en/daily/');
+      const stats = page.getByRole('region', { name: 'Your daily stats' });
+      const days = played === 1 ? '1 day' : `${played} days`;
+      const badge = stats.locator('.streak', { hasText: `Streak: ${days}` });
+      await expect(badge).toHaveAttribute('data-tier', tier);
+      if (tier === 'ice') {
+        await expect(stats.getByText('A freeze saved your streak.')).toBeVisible();
+        await expect(stats.getByText('1 streak freeze in stock')).toBeAttached();
+      }
+      const r = await new AxeBuilder({ page })
+        .include('[aria-labelledby="daily-stats-title"]')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze();
+      expect(r.violations.map((v) => `${tier} ${v.id}`)).toEqual([]);
+    }
+  });
+}
 
 test('switching the locale keeps the day and mode', async ({ page }) => {
   await at(page, NOON);

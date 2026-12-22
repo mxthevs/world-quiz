@@ -4,7 +4,7 @@
 //   /en/daily/2027-01-05/       hub on that day
 //   /en/daily/2027-01-05/flag/  the challenge
 
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
   DailyApiError,
   type DailyErrorKind,
@@ -18,6 +18,7 @@ import {
   DAILY_EPOCH,
   challengeId,
   dailyConfig,
+  dailyKey,
   dayStart,
   isDailyMode,
   isReleased,
@@ -43,10 +44,12 @@ import { ModeIcon } from '../shared/ModeIcon';
 import { Countdown } from './Countdown';
 import { DailyCalendar } from './DailyCalendar';
 import { DayCards } from './DayCards';
+import { StatsPanel } from './StatsPanel';
 import { formatDay } from './dates';
 import { FreePlayLink, NextRelease } from './parts';
-import { dayStatuses, nextUnplayed } from './status';
+import { dayStatuses, nextUnplayed, savedStats } from './status';
 import { useDailyClock } from './useDailyClock';
+import { useSavedVersion } from './useSavedVersion';
 import { cx, variant } from './variant';
 
 type Route = { date: string | null; mode: string | null };
@@ -127,8 +130,11 @@ function DailyHub({
   const valid = parseDailyKey(requested);
   const requestedOk = valid !== null && clock !== null && isReleased(valid, serverNow());
   const selected = requestedOk ? valid : latest;
-  // Statuses are read from storage after hydration, so the first render matches the server.
-  const statuses = useMemo(() => (selected ? dayStatuses(repo, selected) : null), [repo, selected]);
+  // Read from storage after hydration, so the first render matches the server, and on every
+  // render: the hub renders rarely, and useSavedVersion renders it again when results change.
+  useSavedVersion();
+  const statuses = selected ? dayStatuses(repo, selected) : null;
+  const stats = latest ? savedStats(repo, latest) : null;
 
   useEffect(() => {
     document.title = `${m.daily.title} | ${m.app.name}`;
@@ -209,6 +215,8 @@ function DailyHub({
         </div>
       )}
 
+      {stats && stats.played > 0 && <StatsPanel m={m} locale={locale} stats={stats} />}
+
       <FreePlayLink m={m} locale={locale} />
     </div>
   );
@@ -227,15 +235,26 @@ const wall = (perf: number) => Date.now() - (performance.now() - perf);
 /** performance.now() timestamp of a wall-clock time. */
 const perf = (wallMs: number) => performance.now() - (Date.now() - wallMs);
 
-function runOf(game: GameState): DailyRun | null {
+/** Server-clock time of a device-clock time: the streak compares results with UTC release days. */
+const serverTime = (wallMs: number) => wallMs + (serverNow() - Date.now());
+
+/**
+ * The run to save for a game in progress. `previous` is the saved run, if any: its
+ * server start is kept, since one derived again later drifts if the device sleeps.
+ */
+function runOf(game: GameState, previous: DailyRun | null): DailyRun | null {
   if (game.daily === null || game.startedAt === null) return null;
+  const id = challengeId(game.daily, game.config.mode);
+  const same = previous && challengeId(previous.date, previous.mode) === id ? previous : null;
+  const startedAt = wall(game.startedAt);
   return {
     date: game.daily,
     mode: game.config.mode,
     order: game.order,
     results: game.results,
-    startedAt: wall(game.startedAt),
+    startedAt,
     questionStartedAt: wall(game.questionStartedAt ?? game.startedAt),
+    serverStartedAt: same?.serverStartedAt ?? serverTime(same?.startedAt ?? startedAt),
   };
 }
 
@@ -262,7 +281,7 @@ function closeStaleRun(locale: Locale, keep: string) {
     return;
   }
   const quit = { ...game, status: 'abandoned' as const, finishedAt: run.questionStartedAt };
-  repo.saveGame(quit, summarize(quit), locale, run.questionStartedAt);
+  repo.saveGame(quit, summarize(quit), locale, serverTime(run.questionStartedAt));
 }
 
 /** Summary of a stored result, to show it with ResultsView. */
@@ -273,7 +292,7 @@ function storedGame(date: string, r: DailyResult): { game: GameState; summary: G
     index: r.outcomes.filter(Boolean).length,
     results: r.order.flatMap((id, i) => {
       const outcome = r.outcomes[i];
-      return outcome ? [{ id, outcome, ms: 0 }] : [];
+      return outcome ? [{ id, outcome, ms: r.times?.[i] ?? 0 }] : [];
     }),
   };
   const answered = game.results.length;
@@ -301,12 +320,12 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
   const official = useRef(false);
 
   const save = useCallback(
-    (game: GameState, summary: GameSummary) => repo.saveGame(game, summary, locale),
+    (game: GameState, summary: GameSummary) => repo.saveGame(game, summary, locale, serverNow()),
     [repo, locale],
   );
   const onProgress = useCallback(
     (game: GameState) => {
-      const run = official.current ? runOf(game) : null;
+      const run = official.current ? runOf(game, repo.getDailyRun()) : null;
       if (run) repo.saveDailyRun(run);
     },
     [repo],
@@ -419,6 +438,7 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
     return {
       result,
       practice,
+      stats: savedStats(repo, dailyKey(serverNow())),
       url: new URL(routes.daily(locale, date, validMode), location.origin).href,
       next: next
         ? { href: routes.daily(locale, date, next), label: m.daily.nextMode(m.modes[next].name) }

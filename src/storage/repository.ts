@@ -51,6 +51,8 @@ export interface GameRecord extends GameSummary {
   daily?: string;
   /** A replay of a daily challenge: it never replaces the official result. */
   practice?: boolean;
+  /** Whole ms spent on each answered question, in play order (absent in older games). */
+  times?: number[];
 }
 
 /** The official result of a daily challenge: the first attempt started. */
@@ -60,12 +62,16 @@ export interface DailyResult {
   order: EntityId[];
   /** One entry per question; null where the run was quit before reaching it (no points, not a skip). */
   outcomes: (Outcome | null)[];
+  /** Whole ms per question; null where not reached. Absent in results saved before it existed. */
+  times?: (number | null)[];
   correct: number;
   skipped: number;
   total: number;
   totalMs: number;
   completed: boolean;
   playedAt: number;
+  /** Start of the attempt on the server's clock. Absent in results saved before it existed. */
+  startedAt?: number;
 }
 
 /**
@@ -79,6 +85,8 @@ export interface DailyRun {
   results: QuestionResult[];
   startedAt: number;
   questionStartedAt: number;
+  /** Start on the server's clock, fixed when the run begins: it decides the streak day. */
+  serverStartedAt?: number;
 }
 
 export interface EntityStat {
@@ -181,6 +189,7 @@ export class Repository {
       locale,
       seed: state.seed,
       playedAt,
+      times: state.results.map((r) => Math.round(r.ms)),
       ...(daily !== null && { daily, ...(!official && { practice: true }) }),
     };
 
@@ -203,17 +212,27 @@ export class Repository {
     if (daily !== null) {
       let result = this.getDailyResult(daily, state.config.mode);
       if (official) {
+        const run = this.getDailyRun();
+        const startedAt =
+          run && challengeId(run.date, run.mode) === challengeId(daily, state.config.mode)
+            ? run.serverStartedAt
+            : undefined;
         result = {
           date: daily,
           mode: state.config.mode,
           order: state.order,
           outcomes: state.order.map((_, i) => state.results[i]?.outcome ?? null),
+          times: state.order.map((_, i) => {
+            const r = state.results[i];
+            return r ? Math.round(r.ms) : null;
+          }),
           correct: summary.correct,
           skipped: summary.skipped,
           total: summary.total,
           totalMs: summary.totalMs,
           completed: summary.completed,
           playedAt,
+          ...(startedAt !== undefined && { startedAt }),
         };
         const all = this.getDailyResults();
         all[challengeId(daily, state.config.mode)] = result;
