@@ -132,6 +132,24 @@ const en = {
     review: 'Skipped this round',
     reviewEmpty: 'Nothing skipped. Flawless!',
   },
+  challenge: {
+    title: 'You’ve been challenged!',
+    target: 'Score to beat',
+    rules:
+      'Same questions, in the same order. More correct answers win; on a tie, the faster time does. Challenges go to your history but don’t count as records.',
+    accept: 'Accept challenge',
+    send: 'Challenge a friend',
+    sendBack: 'Send your score',
+    tryAgain: 'Try again',
+    copied: 'Challenge copied to the clipboard. Send it to a friend!',
+    shareText: (score: string, time: string) => `I got ${score} in ${time}. Can you beat that?`,
+    won: 'You won the challenge!',
+    lost: 'Not this time.',
+    tied: 'It’s a tie!',
+    invalid: 'This challenge link is broken. Ask for a new one, or play a game of your own.',
+    outdated:
+      'This challenge was made with a different version of World Quiz, so its questions can’t be repeated. Reload the page to try again, or play a game of your own.',
+  },
   daily: {
     title: 'Daily challenge',
     intro:
@@ -322,6 +340,7 @@ const en = {
     columns: { date: 'Date', mode: 'Mode', setup: 'Setup', score: 'Score', time: 'Time' },
     daily: (date: string) => `Daily, ${date}`,
     practice: 'practice',
+    challenge: 'friend challenge',
     hardest: 'Most skipped',
     hardestEmpty: 'Play a few games to see which ones trip you up.',
   },

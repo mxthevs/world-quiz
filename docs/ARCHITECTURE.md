@@ -31,6 +31,7 @@ Dependencies only flow downwards: `features` uses `domain`, `data`, `storage` an
 | `game.ts`        | Immutable game state and transitions (`startGame`, `answerCorrect`, `skipQuestion`, `abandonGame`, `summarize`) |
 | `normalize.ts`   | Answer normalization                                                                                            |
 | `answers.ts`     | Accepted answers per question and ambiguous-prefix detection                                                    |
+| `challenge.ts`   | Friend challenge links: encoding, validation and dataset check                                                  |
 | `scoring.ts`     | Result comparison for records                                                                                   |
 | `daily.ts`       | Daily challenge rules: UTC date keys, release times, ranked question selection                                  |
 | `daily-stats.ts` | Daily streak and statistics, computed from the official results                                                 |
@@ -62,6 +63,15 @@ SetupView ──Start──▶ createGame + startGame ──▶ PlayView   (Dail
 
 `tests/e2e/assets.spec.ts` checks that, in the frame right after the question changes, the image is already ready, and that each file is requested only once.
 
+### Friend challenges
+
+After a free-play game, "Challenge a friend" shares a link to the free play page with the game and the score to beat: `?challenge=<mode>.<scope>.<region>.<length>.<seed>.<checksum>.<correct>.<ms>` (`src/domain/challenge.ts`). Nothing is stored on a server.
+
+- **Same questions:** the seed gives the same order as long as both players have the same dataset. The checksum of the order detects when they do not, and the page then explains it instead of asking other questions.
+- **Rules:** results are compared like records (`compareResults`). A challenge goes to the history marked as such and never counts as a record, since its link can be replayed with known questions.
+- **Trust:** the score in the link is not signed, so it can be edited. It is a game between friends; anything ranked needs a server.
+- **Before hydration:** `src/components/PlayPrepaint.astro` hides the server-rendered setup for a challenge link, like the daily pages do.
+
 ## Persistence (`src/storage`)
 
 `Repository` writes to `localStorage` through a `StorageAdapter`. Moving to a backend with accounts means implementing the same interface.
@@ -85,7 +95,7 @@ The theme setting is `null` until the user presses the theme toggle; while it is
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `/`                                             | Redirects to the saved locale or the browser's; carries the English home metadata for crawlers |
 | `/pt/`, `/en/`                                  | Home: today's daily challenges, countdown, link to free play                                   |
-| `/pt/jogar/`, `/en/play/`                       | Free play (mode, scope, region and length; records)                                            |
+| `/pt/jogar/`, `/en/play/`                       | Free play (mode, scope, region and length; records), or a friend challenge (`?challenge=…`)    |
 | `/pt/diario/`, `/en/daily/`                     | Daily challenges: a day's three challenges and the calendar                                    |
 | `/en/daily/<date>/`, `/en/daily/<date>/<mode>/` | One day, or one challenge (rewritten to `/en/daily/`, see below)                               |
 | `/api/today`, `/api/daily/<date>/<mode>`        | Daily challenge API (Worker)                                                                   |

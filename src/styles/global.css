@@ -308,11 +308,13 @@
  * challenge has launched or which daily URL is open, so it holds every variant,
  * and an inline script picks one before paint (src/components/DailyPrepaint.astro).
  * After hydration React renders only the right variant, without these classes.
+ * On the free play page, PlayPrepaint.astro hides the setup for a challenge link.
  */
 html[data-daily-launch='pre'] .when-live,
 html[data-daily-launch='live'] .when-pre,
 html[data-daily-view='hub'] .when-challenge,
-html[data-daily-view='challenge'] .when-hub {
+html[data-daily-view='challenge'] .when-hub,
+html[data-play-view='challenge'] .when-setup {
   display: none;
 }
 

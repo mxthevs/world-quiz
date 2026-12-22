@@ -1,8 +1,11 @@
-// Share texts of daily results: emoji rows that show how it went without
-// giving the answers away.
+// Share texts. Daily results show how it went as emoji rows, without giving
+// the answers away; a friend challenge gives the score to beat.
 
+import type { GameConfig } from '@/domain/config';
+import type { GameSummary } from '@/domain/game';
 import { formatDuration, type Locale, type Messages } from '@/i18n';
 import type { DailyResult } from '@/storage/repository';
+import { describeConfig } from '../shared/describe';
 import { formatDay } from './dates';
 
 const EMOJI = { correct: '🟩', skipped: '🟨', none: '⬛' } as const;
@@ -49,6 +52,20 @@ export function dayShareText(
     `${m.app.name} · ${m.daily.title} · ${formatDay(locale, date)}`,
     ...results.map((r) => `${emojiRow(r)} ${r.correct}/${r.total} ${m.modes[r.mode].name}`),
     `${correct}/${total} · ${formatDuration(totalMs)}`,
+    url,
+  ].join('\n');
+}
+
+/** A friend challenge: a finished free-play game to beat. */
+export function challengeText(
+  m: Messages,
+  config: GameConfig,
+  result: Pick<GameSummary, 'correct' | 'total' | 'totalMs'>,
+  url: string,
+): string {
+  return [
+    `${m.app.name} · ${m.modes[config.mode].name} · ${describeConfig(m, config)}`,
+    m.challenge.shareText(`${result.correct}/${result.total}`, formatDuration(result.totalMs)),
     url,
   ].join('\n');
 }

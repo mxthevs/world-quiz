@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { flagUrl, loadLocaleData } from '@/data/dataset';
 import type { LocaleData } from '@/data/types';
-import { QUIZ_MODES, parseConfigKey, type GameConfig } from '@/domain/config';
-import { formatDate, formatDuration, t, type Locale, type Messages } from '@/i18n';
+import { QUIZ_MODES, parseConfigKey } from '@/domain/config';
+import { formatDate, formatDuration, t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository, type GameRecord, type Stats } from '@/storage/repository';
 import { formatDay } from '../daily/dates';
-
-function describe(m: Messages, c: GameConfig): string {
-  return [m.scopes[c.scope], m.regions[c.region], m.lengths[c.length]].join(', ');
-}
+import { describeConfig } from '../shared/describe';
 
 export default function HistoryApp({ locale }: { locale: Locale }) {
   const m = t(locale);
@@ -70,7 +67,7 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
               return (
                 <li key={r.configKey} className="rounded-2xl border border-line p-4">
                   <p className="font-display text-lg font-bold">{m.modes[c.mode].name}</p>
-                  <p className="text-sm text-muted">{describe(m, c)}</p>
+                  <p className="text-sm text-muted">{describeConfig(m, c)}</p>
                   <p className="tabular mt-2 text-xl font-bold">
                     {r.correct}/{r.total}, {formatDuration(r.totalMs)}
                   </p>
@@ -141,7 +138,10 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
                   <td className="py-2 pr-4 whitespace-nowrap">{formatDate(locale, r.playedAt)}</td>
                   <td className="py-2 pr-4">{m.modes[r.config.mode].name}</td>
                   <td className="py-2 pr-4 text-muted">
-                    {r.daily ? m.history.daily(formatDay(locale, r.daily)) : describe(m, r.config)}
+                    {r.daily
+                      ? m.history.daily(formatDay(locale, r.daily))
+                      : describeConfig(m, r.config)}
+                    {r.challenge && <span className="ml-2">({m.history.challenge})</span>}
                     {r.practice && <span className="ml-2">({m.history.practice})</span>}
                     {!r.completed && (
                       <span className="ml-2 text-skip">({m.history.abandoned})</span>
