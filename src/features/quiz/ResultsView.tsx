@@ -9,7 +9,8 @@ import type { DailyResult, SaveResult } from '@/storage/repository';
 import { shareText } from '../daily/share';
 import { type Comparable, compareResults } from '@/domain/scoring';
 import { StreakBadge } from '../daily/StreakBadge';
-import { useShare } from '../daily/useShare';
+import { ShareNotice, quickShare, useShare } from '../shared/share';
+import { ChallengeDialog } from './ChallengeDialog';
 import { answerText } from './PlayView';
 
 /** Extra content of a daily challenge's results. */
@@ -31,8 +32,9 @@ export interface DailyResultsProps {
 
 /** Free play: the friend challenge this game can be sent as, or was an answer to. */
 export interface ChallengeResultsProps {
-  /** Text to send, with the link. */
-  text: string;
+  /** Text to send with the link. */
+  message: string;
+  url: string;
   /** The result this game had to beat; null when it was not a challenge. */
   target: Comparable | null;
 }
@@ -81,7 +83,11 @@ export function ResultsView({
   const comparison = prev && summary.completed ? differences(m, summary, prev) : [];
   const target = challenge?.target ?? null;
   const best = isNewRecord && save ? save.record : prev;
-  const { message: shareStatus, shareIt } = useShare(m);
+  const { notice, run } = useShare();
+  const shareDaily = (text: string, copied: string) => {
+    if (armed) void run(quickShare(text), { copied, failed: m.daily.shareFailed });
+  };
+  const [sending, setSending] = useState(false);
   const title = daily?.practice
     ? m.daily.practiceTitle
     : summary.completed
@@ -172,7 +178,7 @@ export function ResultsView({
               <button
                 ref={againRef}
                 type="button"
-                onClick={() => armed && daily.dayText && void shareIt(daily.dayText)}
+                onClick={() => daily.dayText && shareDaily(daily.dayText, m.daily.dayCopied)}
                 className="btn-primary px-6 py-3 text-lg"
               >
                 {m.daily.shareDay}
@@ -181,10 +187,12 @@ export function ResultsView({
             <button
               ref={daily.dayText ? undefined : againRef}
               type="button"
-              onClick={() => armed && void shareIt(shareText(m, locale, daily.result, daily.url))}
+              onClick={() => {
+                shareDaily(shareText(m, locale, daily.result, daily.url), m.daily.copied);
+              }}
               className="btn-secondary px-5 py-3"
             >
-              {m.daily.share}
+              {daily.dayText ? m.daily.shareOnly(m.modes[mode].name) : m.daily.share}
             </button>
             <button
               type="button"
@@ -194,9 +202,7 @@ export function ResultsView({
               {m.daily.practice}
             </button>
           </div>
-          <p className="min-h-6 text-sm text-muted" role="status">
-            {shareStatus}
-          </p>
+          <ShareNotice notice={notice} />
           {!daily.next && <p className="text-sm text-muted">{m.daily.allDone}</p>}
           <a
             href={daily.calendarHref}
@@ -219,7 +225,8 @@ export function ResultsView({
             {challenge && summary.completed && (
               <button
                 type="button"
-                onClick={() => armed && void shareIt(challenge.text, m.challenge.copied)}
+                onClick={() => armed && setSending(true)}
+                aria-haspopup="dialog"
                 className="btn-secondary px-5 py-3"
               >
                 {target ? m.challenge.sendBack : m.challenge.send}
@@ -231,9 +238,14 @@ export function ResultsView({
               </button>
             )}
           </div>
-          <p className="min-h-6 text-sm text-muted" role="status">
-            {shareStatus}
-          </p>
+          {challenge && sending && (
+            <ChallengeDialog
+              m={m}
+              message={challenge.message}
+              url={challenge.url}
+              onClose={() => setSending(false)}
+            />
+          )}
         </div>
       )}
 

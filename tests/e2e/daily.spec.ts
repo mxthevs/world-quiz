@@ -111,8 +111,8 @@ test('a full daily run: official result, share text, home and calendar status', 
   await expect(page.getByText('9/10')).toBeVisible();
   // The results buttons ignore clicks for a moment, so a late Enter does nothing.
   await expect(async () => {
-    await page.getByRole('button', { name: 'Share result' }).click();
-    await expect(page.getByText('Result copied to the clipboard.')).toBeVisible({ timeout: 500 });
+    await page.getByRole('button', { name: 'Share your result' }).click();
+    await expect(page.getByText('Result copied.')).toBeVisible({ timeout: 500 });
   }).toPass();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   await expect(page.getByText('Streak: 1 day')).toBeVisible();
@@ -344,7 +344,7 @@ test('a day with every challenge played can be shared whole', async ({ page, con
     },
     JSON.stringify({ ...played('silhouette', 1), ...played('capital', 2, false) }),
   );
-  const shareDay = page.getByRole('button', { name: 'Share the whole day' });
+  const shareDay = page.getByRole('button', { name: 'Share your results' });
   await page.goto('/en/');
   await expect(page.getByRole('link', { name: /^Silhouette 9\/10/ })).toBeVisible();
   await expect(shareDay).toHaveCount(0);
@@ -353,6 +353,7 @@ test('a day with every challenge played can be shared whole', async ({ page, con
   for (let i = 0; i < 10; i++) await answer(page);
   await expect(page.getByText('You’ve played every challenge for this day.')).toBeVisible();
   await expect(shareDay).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Share only Flag' })).toBeVisible();
   const expected = [
     /^World Quiz · Daily challenge · Jan 5, 2027$/,
     /^🟩{10} 10\/10 Flag$/u,
@@ -366,8 +367,9 @@ test('a day with every challenge played can be shared whole', async ({ page, con
     await page.evaluate(() => navigator.clipboard.writeText(''));
     await expect(async () => {
       await shareDay.click();
-      await expect(page.getByText('Result copied to the clipboard.')).toBeVisible({ timeout: 500 });
+      await expect(page.getByText('Results copied.')).toBeVisible({ timeout: 500 });
     }).toPass();
+    await expect(page.locator('[data-check]')).toBeVisible();
     const lines = (await page.evaluate(() => navigator.clipboard.readText())).split('\n');
     expect(lines).toHaveLength(expected.length);
     expected.forEach((re, i) => expect(lines[i]).toMatch(re));

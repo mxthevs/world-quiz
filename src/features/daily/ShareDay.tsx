@@ -1,9 +1,9 @@
 import type { QuizMode } from '@/domain/config';
 import { formatDuration, type Locale, type Messages } from '@/i18n';
 import { routes } from '@/i18n/routes';
+import { ShareNotice, quickShare, useShare } from '../shared/share';
 import { dayShareText, dayTotal } from './share';
 import { type DayStatus, dayResults } from './status';
-import { useShare } from './useShare';
 
 /** A day's total with a button to share it, once all of its challenges are played. */
 export function ShareDay({
@@ -17,7 +17,7 @@ export function ShareDay({
   date: string;
   statuses: Record<QuizMode, DayStatus>;
 }) {
-  const { message, shareIt } = useShare(m);
+  const { notice, run } = useShare();
   const results = dayResults(statuses);
   if (!results) return null;
   const total = dayTotal(results);
@@ -34,14 +34,17 @@ export function ShareDay({
         <button
           type="button"
           className="btn-primary px-5 py-3"
-          onClick={() => void shareIt(dayShareText(m, locale, date, results, url()))}
+          onClick={() => {
+            void run(quickShare(dayShareText(m, locale, date, results, url())), {
+              copied: m.daily.dayCopied,
+              failed: m.daily.shareFailed,
+            });
+          }}
         >
           {m.daily.shareDay}
         </button>
       </div>
-      <p className="min-h-5 text-sm text-muted" role="status">
-        {message}
-      </p>
+      <ShareNotice notice={notice} />
     </div>
   );
 }

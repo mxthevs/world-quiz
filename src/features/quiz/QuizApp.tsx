@@ -155,7 +155,8 @@ export default function QuizApp({ locale }: { locale: Locale }) {
         onPlayAgain={() => start(phase.game.config)}
         onChangeSetup={challenge ? leaveChallenge : () => setPhase({ kind: 'idle' })}
         challenge={{
-          text: challengeText(m, phase.game.config, summary, url.href),
+          message: challengeText(m, phase.game.config, summary),
+          url: url.href,
           target: challenge?.target ?? null,
         }}
       />
