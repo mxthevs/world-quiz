@@ -22,6 +22,8 @@ import { LOCALES, t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository } from '@/storage/repository';
 import { challengeText } from '../daily/share';
+import { DialogProvider, useDialog } from '../shared/dialog/DialogProvider';
+import { confirmLoss } from '../shared/dialog/presets';
 import { ChallengeView } from './ChallengeView';
 import { PlayView } from './PlayView';
 import { ResultsView } from './ResultsView';
@@ -59,7 +61,16 @@ function syncLocaleLinks() {
  * A friend challenge link opens a fixed game with a result to beat instead.
  */
 export default function QuizApp({ locale }: { locale: Locale }) {
+  return (
+    <DialogProvider variantLabels={t(locale).dialog.variants}>
+      <FreePlay locale={locale} />
+    </DialogProvider>
+  );
+}
+
+function FreePlay({ locale }: { locale: Locale }) {
   const m = t(locale);
+  const dialog = useDialog();
   const repo = repository();
   const [config, setConfig] = useState<GameConfig>(DEFAULT_CONFIG);
   const [link, setLink] = useState<Link>({ kind: 'unknown' });
@@ -115,6 +126,11 @@ export default function QuizApp({ locale }: { locale: Locale }) {
     [config, repo, begin, challenge, link.kind, locale],
   );
 
+  const askToQuit = async () => {
+    if (await dialog.confirm(confirmLoss(m.game.quitDialog)))
+      quit(() => setPhase({ kind: 'idle' }));
+  };
+
   /** Ends the current game; saves it to history if at least one question was answered. */
   const quit = (after: () => void) => {
     abandon((g) => g.results.length > 0);
@@ -133,8 +149,8 @@ export default function QuizApp({ locale }: { locale: Locale }) {
         onSkip={() => step(skipQuestion)}
         onRestart={() => quit(() => start())}
         onQuit={() => {
-          if (phase.game.results.length === 0 || window.confirm(m.game.quitConfirm))
-            quit(() => setPhase({ kind: 'idle' }));
+          if (phase.game.results.length === 0) quit(() => setPhase({ kind: 'idle' }));
+          else void askToQuit();
         }}
         onToggleSound={toggleSound}
       />

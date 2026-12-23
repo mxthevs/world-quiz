@@ -84,6 +84,9 @@ const ptBR: Messages = {
     empty: 'Nenhuma entidade corresponde a esta combinação.',
     keyboardHint: 'A resposta é aceita enquanto você digita. Esc pula.',
   },
+  dialog: {
+    variants: { info: 'Informação', warning: 'Atenção', error: 'Erro', success: 'Sucesso' },
+  },
   game: {
     placeholderCountry: 'Digite o país…',
     placeholderCapital: 'Digite a capital…',
@@ -100,7 +103,12 @@ const ptBR: Messages = {
     flagAlt: 'Bandeira a identificar',
     silhouetteAlt: 'Formato do país a identificar',
     loading: 'Carregando…',
-    quitConfirm: 'Sair desta partida? Ela vai para o histórico, mas não conta como recorde.',
+    quitDialog: {
+      title: 'Sair desta partida?',
+      content: 'Ela vai para o histórico, mas não conta como recorde.',
+      confirm: 'Sair da partida',
+      cancel: 'Continuar jogando',
+    },
   },
   results: {
     title: 'Resultado',
@@ -293,7 +301,12 @@ const ptBR: Messages = {
     practiceNote:
       'Você já jogou este desafio, então esta rodada é um treino. Seu resultado oficial não muda.',
     start: 'Começar',
-    quitConfirm: 'Sair deste desafio? Sair conta como sua tentativa.',
+    quitDialog: {
+      title: 'Sair deste desafio?',
+      content: 'Sair conta como sua tentativa.',
+      confirm: 'Sair do desafio',
+      cancel: 'Continuar jogando',
+    },
     practice: 'Treinar de novo',
     practiceTitle: 'Rodada de treino',
     abandonedNote: 'Sair conta como sua tentativa: as perguntas sem resposta não valem pontos.',
@@ -345,8 +358,13 @@ const ptBR: Messages = {
     noRecords: 'Nenhum recorde ainda.',
     abandoned: 'abandonada',
     clear: 'Apagar histórico',
-    clearConfirm:
-      'Apagar todos os recordes, o histórico e as estatísticas por país? Os resultados do diário e sua sequência ficam. Não dá para desfazer.',
+    clearDialog: {
+      title: 'Apagar seu histórico?',
+      content:
+        'Todos os recordes, o histórico e as estatísticas por país serão apagados. Os resultados do diário e sua sequência ficam. Não dá para desfazer.',
+      confirm: 'Apagar histórico',
+      cancel: 'Cancelar',
+    },
     columns: { date: 'Data', mode: 'Modo', setup: 'Configuração', score: 'Placar', time: 'Tempo' },
     daily: (date: string) => `Diário, ${date}`,
     practice: 'treino',

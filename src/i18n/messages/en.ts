@@ -87,6 +87,10 @@ const en = {
     empty: 'No entities match this combination.',
     keyboardHint: 'Answers are accepted as you type. Esc skips.',
   },
+  dialog: {
+    /** Read by screen readers before the title. */
+    variants: { info: 'Information', warning: 'Warning', error: 'Error', success: 'Success' },
+  },
   game: {
     placeholderCountry: 'Type the country…',
     placeholderCapital: 'Type the capital…',
@@ -103,7 +107,12 @@ const en = {
     flagAlt: 'Flag to identify',
     silhouetteAlt: 'Country shape to identify',
     loading: 'Loading…',
-    quitConfirm: 'Quit this game? It will be saved to your history but won’t count as a record.',
+    quitDialog: {
+      title: 'Quit this game?',
+      content: 'It will be saved to your history but won’t count as a record.',
+      confirm: 'Quit game',
+      cancel: 'Keep playing',
+    },
   },
   results: {
     title: 'Results',
@@ -197,7 +206,12 @@ const en = {
     practiceNote:
       'You already played this challenge, so this run is practice. Your official result stays the same.',
     start: 'Start',
-    quitConfirm: 'Quit this challenge? Quitting counts as your attempt.',
+    quitDialog: {
+      title: 'Quit this challenge?',
+      content: 'Quitting counts as your attempt.',
+      confirm: 'Quit challenge',
+      cancel: 'Keep playing',
+    },
     practice: 'Practice again',
     practiceTitle: 'Practice run',
     abandonedNote: 'Quitting counts as your attempt: unanswered questions score nothing.',
@@ -347,8 +361,13 @@ const en = {
     noRecords: 'No records yet.',
     abandoned: 'abandoned',
     clear: 'Clear history',
-    clearConfirm:
-      'Delete all records, history and per-country statistics? Daily results and your streak stay. This cannot be undone.',
+    clearDialog: {
+      title: 'Clear your history?',
+      content:
+        'All records, history and per-country statistics will be deleted. Daily results and your streak stay. This cannot be undone.',
+      confirm: 'Clear history',
+      cancel: 'Cancel',
+    },
     columns: { date: 'Date', mode: 'Mode', setup: 'Setup', score: 'Score', time: 'Time' },
     daily: (date: string) => `Daily, ${date}`,
     practice: 'practice',

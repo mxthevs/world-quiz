@@ -4,6 +4,7 @@ import type { LocaleData } from '@/data/types';
 import { type PrefixIndex, answerKey, matchAnswer } from '@/domain/answers';
 import { type GameState, currentQuestion, elapsedMs } from '@/domain/game';
 import { formatDuration, type Messages } from '@/i18n';
+import { isDialogOpen } from '../shared/dialog/Dialog';
 import { Prompt } from './Prompt';
 import { LOOKAHEAD, prefetch, release } from './assets';
 import { sounds } from './sound';
@@ -134,7 +135,8 @@ export function PlayView({
   // Global shortcuts: Esc skips even outside the input; typing outside the input focuses it.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing) return;
+      // Behind a dialog, Esc closes the dialog instead of skipping.
+      if (e.defaultPrevented || e.isComposing || isDialogOpen()) return;
       const inInput = document.activeElement === inputRef.current;
       if (e.key === 'Escape') {
         e.preventDefault();

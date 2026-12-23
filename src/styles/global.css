@@ -21,6 +21,7 @@
   --color-ocean-soft: #dbeafe;
   --color-ok: #15803d;
   --color-skip: #b45309;
+  --color-danger: #b91c1c;
 }
 
 @layer base {
@@ -64,6 +65,7 @@
     --color-ocean-soft: #172554;
     --color-ok: #4ade80;
     --color-skip: #fbbf24;
+    --color-danger: #f87171;
     --map-sea: #0f0f12;
     --map-land: #3f3f46;
     --map-border: #18181b;
@@ -121,6 +123,10 @@
   /* Main call to action. */
   .btn-primary {
     @apply rounded-xl bg-ocean font-display font-extrabold text-paper hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* Action that loses something (quit, delete). */
+  .btn-danger {
+    @apply rounded-xl bg-danger font-display font-extrabold text-paper hover:opacity-90;
   }
   /* Outlined secondary action, same states as unselected options. */
   .btn-secondary {

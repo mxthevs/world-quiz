@@ -83,10 +83,52 @@ test('capital mode accepts any capital and shows the country name', async ({ pag
 test('quitting midway saves an abandoned game to history, with no record', async ({ page }) => {
   await startGame(page, 'en', 'Flag');
   await page.keyboard.press('Escape');
-  page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Quit' }).click();
+  await page.getByRole('button', { name: 'Quit game' }).click();
   await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
   await page.goto('/en/history/');
   await expect(page.getByText('(abandoned)')).toBeVisible();
   await expect(page.getByText('No records yet.')).toBeVisible();
+});
+
+test('dismissing the quit dialog with Esc keeps the game and skips nothing', async ({ page }) => {
+  await startGame(page, 'en', 'Flag');
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('2/20')).toBeVisible();
+  const id = await currentId(page);
+  const quit = page.getByRole('button', { name: 'Quit', exact: true });
+  const dialog = page.getByRole('alertdialog', { name: 'Quit this game?' });
+
+  await quit.click();
+  await expect(dialog.getByRole('button', { name: 'Keep playing' })).toBeFocused();
+  // Neither letters nor Esc reach the game behind, even with the focus on no control.
+  await dialog.getByRole('heading').click();
+  await page.keyboard.press('a');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText('2/20')).toBeVisible();
+  expect(await currentId(page)).toBe(id);
+  await expect(page.locator('#answer')).toHaveValue('');
+  await expect(quit).toBeFocused();
+
+  // The game goes on as usual.
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('3/20')).toBeVisible();
+});
+
+test('clearing the history asks first', async ({ page }) => {
+  await startGame(page, 'en', 'Flag');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Quit' }).click();
+  await page.getByRole('button', { name: 'Quit game' }).click();
+  await page.goto('/en/history/');
+  const clear = page.getByRole('button', { name: 'Clear history' });
+  const dialog = page.getByRole('alertdialog', { name: 'Clear your history?' });
+  await clear.click();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByText('(abandoned)')).toBeVisible();
+  await clear.click();
+  await dialog.getByRole('button', { name: 'Clear history' }).click();
+  await expect(page.getByText('(abandoned)')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('wq:v1:history'))).toBeNull();
 });

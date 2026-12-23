@@ -80,6 +80,8 @@ export default defineConfig(
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
       eqeqeq: ['error', 'smart'],
+      // Use `useDialog` (src/features/shared/dialog/) instead of the browser's dialogs.
+      'no-alert': 'error',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },
