@@ -72,6 +72,28 @@ After a free-play game, "Challenge a friend" shares a link to the free play page
 - **Trust:** the score in the link is not signed, so it can be edited. It is a game between friends; anything ranked needs a server.
 - **Before hydration:** `src/components/PlayPrepaint.astro` hides the server-rendered setup for a challenge link, like the daily pages do.
 
+## Dialogs (`src/features/shared/dialog`)
+
+Every modal goes through two pieces; the browser's `confirm` and `alert` are not used (ESLint's `no-alert`).
+
+- **`Dialog.tsx`** is the frame: title, content (text or JSX), actions, an optional close button and a variant (`info`, `warning`, `error`, `success`). It knows no use case: every text comes from the caller. Use it directly for a dialog with its own state, like `ChallengeDialog`.
+- **`DialogProvider.tsx`** opens dialogs from code. Each island that needs them is wrapped in a provider, and `useDialog()` gives `confirm` (a boolean), `alert`, and `open<T>`, which resolves to the chosen action's value. The first two are thin presets of the third, and so is any new kind of dialog. `presets.ts` holds options that several screens share: `confirmLoss` for quitting or deleting.
+
+```tsx
+const ok = await dialog.confirm({
+  variant: 'warning',
+  title: 'Quit this game?',
+  content: 'It won’t count as a record.',
+  confirm: { label: 'Quit', appearance: 'danger' },
+  cancel: { label: 'Keep playing' },
+});
+```
+
+- **Accessibility:** it is a native modal `<dialog>`, so the page behind is inert, Escape closes it and the focus returns to the trigger. Tab can still reach the browser's own controls, but nothing in the page. `confirm` and `alert` are an `alertdialog` with the content as description, and a click outside does not close them. The focus starts on the safe answer when the other one is a `danger`. A variant is an icon with its own shape and a word for screen readers, besides the color.
+- **The page keeps running:** unlike `window.confirm`, a dialog does not freeze it. The game clock goes on (it always counted that time), and shortcuts on `window` must check `isDialogOpen()`: otherwise Escape on "Quit?" would skip a question instead of closing it.
+
+`tests/e2e/dialogs.spec.ts` tests the system on a page of its own, bundled by the test, including what no screen uses yet.
+
 ## Persistence (`src/storage`)
 
 `Repository` writes to `localStorage` through a `StorageAdapter`. Moving to a backend with accounts means implementing the same interface.

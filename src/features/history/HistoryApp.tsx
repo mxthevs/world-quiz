@@ -6,10 +6,21 @@ import { formatDate, formatDuration, t, type Locale } from '@/i18n';
 import { routes } from '@/i18n/routes';
 import { repository, type GameRecord, type Stats } from '@/storage/repository';
 import { formatDay } from '../daily/dates';
+import { DialogProvider, useDialog } from '../shared/dialog/DialogProvider';
+import { confirmLoss } from '../shared/dialog/presets';
 import { describeConfig } from '../shared/describe';
 
 export default function HistoryApp({ locale }: { locale: Locale }) {
+  return (
+    <DialogProvider variantLabels={t(locale).dialog.variants}>
+      <History locale={locale} />
+    </DialogProvider>
+  );
+}
+
+function History({ locale }: { locale: Locale }) {
   const m = t(locale);
+  const dialog = useDialog();
   const repo = repository();
   const [history, setHistory] = useState<GameRecord[]>([]);
   const [records, setRecords] = useState<GameRecord[]>([]);
@@ -27,6 +38,12 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
     void loadLocaleData(locale).then(setLoc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
+
+  const clear = async () => {
+    if (!(await dialog.confirm(confirmLoss(m.history.clearDialog)))) return;
+    repo.clearAll();
+    reload();
+  };
 
   const hardest = useMemo(() => {
     return QUIZ_MODES.map((mode) => ({
@@ -162,12 +179,7 @@ export default function HistoryApp({ locale }: { locale: Locale }) {
         <button
           type="button"
           className="text-sm text-muted underline underline-offset-4 hover:text-ink"
-          onClick={() => {
-            if (window.confirm(m.history.clearConfirm)) {
-              repo.clearAll();
-              reload();
-            }
-          }}
+          onClick={() => void clear()}
         >
           {m.history.clear}
         </button>

@@ -159,8 +159,14 @@ test('a reload resumes the official run; a replay is practice', async ({ page })
   await expect(page.getByText('3/10')).toBeVisible();
   await expect(page.getByText('2', { exact: true }).first()).toBeVisible();
 
-  page.once('dialog', (d) => d.accept());
+  // Dismissing the question spends no question of the official run.
   await page.getByRole('button', { name: 'Quit' }).click();
+  await expect(page.getByRole('alertdialog', { name: 'Quit this challenge?' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('alertdialog')).toHaveCount(0);
+  await expect(page.getByText('3/10')).toBeVisible();
+  await page.getByRole('button', { name: 'Quit' }).click();
+  await page.getByRole('button', { name: 'Quit challenge' }).click();
   await expect(page.getByRole('heading', { name: 'Game abandoned' })).toBeVisible();
   await expect(page.getByText('Quitting counts as your attempt')).toBeVisible();
 

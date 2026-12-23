@@ -41,6 +41,8 @@ import { PlayView } from '../quiz/PlayView';
 import { type DailyResultsProps, ResultsView } from '../quiz/ResultsView';
 import { useQuizSession } from '../quiz/useQuizSession';
 import { ModeIcon } from '../shared/ModeIcon';
+import { DialogProvider, useDialog } from '../shared/dialog/DialogProvider';
+import { confirmLoss } from '../shared/dialog/presets';
 import { Countdown } from './Countdown';
 import { DailyCalendar } from './DailyCalendar';
 import { DayCards } from './DayCards';
@@ -65,6 +67,14 @@ function syncLocaleLinks(date: string | null, mode: QuizMode | null) {
 }
 
 export default function DailyApp({ locale }: { locale: Locale }) {
+  return (
+    <DialogProvider variantLabels={t(locale).dialog.variants}>
+      <DailyRoutes locale={locale} />
+    </DialogProvider>
+  );
+}
+
+function DailyRoutes({ locale }: { locale: Locale }) {
   const [route, setRoute] = useState<Route | null>(null);
 
   useEffect(() => {
@@ -317,6 +327,7 @@ function storedGame(date: string, r: DailyResult): { game: GameState; summary: G
 }
 
 function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; mode: string }) {
+  const dialog = useDialog();
   const m = t(locale);
   const repo = repository();
   const validMode = isDailyMode(mode) ? mode : null;
@@ -414,6 +425,15 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
     void begin(readyGame(date, validMode, order));
   };
 
+  const askToQuit = async () => {
+    const isOfficial = official.current;
+    const text = isOfficial ? m.daily.quitDialog : m.game.quitDialog;
+    if (!(await dialog.confirm(confirmLoss(text)))) return;
+    const quit = abandon((g) => isOfficial || g.results.length > 0);
+    if (quit?.save) setPhase({ kind: 'results', game: quit.game, save: quit.save });
+    else setPhase({ kind: 'idle' });
+  };
+
   if (!validMode) return <Problem m={m} locale={locale} message={m.daily.notFound} />;
 
   if (phase.kind === 'playing' && loc && index) {
@@ -426,13 +446,7 @@ function DailyChallenge({ locale, date, mode }: { locale: Locale; date: string; 
         sound={sound}
         onCorrect={() => step(answerCorrect)}
         onSkip={() => step(skipQuestion)}
-        onQuit={() => {
-          const isOfficial = official.current;
-          if (!window.confirm(isOfficial ? m.daily.quitConfirm : m.game.quitConfirm)) return;
-          const quit = abandon((g) => isOfficial || g.results.length > 0);
-          if (quit?.save) setPhase({ kind: 'results', game: quit.game, save: quit.save });
-          else setPhase({ kind: 'idle' });
-        }}
+        onQuit={() => void askToQuit()}
         onToggleSound={toggleSound}
       />
     );
