@@ -56,36 +56,14 @@ export function dayShareText(
   ].join('\n');
 }
 
-/** A friend challenge: a finished free-play game to beat. */
+/** A friend challenge: a finished free-play game to beat. The link goes apart. */
 export function challengeText(
   m: Messages,
   config: GameConfig,
   result: Pick<GameSummary, 'correct' | 'total' | 'totalMs'>,
-  url: string,
 ): string {
   return [
     `${m.app.name} · ${m.modes[config.mode].name} · ${describeConfig(m, config)}`,
     m.challenge.shareText(`${result.correct}/${result.total}`, formatDuration(result.totalMs)),
-    url,
   ].join('\n');
-}
-
-export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
-
-/** Uses the system share sheet where there is one, else the clipboard. */
-export async function share(text: string): Promise<ShareOutcome> {
-  if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
-    try {
-      await navigator.share({ text });
-      return 'shared';
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(text);
-    return 'copied';
-  } catch {
-    return 'failed';
-  }
 }
